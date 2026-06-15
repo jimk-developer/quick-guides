@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 9: Integrating Audio and Video</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #DC2626;
+            --primary-dark: #B91C1C;
+            --accent: #06B6D4;
+            --success: #107C10;
+            --danger: #D83B01;
+            --warning: #FFB900;
+            --bg-dark: #1E1E1E;
+            --bg-light: #F3F3F3;
+            --text-dark: #252525;
+            --text-light: #FAFAFA;
+            --code-bg: #2D2D30;
+            --border: #E1E1E1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FCA5A5 0%, #F87171 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #B4B4B4;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            color: var(--primary-dark);
+            margin: 50px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            margin: 35px 0 18px 0;
+            font-weight: 700;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin: 25px 0 12px 0;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border-left: 5px solid var(--primary);
+            padding: 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.2rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.2rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.2rem;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            background: #F5F5F5;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D4D4D4;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .selector {
+            color: #D7BA7D;
+        }
+
+        pre .property {
+            color: #9CDCFE;
+        }
+
+        pre .value {
+            color: #CE9178;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #F8F9FA;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(220, 38, 38, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .concept-card h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #FEE2E2 0%, #FECACA 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1E1E1E;
+        }
+
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FCA5A5;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .quick-ref table {
+            background: #2D2D30;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #3E3E42;
+        }
+
+        .quick-ref td {
+            color: #D4D4D4;
+            border-color: #3E3E42;
+        }
+
+        .quick-ref tr:hover {
+            background: #383838;
+        }
+
+        .quick-ref code {
+            background: #1E1E1E;
+            color: #9CDCFE;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #F8F9FA;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.bad {
+            border-left: 4px solid var(--danger);
+        }
+
+        /* Format compatibility grid */
+        .compat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .compat-card {
+            background: #F8F9FA;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+
+        .compat-card .fmt {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .compat-card .name {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .compat-card .browsers {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+
+        .compat-card .browser-tag {
+            background: var(--primary);
+            color: white;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+        }
+
+        .compat-card .browser-tag.partial {
+            background: var(--warning);
+            color: #1E1E1E;
+        }
+
+        /* Codec visual */
+        .codec-flow {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .codec-step {
+            display: inline-block;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin: 4px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .codec-arrow {
+            display: inline-block;
+            margin: 0 6px;
+            color: var(--primary);
+            font-size: 1.4rem;
+            vertical-align: middle;
+        }
+
+        /* Caption file demo */
+        .vtt-demo {
+            background: #1E1E1E;
+            color: #D4D4D4;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            margin: 20px 0;
+            line-height: 1.8;
+            white-space: pre;
+            overflow-x: auto;
+        }
+
+        .vtt-demo .vtt-header {
+            color: #C586C0;
+            font-weight: 700;
+        }
+
+        .vtt-demo .vtt-time {
+            color: #9CDCFE;
+        }
+
+        .vtt-demo .vtt-arrow {
+            color: #DCDCAA;
+        }
+
+        .vtt-demo .vtt-text {
+            color: #CE9178;
+        }
+
+        .vtt-demo .vtt-num {
+            color: #B5CEA8;
+        }
+
+        /* Live demo embed boxes */
+        .live-demo-box {
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+            border: 2px solid #16A34A;
+            border-radius: 14px;
+            padding: 20px 22px;
+            margin: 25px 0;
+        }
+
+        .live-demo-label {
+            font-weight: 700;
+            color: #15803D;
+            margin-bottom: 14px;
+            font-size: 1rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        footer a {
+            color: #FCA5A5;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.3rem;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .media-player {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 9: Integrating Audio and Video</h1>
+        <p>Multimedia, Codecs, Audio and Video Elements, Source Elements,
+            Captions, and Accessibility</p>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Learning Objectives -->
+            <h2>🎯 Learning Objectives</h2>
+
+            <p>By the end of this guide, you will be able to:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🎧 Understand Multimedia</h4>
+                    <p>Explain the benefits and limitations of adding audio and
+                        video to a website.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📂 Identify Audio Formats</h4>
+                    <p>Recognize common audio formats and choose the right one
+                        for the web.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📹 Identify Video Formats</h4>
+                    <p>Compare video formats and pick formats with broad browser
+                        support.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⚙️ Describe Codecs and Plug-ins</h4>
+                    <p>Explain what a codec does and why plug-ins were once
+                        required for media.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎵 Use the audio Element</h4>
+                    <p>Add audio to a webpage with the HTML 5 audio element and
+                        its attributes.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎬 Use the video Element</h4>
+                    <p>Embed videos using the HTML 5 video element and a poster
+                        image.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📑 Add Multiple Sources</h4>
+                    <p>Use the source element to provide multiple formats for
+                        cross-browser compatibility.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>♿ Make Videos Accessible</h4>
+                    <p>Add captions with the track element and a WebVTT caption
+                        file.</p>
+                </div>
+            </div>
+
+            <!-- Why Multimedia -->
+            <h2>🎬 Why Multimedia</h2>
+
+            <p><strong>Multimedia</strong> is content that combines two or more
+                forms of communication, typically text along with audio, video,
+                graphics, or animation. A modern website can include all of
+                these together to engage visitors more deeply than text alone.
+            </p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🧠 More Memorable</h4>
+                    <p>Studies consistently show that video content sticks in
+                        memory longer than text. A 60-second video can
+                        communicate what would take several paragraphs to
+                        describe.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⏱️ Faster Information</h4>
+                    <p>Audio and video can pack a lot of information into a
+                        short time. A short clip can convey tone, pacing, and
+                        emotion that text simply cannot.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎯 Better Engagement</h4>
+                    <p>Visitors tend to spend more time on pages with relevant
+                        videos. This signals quality to search engines and
+                        improves rankings.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>♿ Different Learning Styles</h4>
+                    <p>Some visitors learn best by reading, others by listening,
+                        others by watching. Offering multiple formats serves all
+                        of them.</p>
+                </div>
+            </div>
+
+            <h3>When to Use Multimedia (and When Not To)</h3>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Good Uses</h4>
+                    <ul style="margin: 8px 0 0 20px; padding: 0;">
+                        <li>Product demonstrations</li>
+                        <li>Tutorials and how-to content</li>
+                        <li>Customer testimonials</li>
+                        <li>Event recordings</li>
+                        <li>Podcast episodes</li>
+                        <li>Welcome and brand videos</li>
+                    </ul>
+                </div>
+                <div class="comparison-item bad">
+                    <h4>❌ Bad Uses</h4>
+                    <ul style="margin: 8px 0 0 20px; padding: 0;">
+                        <li>Background music that autoplays</li>
+                        <li>Decorative video with no purpose</li>
+                        <li>Splash-screen intros</li>
+                        <li>Auto-playing with sound</li>
+                        <li>Video instead of plain text for simple information
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>Never autoplay audio with sound.</strong> A page that
+                starts blasting music or narration when it loads is a fast way
+                to lose visitors. Most browsers now block autoplay with sound by
+                default for exactly this reason.
+            </div>
+
+            <!-- Podcasts -->
+            <h3>Podcasts</h3>
+
+            <p>A <strong>podcast</strong> is a series of digital audio episodes
+                that visitors can stream or download. Podcasts have grown into
+                one of the most popular forms of online media. Many websites add
+                podcast episodes directly to their pages as standalone audio
+                players or as part of a larger media library.</p>
+
+            <!-- Embedded vs External -->
+            <h2>🎯 Embedded vs. External Media</h2>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>📦 Embedded Media</h4>
+                    <p>The media file plays directly within the page using HTML
+                        controls. The visitor never leaves your site.</p>
+                    <p style="margin-top: 8px;"><strong>Best for:</strong> short
+                        clips, podcast episodes, product demos, anything
+                        visitors will watch in context.</p>
+                </div>
+                <div class="comparison-item good">
+                    <h4>🔗 External Media</h4>
+                    <p>The page links to a media file hosted elsewhere. Clicking
+                        the link opens the file in a new tab or downloads it.
+                    </p>
+                    <p style="margin-top: 8px;"><strong>Best for:</strong>
+                        downloadable content, very large files, or anything
+                        visitors should save to watch later.</p>
+                </div>
+            </div>
+
+            <!-- Media Players and Plug-ins -->
+            <h2>🎮 Media Players and Plug-ins</h2>
+
+            <p>A <strong>media player</strong> is software that plays audio or
+                video files. Web browsers themselves are media players, but
+                standalone applications such as VLC, QuickTime, and Windows
+                Media Player can also handle media files outside the browser.
+            </p>
+
+            <h3>The Plug-in Era</h3>
+
+            <p>A <strong>plug-in</strong> is a small piece of software added to
+                a browser to give it abilities it didn't have on its own. In the
+                early 2000s, web browsers couldn't play audio or video natively.
+                Plug-ins like Adobe Flash, RealPlayer, and QuickTime filled the
+                gap. Visitors had to download and install each plug-in
+                separately, and sites had to specify which plug-in was needed
+                for each media file.</p>
+
+            <div class="warning-box">
+                <strong>Flash is gone.</strong> Adobe Flash was once the
+                dominant way to deliver web video, animation, and games. Adobe
+                ended Flash support at the end of 2020, and modern browsers no
+                longer run Flash content at all. Sites built around Flash had to
+                be rebuilt with HTML 5 alternatives.
+            </div>
+
+            <h3>Built-in HTML 5 Support</h3>
+
+            <p>HTML 5 changed everything by adding native
+                <code>&lt;audio&gt;</code> and <code>&lt;video&gt;</code>
+                elements. Modern browsers can play media directly with no
+                plug-in required. The visitor just sees the player; the browser
+                handles everything else.
+            </p>
+
+            <h3>Java Applets</h3>
+
+            <p>A <strong>Java applet</strong> is a small Java program embedded
+                in a webpage, historically used for interactive content like
+                games, calculators, and chat boxes. Like Flash, Java applets
+                relied on a browser plug-in (the Java Runtime Environment) and
+                have been deprecated. The HTML 5 <code>&lt;canvas&gt;</code>
+                element and modern JavaScript libraries replaced them.</p>
+
+            <!-- Codecs -->
+            <h2>⚙️ Codecs and Compression</h2>
+
+            <p>A <strong>codec</strong> (short for "coder-decoder") is a piece
+                of software that compresses audio or video for storage or
+                transmission, then decompresses it for playback. Without codecs,
+                even short media files would be far too large to send over the
+                internet.</p>
+
+            <div class="codec-flow">
+                <div class="codec-step">🎙️ Raw audio/video</div>
+                <span class="codec-arrow">→</span>
+                <div class="codec-step">⚙️ Codec encodes</div>
+                <span class="codec-arrow">→</span>
+                <div class="codec-step">📦 Smaller file</div>
+                <br>
+                <span class="codec-arrow">⇣</span>
+                <br>
+                <div class="codec-step">🔊 Playback</div>
+                <span class="codec-arrow">←</span>
+                <div class="codec-step">⚙️ Codec decodes</div>
+                <span class="codec-arrow">←</span>
+                <div class="codec-step">📥 Browser receives</div>
+            </div>
+
+            <p>Common audio codecs include MP3, AAC, and Vorbis. Common video
+                codecs include H.264, VP9, and AV1. The codec used to encode a
+                file determines which browsers can play it.</p>
+
+            <div class="tip-box">
+                <strong>Format vs. codec.</strong> An MP4 file is a
+                <em>container</em>. Inside the container can be many different
+                video codecs and audio codecs. Two MP4 files might play in
+                different browsers depending on which codecs they use, even
+                though both have the same <code>.mp4</code> extension.
+            </div>
+
+            <!-- Audio Formats -->
+            <h2>🎵 Audio Formats</h2>
+
+            <p>Several audio formats are common on the web. Picking the right
+                one balances file size, sound quality, and browser support.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Extension</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MP3</strong></td>
+                        <td><code>.mp3</code></td>
+                        <td>Most widely supported audio format. Lossy
+                            compression. The safe default for web audio.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AAC</strong></td>
+                        <td><code>.aac</code>, <code>.m4a</code></td>
+                        <td>Better sound quality than MP3 at the same file size.
+                            Supported by all modern browsers.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OGG Vorbis</strong></td>
+                        <td><code>.ogg</code></td>
+                        <td>Open-source format. Supported by Firefox and Chrome,
+                            less reliably elsewhere.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WAV</strong></td>
+                        <td><code>.wav</code></td>
+                        <td>Uncompressed audio. Very large files. Used mainly
+                            for editing or short sound effects.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WMA</strong></td>
+                        <td><code>.wma</code></td>
+                        <td>Microsoft's older format. Limited browser support;
+                            rarely used today.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Audio Format Compatibility</h3>
+
+            <div class="compat-grid">
+                <div class="compat-card">
+                    <div class="fmt">.mp3</div>
+                    <div class="name">MP3</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+                <div class="compat-card">
+                    <div class="fmt">.aac</div>
+                    <div class="name">AAC</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+                <div class="compat-card">
+                    <div class="fmt">.ogg</div>
+                    <div class="name">OGG Vorbis</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag partial">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+                <div class="compat-card">
+                    <div class="fmt">.wav</div>
+                    <div class="name">WAV</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+            </div>
+
+            <p style="font-size: 0.9rem; color: #666;">Yellow tags indicate
+                partial or version-dependent support. For maximum compatibility,
+                MP3 is the safest choice.</p>
+
+            <!-- The audio element -->
+            <h2>🎵 The audio Element</h2>
+
+            <p>The HTML 5 <strong>audio element</strong> embeds an audio file
+                directly into a webpage. The browser shows a playback control
+                automatically.</p>
+
+            <div class="live-demo-box">
+                <p class="live-demo-label">🎧 Live Demo — click play to hear a
+                    real audio element in action:</p>
+                <audio controls preload="metadata" style="width: 100%;">
+                    <source src="assets/audio-rock.mp3" type="audio/mp3">
+
+                    Your browser does not support the audio element.
+                </audio>
+
+            </div>
+
+            <h3>Basic audio Element Syntax</h3>
+
+            <div class="syntax-box">
+                <h4>The Simplest Audio Element</h4>
+                <pre><span class="tag">&lt;audio</span> <span class="attr">src</span>=<span class="string">"audio/welcome-message.mp3"</span> <span class="attr">controls</span><span class="tag">&gt;</span>
+    Your browser does not support the audio element.
+<span class="tag">&lt;/audio&gt;</span></pre>
+            </div>
+
+            <p>The text between the opening and closing tags is fallback content
+                shown only if the browser cannot play the audio. Always include
+                fallback text. It's a tiny detail that signals professional
+                craft.</p>
+
+            <h3>audio Element Attributes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Path to the audio file.</td>
+                    </tr>
+                    <tr>
+                        <td><code>controls</code></td>
+                        <td>Displays the playback controls (play/pause, seek
+                            bar, volume).</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoplay</code></td>
+                        <td>Starts playing as soon as the page loads. Browsers
+                            block this if sound is enabled.</td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td>Restarts the audio from the beginning when it
+                            finishes.</td>
+                    </tr>
+                    <tr>
+                        <td><code>muted</code></td>
+                        <td>Starts with sound muted.</td>
+                    </tr>
+                    <tr>
+                        <td><code>preload</code></td>
+                        <td>Hint to the browser about how much to load before
+                            playback. Values: <code>none</code>,
+                            <code>metadata</code>, <code>auto</code>.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Multiple Sources for Cross-Browser Support</h3>
+
+            <p>To support every browser, provide the same audio in more than one
+                format using the <strong>source element</strong> inside the
+                audio element. The browser tries each source in order and plays
+                the first one it supports.</p>
+
+            <div class="syntax-box">
+                <h4>Audio with Multiple Sources</h4>
+                <pre><span class="tag">&lt;audio</span> <span class="attr">controls</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="string">"audio/podcast-ep1.mp3"</span>
+            <span class="attr">type</span>=<span class="string">"audio/mpeg"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="string">"audio/podcast-ep1.ogg"</span>
+            <span class="attr">type</span>=<span class="string">"audio/ogg"</span><span class="tag">&gt;</span>
+    Your browser does not support the audio element.
+<span class="tag">&lt;/audio&gt;</span></pre>
+            </div>
+
+            <p>The <code>type</code> attribute on each source tells the browser
+                the MIME type, letting it skip formats it can't play without
+                downloading them.</p>
+
+            <h3>Audio MIME Types</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>MIME Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MP3</td>
+                        <td><code>audio/mpeg</code></td>
+                    </tr>
+                    <tr>
+                        <td>AAC / M4A</td>
+                        <td><code>audio/aac</code> or <code>audio/mp4</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>OGG Vorbis</td>
+                        <td><code>audio/ogg</code></td>
+                    </tr>
+                    <tr>
+                        <td>WAV</td>
+                        <td><code>audio/wav</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Video Formats -->
+            <h2>📹 Video Formats</h2>
+
+            <p>Video formats follow the same pattern as audio: a container file
+                extension, an audio codec, and a video codec inside.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>Extension</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>MP4</strong></td>
+                        <td><code>.mp4</code></td>
+                        <td>The dominant web video format. Uses H.264 video and
+                            AAC audio. Supported everywhere.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>WebM</strong></td>
+                        <td><code>.webm</code></td>
+                        <td>Open-source format developed by Google. Smaller
+                            files and modern codecs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OGG Theora</strong></td>
+                        <td><code>.ogv</code></td>
+                        <td>Open-source format from the same family as OGG
+                            Vorbis. Limited Safari support.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="compat-grid">
+                <div class="compat-card">
+                    <div class="fmt">.mp4</div>
+                    <div class="name">MP4 (H.264)</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+                <div class="compat-card">
+                    <div class="fmt">.webm</div>
+                    <div class="name">WebM</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag partial">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+                <div class="compat-card">
+                    <div class="fmt">.ogv</div>
+                    <div class="name">OGG Theora</div>
+                    <div class="browsers">
+                        <span class="browser-tag">Chrome</span>
+                        <span class="browser-tag">Firefox</span>
+                        <span class="browser-tag partial">Safari</span>
+                        <span class="browser-tag">Edge</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success-box">
+                <strong>The safe default:</strong> use MP4 with H.264 video and
+                AAC audio. Optionally provide WebM as a second source for
+                browsers that prefer it.
+            </div>
+
+            <!-- The video Element -->
+            <h2>🎬 The video Element</h2>
+
+            <p>The HTML 5 <strong>video element</strong> embeds a video file
+                directly into a webpage. Like the audio element, the browser
+                provides built-in playback controls when requested.</p>
+
+            <div class="live-demo-box">
+                <p class="live-demo-label">🎬 Live Demo — click play to see a
+                    real video element in action:</p>
+                <video controls
+                    poster="assets/groom-poster.png"
+                    width="640" height="360" preload="metadata"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block;">
+                    <source src="assets/groom.mp4">
+                    Your browser does not support the video element.
+                </video>
+            </div>
+
+            <h3>Basic video Element Syntax</h3>
+
+            <div class="syntax-box">
+                <h4>The Simplest Video Element</h4>
+                <pre><span class="tag">&lt;video</span> <span class="attr">src</span>=<span class="string">"video/store-tour.mp4"</span>
+       <span class="attr">controls</span>
+       <span class="attr">width</span>=<span class="string">"640"</span>
+       <span class="attr">height</span>=<span class="string">"360"</span><span class="tag">&gt;</span>
+    Your browser does not support the video element.
+<span class="tag">&lt;/video&gt;</span></pre>
+            </div>
+
+            <h3>video Element Attributes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Path to the video file.</td>
+                    </tr>
+                    <tr>
+                        <td><code>controls</code></td>
+                        <td>Displays the playback controls.</td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code> / <code>height</code></td>
+                        <td>Dimensions in pixels. Browsers reserve this space
+                            before the video loads.</td>
+                    </tr>
+                    <tr>
+                        <td><code>poster</code></td>
+                        <td>Path to an image shown before the video plays.
+                            Without this, the first frame is shown.</td>
+                    </tr>
+                    <tr>
+                        <td><code>autoplay</code></td>
+                        <td>Starts playing automatically. Browsers require
+                            <code>muted</code> for autoplay to work.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>loop</code></td>
+                        <td>Restarts the video when it ends.</td>
+                    </tr>
+                    <tr>
+                        <td><code>muted</code></td>
+                        <td>Starts with no sound.</td>
+                    </tr>
+                    <tr>
+                        <td><code>preload</code></td>
+                        <td>Hint about preloading: <code>none</code>,
+                            <code>metadata</code>, or <code>auto</code>.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>The Poster Image</h3>
+
+            <p>A <strong>poster image</strong> is a still picture displayed in
+                the video frame before playback starts. A good poster image
+                suggests what the video is about and makes the page look
+                polished even before the visitor clicks play. Without a poster,
+                the browser typically shows the video's first frame, which can
+                be a blank black square.</p>
+
+            <h3>Multiple Sources for Video</h3>
+
+            <p>The source element works the same for video as for audio. List
+                multiple formats and the browser picks the first one it
+                supports.</p>
+
+            <div class="syntax-box">
+                <h4>Video with Multiple Sources and a Poster</h4>
+                <pre><span class="tag">&lt;video</span> <span class="attr">controls</span>
+       <span class="attr">poster</span>=<span class="string">"images/store-tour-poster.jpg"</span>
+       <span class="attr">width</span>=<span class="string">"640"</span>
+       <span class="attr">height</span>=<span class="string">"360"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="string">"video/store-tour.mp4"</span>
+            <span class="attr">type</span>=<span class="string">"video/mp4"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="string">"video/store-tour.webm"</span>
+            <span class="attr">type</span>=<span class="string">"video/webm"</span><span class="tag">&gt;</span>
+    Your browser does not support the video element.
+<span class="tag">&lt;/video&gt;</span></pre>
+            </div>
+
+            <h3>Video MIME Types</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Format</th>
+                        <th>MIME Type</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MP4</td>
+                        <td><code>video/mp4</code></td>
+                    </tr>
+                    <tr>
+                        <td>WebM</td>
+                        <td><code>video/webm</code></td>
+                    </tr>
+                    <tr>
+                        <td>OGG Theora</td>
+                        <td><code>video/ogg</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Responsive Video -->
+            <h2>📱 Responsive Video</h2>
+
+            <p>A video with fixed <code>width</code> and <code>height</code>
+                attributes won't fit a phone screen properly. To make videos
+                responsive, override the dimensions with CSS so they scale with
+                their container.</p>
+
+            <div class="syntax-box">
+                <h4>The Responsive Video CSS</h4>
+                <pre><span class="selector">video</span> <span class="punct">{</span>
+    <span class="property">max-width</span><span class="punct">:</span> <span class="value">100%</span><span class="punct">;</span>
+    <span class="property">height</span><span class="punct">:</span> <span class="value">auto</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <p>The pattern is identical to responsive images.
+                <code>max-width: 100%</code> prevents the video from overflowing
+                its container; <code>height: auto</code> preserves the aspect
+                ratio.
+            </p>
+
+            <div class="tip-box">
+                <strong>Keep the width and height attributes anyway.</strong>
+                Setting them on the <code>&lt;video&gt;</code> tag lets the
+                browser reserve space before the video loads, preventing layout
+                shifts as the page renders. CSS overrides them at display time.
+            </div>
+
+            <!-- Accessibility and Captions -->
+            <h2>♿ Making Videos Accessible</h2>
+
+            <p>A video without captions is unusable for deaf and hard-of-hearing
+                visitors. It's also less useful in noisy environments, quiet
+                libraries, or any setting where audio isn't an option. Captions
+                matter.</p>
+
+            <h3>What Captions Are</h3>
+
+            <p><strong>Captions</strong> are timed text displayed on screen
+                during video playback. They include spoken dialogue and
+                important non-speech sounds (music, laughter, applause). The
+                text shown at a given moment is called <strong>cue
+                    text</strong>.</p>
+
+            <div class="live-demo-box">
+                <p class="live-demo-label">🎬 Live Demo — the video below has a
+                    real caption track. Click the CC button in the controls to
+                    enable captions:</p>
+                <video controls width="640" height="360" preload="metadata"
+                    style="width: 100%; height: auto; border-radius: 10px; display: block;">
+                    <source
+                        src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"
+                        type="video/mp4">
+                    <track
+                        src="https://upload.wikimedia.org/wikipedia/commons/transcoded/f/f2/Elephant_Dream_1024.ogv/Elephant_Dream_1024.ogv.360p.webm"
+                        kind="captions" srclang="en" label="English" default>
+                    Your browser does not support the video element.
+                </video>
+                <p style="font-size: 0.85rem; color: #666; margin: 8px 0 0 0;">
+                    <em>Elephants Dream — open-source short film by the Blender
+                        Foundation (Creative Commons). Look for the CC button in
+                        the browser's native controls to toggle captions.</em>
+                </p>
+            </div>
+
+            <h3>Captions vs. Descriptions</h3>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>📝 Captions</h4>
+                    <p>Show what is being said (dialogue) and important sounds.
+                        Designed for visitors who can see the video but can't
+                        hear it.</p>
+                </div>
+                <div class="comparison-item good">
+                    <h4>📖 Descriptions</h4>
+                    <p>A <strong>descriptions file</strong> describes what is
+                        happening on screen for visitors who cannot see the
+                        video. Used for fully blind visitors who can hear the
+                        audio but need narration of visual details.</p>
+                </div>
+            </div>
+
+            <h3>The track Element</h3>
+
+            <p>The HTML 5 <strong>track element</strong> attaches a captions or
+                descriptions file to a video element. The track is placed inside
+                the video element, along with any source elements.</p>
+
+            <div class="syntax-box">
+                <h4>Adding Captions to a Video</h4>
+                <pre><span class="tag">&lt;video</span> <span class="attr">controls</span> <span class="attr">width</span>=<span class="string">"640"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;source</span> <span class="attr">src</span>=<span class="string">"video/store-tour.mp4"</span>
+            <span class="attr">type</span>=<span class="string">"video/mp4"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;track</span> <span class="attr">src</span>=<span class="string">"captions/store-tour.vtt"</span>
+           <span class="attr">kind</span>=<span class="string">"captions"</span>
+           <span class="attr">srclang</span>=<span class="string">"en"</span>
+           <span class="attr">label</span>=<span class="string">"English"</span>
+           <span class="attr">default</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/video&gt;</span></pre>
+            </div>
+
+            <h3>track Element Attributes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>src</code></td>
+                        <td>Path to the WebVTT caption file.</td>
+                    </tr>
+                    <tr>
+                        <td><code>kind</code></td>
+                        <td>Type of track: <code>captions</code>,
+                            <code>subtitles</code>, <code>descriptions</code>,
+                            or <code>chapters</code>.
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>srclang</code></td>
+                        <td>Language code of the track content (e.g.,
+                            <code>en</code> for English).
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>label</code></td>
+                        <td>Human-readable label shown in the browser's track
+                            menu.</td>
+                    </tr>
+                    <tr>
+                        <td><code>default</code></td>
+                        <td>Marks this track as the one to use by default.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- WebVTT -->
+            <h2>📝 WebVTT: The Captions Format</h2>
+
+            <p><strong>WebVTT</strong> (Web Video Text Tracks) is the standard
+                format for caption files on the web. It is a plain text format
+                that lists cue texts along with their start and end times.</p>
+
+            <h3>Anatomy of a WebVTT File</h3>
+
+            <p>Every WebVTT file starts with the marker <code>WEBVTT</code> on
+                the first line. Each caption (called a <strong>cue</strong>)
+                follows with a time range and the text to display.</p>
+
+            <div class="vtt-demo"><span class="vtt-header">WEBVTT</span>
+
+                <span class="vtt-num">1</span>
+                <span class="vtt-time">00:00:00.000</span> <span
+                    class="vtt-arrow">--&gt;</span> <span
+                    class="vtt-time">00:00:04.500</span>
+                <span class="vtt-text">Welcome to Prairie Bakery.</span>
+                <span class="vtt-text">Let me show you around.</span>
+
+                <span class="vtt-num">2</span>
+                <span class="vtt-time">00:00:04.500</span> <span
+                    class="vtt-arrow">--&gt;</span> <span
+                    class="vtt-time">00:00:09.200</span>
+                <span class="vtt-text">Every morning, we start by mixing</span>
+                <span class="vtt-text">our signature sourdough starter.</span>
+
+                <span class="vtt-num">3</span>
+                <span class="vtt-time">00:00:09.200</span> <span
+                    class="vtt-arrow">--&gt;</span> <span
+                    class="vtt-time">00:00:14.000</span>
+                <span class="vtt-text">[oven door opens]</span>
+                <span class="vtt-text">The dough rests overnight before
+                    baking.</span>
+            </div>
+
+            <h3>WebVTT Rules</h3>
+
+            <ul>
+                <li>The very first line must be exactly <code>WEBVTT</code>.
+                </li>
+                <li>Each cue starts with an optional identifier line (often just
+                    a number).</li>
+                <li>The next line has the start time, an arrow
+                    (<code>--&gt;</code>), and the end time.</li>
+                <li>Times follow the format <code>HH:MM:SS.mmm</code> (hours,
+                    minutes, seconds, and milliseconds).</li>
+                <li>The cue text appears on the lines after the time range.</li>
+                <li>A blank line separates each cue from the next.</li>
+                <li>Non-speech sounds are typically written in square brackets:
+                    <code>[applause]</code>, <code>[door slams]</code>,
+                    <code>[music plays]</code>.
+                </li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Save WebVTT files with the .vtt extension.</strong> Some
+                web servers also need a configuration update to serve
+                <code>.vtt</code> files with the correct <code>text/vtt</code>
+                MIME type. Without that, the browser may refuse to load the
+                captions.
+            </div>
+
+            <h3>Why Captions Matter Beyond Accessibility</h3>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>♿ Accessibility</h4>
+                    <p>Deaf and hard-of-hearing visitors depend on captions to
+                        follow video content.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🔇 Silent Viewing</h4>
+                    <p>Many visitors watch videos with sound off, especially on
+                        phones in public spaces. Captions let them follow along
+                        without audio.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🌐 Search Engines</h4>
+                    <p>Search engines can index caption text, making your video
+                        discoverable. A video without captions is invisible to
+                        text-based search.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📈 Engagement</h4>
+                    <p>Captioned videos tend to retain viewers longer. Some
+                        studies show 80% or more of video views happen with
+                        captions on.</p>
+                </div>
+            </div>
+
+            <!-- Validation -->
+            <h2>✅ Validating Pages with Media</h2>
+
+            <p>Media elements introduce many new attributes and tag
+                combinations. Validate every page after adding audio or video.
+            </p>
+
+            <h3>Validating the HTML</h3>
+
+            <p>Visit <code>validator.w3.org</code> and check each updated HTML
+                file. Common errors after adding media:</p>
+
+            <ul>
+                <li><strong>Missing src or source.</strong> Either a
+                    <code>src</code> attribute on the media element or at least
+                    one <code>&lt;source&gt;</code> child is required.
+                </li>
+                <li><strong>Misspelled MIME type.</strong>
+                    <code>audio/mp3</code> is wrong; the correct value is
+                    <code>audio/mpeg</code>.
+                </li>
+                <li><strong>Track without language.</strong> The
+                    <code>srclang</code> attribute is required when
+                    <code>kind</code> is <code>subtitles</code>.
+                </li>
+                <li><strong>Self-closed audio or video.</strong> These are
+                    paired tags. Always include the closing
+                    <code>&lt;/audio&gt;</code> or <code>&lt;/video&gt;</code>.
+                </li>
+            </ul>
+
+            <h3>Validating the Stylesheet</h3>
+
+            <p>If you styled the media elements (with sizing, borders, or layout
+                rules), run the CSS through
+                <code>jigsaw.w3.org/css-validator</code> too. CSS errors don't
+                show up visually until you check the validator.
+            </p>
+
+            <!-- Best Practices -->
+            <h2>✨ Best Practices</h2>
+
+            <div class="highlight-box">
+                <h4>Habits for embedding audio and video</h4>
+                <ul>
+                    <li><strong>Always include the <code>controls</code>
+                            attribute.</strong> Visitors expect to play, pause,
+                        and seek.</li>
+                    <li><strong>Never autoplay with sound.</strong> Browsers
+                        will block it, and visitors will leave.</li>
+                    <li><strong>Provide multiple source formats.</strong> MP3
+                        plus optional OGG for audio; MP4 plus optional WebM for
+                        video.</li>
+                    <li><strong>Set the type attribute</strong> on each source
+                        element so the browser can skip formats it can't play.
+                    </li>
+                    <li><strong>Add a poster image to videos.</strong> A
+                        polished still image is more inviting than a blank black
+                        square.</li>
+                    <li><strong>Make every video responsive</strong> with
+                        <code>max-width: 100%; height: auto;</code>.
+                    </li>
+                    <li><strong>Include fallback text</strong> between the
+                        opening and closing media tags.</li>
+                    <li><strong>Caption every video.</strong> WebVTT files take
+                        time to create but the payoff in accessibility and reach
+                        is substantial.</li>
+                    <li><strong>Optimize your media files.</strong> Large videos
+                        slow page loads. Compress and resize before uploading.
+                    </li>
+                    <li><strong>Validate every page</strong> after adding media.
+                        New attributes mean new opportunities for mistakes.</li>
+                </ul>
+            </div>
+
+            <!-- Quick Reference -->
+            <h2>📚 Quick Reference</h2>
+
+            <div class="quick-ref">
+                <h3>Core Vocabulary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Multimedia</td>
+                            <td>Content that combines two or more forms of
+                                communication (text, audio, video, graphics,
+                                animation)</td>
+                        </tr>
+                        <tr>
+                            <td>Podcast</td>
+                            <td>A series of digital audio episodes available to
+                                stream or download</td>
+                        </tr>
+                        <tr>
+                            <td>Embedded media</td>
+                            <td>Media that plays directly within a webpage</td>
+                        </tr>
+                        <tr>
+                            <td>External media</td>
+                            <td>Media that opens or downloads to play outside
+                                the webpage</td>
+                        </tr>
+                        <tr>
+                            <td>Media player</td>
+                            <td>Software that plays audio or video files</td>
+                        </tr>
+                        <tr>
+                            <td>Plug-in</td>
+                            <td>An add-on that extends a browser's capabilities
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Browser extension</td>
+                            <td>Software that adds functionality to a browser,
+                                similar to a plug-in</td>
+                        </tr>
+                        <tr>
+                            <td>Java applet</td>
+                            <td>A small Java program embedded in a webpage; now
+                                deprecated</td>
+                        </tr>
+                        <tr>
+                            <td>Codec</td>
+                            <td>Software that compresses and decompresses audio
+                                or video data</td>
+                        </tr>
+                        <tr>
+                            <td>Container format</td>
+                            <td>A file format that wraps encoded audio and video
+                                together (MP4, WebM)</td>
+                        </tr>
+                        <tr>
+                            <td>audio element</td>
+                            <td>HTML 5 element that embeds an audio file in a
+                                webpage</td>
+                        </tr>
+                        <tr>
+                            <td>video element</td>
+                            <td>HTML 5 element that embeds a video file in a
+                                webpage</td>
+                        </tr>
+                        <tr>
+                            <td>source element</td>
+                            <td>Element nested inside audio or video to provide
+                                multiple format options</td>
+                        </tr>
+                        <tr>
+                            <td><code>controls</code> attribute</td>
+                            <td>Displays the playback controls on a media
+                                element</td>
+                        </tr>
+                        <tr>
+                            <td><code>autoplay</code> attribute</td>
+                            <td>Starts media playback as soon as it loads</td>
+                        </tr>
+                        <tr>
+                            <td><code>loop</code> attribute</td>
+                            <td>Restarts media when it ends</td>
+                        </tr>
+                        <tr>
+                            <td><code>muted</code> attribute</td>
+                            <td>Starts the media with sound turned off</td>
+                        </tr>
+                        <tr>
+                            <td><code>preload</code> attribute</td>
+                            <td>Hint about how much of the file to load before
+                                playback</td>
+                        </tr>
+                        <tr>
+                            <td><code>poster</code> attribute</td>
+                            <td>Image shown in the video frame before playback
+                                begins</td>
+                        </tr>
+                        <tr>
+                            <td>track element</td>
+                            <td>HTML 5 element that attaches captions,
+                                subtitles, or descriptions to a video</td>
+                        </tr>
+                        <tr>
+                            <td>Captions</td>
+                            <td>Timed text shown during video playback for deaf
+                                and hard-of-hearing viewers</td>
+                        </tr>
+                        <tr>
+                            <td>Cue text</td>
+                            <td>The text displayed at a specific moment in a
+                                captioned video</td>
+                        </tr>
+                        <tr>
+                            <td>Descriptions file</td>
+                            <td>A track that describes on-screen content for
+                                blind viewers</td>
+                        </tr>
+                        <tr>
+                            <td>WebVTT</td>
+                            <td>The standard captions file format for the web
+                                (Web Video Text Tracks)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Web Design Quick Guides</a></p>
+            <p>Responsive Web Design Quick Reference Guide</p>
+        </footer>
+    </div>
+</body>
+
+</html>
