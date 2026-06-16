@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 10: Creating Interactivity with CSS and JavaScript</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0891B2;
+            --primary-dark: #0E7490;
+            --accent: #F59E0B;
+            --success: #107C10;
+            --danger: #D83B01;
+            --warning: #FFB900;
+            --bg-dark: #1E1E1E;
+            --bg-light: #F3F3F3;
+            --text-dark: #252525;
+            --text-light: #FAFAFA;
+            --code-bg: #2D2D30;
+            --border: #E1E1E1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #0891B2 0%, #0E7490 100%);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 950px; margin: 0 auto; padding: 40px 20px; }
+
+        header {
+            text-align: center; padding: 15px 20px; background: var(--bg-dark); color: var(--text-light);
+            position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 20px var(--shadow);
+        }
+        header h1 {
+            font-family: 'Merriweather', serif; font-size: 1.6rem; margin-bottom: 5px;
+            background: linear-gradient(135deg, #67E8F9 0%, #22D3EE 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        header p { font-size: 0.95rem; opacity: 0.9; color: #B4B4B4; }
+
+        main { background: white; border-radius: 20px; padding: 50px; box-shadow: 0 20px 60px var(--shadow); margin-top: 20px; }
+
+        h2 {
+            font-family: 'Merriweather', serif; font-size: 1.8rem; color: var(--primary-dark);
+            margin: 50px 0 25px 0; padding-bottom: 12px; border-bottom: 3px solid var(--primary);
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2:first-child { margin-top: 0; }
+        h3 { font-size: 1.35rem; color: var(--text-dark); margin: 35px 0 18px 0; font-weight: 700; }
+        h4 { font-size: 1.1rem; color: var(--primary-dark); margin: 25px 0 12px 0; font-weight: 600; }
+        p { margin-bottom: 18px; font-size: 1.05rem; }
+        ul, ol { margin: 0 0 18px 25px; font-size: 1.05rem; }
+        ul li, ol li { margin-bottom: 8px; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border-left: 5px solid var(--primary); padding: 25px; border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .highlight-box h4 { margin-top: 0; color: var(--primary-dark); }
+
+        .tip-box {
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border-left: 5px solid var(--accent); padding: 20px 25px; border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .tip-box::before { content: "💡 "; font-size: 1.2rem; }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%);
+            border-left: 5px solid var(--warning); padding: 20px 25px; border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .warning-box::before { content: "⚠️ "; font-size: 1.2rem; }
+
+        .success-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            border-left: 5px solid var(--success); padding: 20px 25px; border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .success-box::before { content: "✅ "; font-size: 1.2rem; }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace; background: #F5F5F5;
+            padding: 3px 8px; border-radius: 4px; font-size: 0.9rem; color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg); color: #D4D4D4; padding: 20px; border-radius: 10px;
+            overflow-x: auto; margin: 20px 0; font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem; line-height: 1.6;
+        }
+        pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+        pre .tag { color: #569CD6; } pre .attr { color: #9CDCFE; } pre .string { color: #CE9178; }
+        pre .comment { color: #6A9955; } pre .text { color: #D4D4D4; }
+        pre .selector { color: #D7BA7D; } pre .property { color: #9CDCFE; } pre .value { color: #CE9178; }
+        pre .punct { color: #D4D4D4; } pre .keyword { color: #C586C0; } pre .func { color: #DCDCAA; }
+        pre .js-kw { color: #569CD6; } pre .js-str { color: #CE9178; } pre .js-fn { color: #DCDCAA; }
+        pre .js-var { color: #9CDCFE; } pre .js-num { color: #B5CEA8; } pre .js-obj { color: #4EC9B0; }
+
+        table {
+            width: 100%; border-collapse: collapse; margin: 25px 0; background: white;
+            border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        th, td { padding: 15px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+        th {
+            background: var(--primary); color: white; font-weight: 600;
+            text-transform: uppercase; font-size: 0.85rem; letter-spacing: 0.5px;
+        }
+        tr:hover { background: #F8F9FA; }
+        tr:last-child td { border-bottom: none; }
+
+        .concept-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin: 25px 0; }
+        .concept-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+            border: 2px solid var(--border); border-radius: 12px; padding: 25px; transition: all 0.3s ease;
+        }
+        .concept-card:hover { border-color: var(--primary); box-shadow: 0 8px 25px rgba(8, 145, 178, 0.15); transform: translateY(-3px); }
+        .concept-card h4 { margin-top: 0; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+        .concept-card p { margin-bottom: 0; color: #666; font-size: 0.95rem; }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border: 2px solid var(--primary); border-radius: 12px; padding: 20px; margin: 20px 0;
+        }
+        .syntax-box h4 { color: var(--primary-dark); margin-top: 0; margin-bottom: 10px; }
+        .syntax-box pre { margin: 0; background: #1E1E1E; }
+
+        .quick-ref { background: var(--bg-dark); color: var(--text-light); padding: 30px; border-radius: 15px; margin: 30px 0; }
+        .quick-ref h3 { color: #67E8F9; margin-top: 0; margin-bottom: 20px; }
+        .quick-ref table { background: #2D2D30; box-shadow: none; }
+        .quick-ref th { background: #3E3E42; }
+        .quick-ref td { color: #D4D4D4; border-color: #3E3E42; }
+        .quick-ref tr:hover { background: #383838; }
+        .quick-ref code { background: #1E1E1E; color: #9CDCFE; }
+
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0; }
+        .comparison-item { background: #F8F9FA; border-radius: 10px; padding: 20px; }
+        .comparison-item h4 { margin-top: 0; }
+        .comparison-item.good { border-left: 4px solid var(--success); }
+        .comparison-item.bad { border-left: 4px solid var(--danger); }
+
+        /* Transform demos */
+        .transform-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px; margin: 25px 0; padding: 25px; background: #F1F5F9; border-radius: 12px;
+        }
+        .transform-card { text-align: center; }
+        .transform-box {
+            width: 80px; height: 80px; background: var(--primary); color: white;
+            margin: 0 auto 10px; border-radius: 8px; display: flex; align-items: center;
+            justify-content: center; font-weight: 700; font-size: 0.85rem;
+            transition: transform 0.4s ease;
+        }
+        .transform-card:hover .tf-translate { transform: translateX(20px); }
+        .transform-card:hover .tf-scale { transform: scale(1.3); }
+        .transform-card:hover .tf-rotate { transform: rotate(45deg); }
+        .transform-card:hover .tf-skew { transform: skewX(15deg); }
+        .transform-label {
+            font-family: 'Fira Code', monospace; font-size: 0.78rem; color: var(--primary-dark); font-weight: 600;
+        }
+        .transform-hint {
+            font-size: 0.75rem; color: #999; margin-top: 4px; font-style: italic;
+        }
+
+        /* Animation demo */
+        .anim-stage {
+            background: #0F172A; border-radius: 12px; padding: 30px;
+            margin: 25px 0; min-height: 120px; position: relative; overflow: hidden;
+        }
+        .anim-ball {
+            width: 50px; height: 50px; background: linear-gradient(135deg, #22D3EE, #0891B2);
+            border-radius: 50%; position: absolute; top: 35px; left: 20px;
+            animation: bounce-demo 2s ease-in-out infinite;
+        }
+        @keyframes bounce-demo {
+            0%, 100% { left: 20px; transform: scale(1); }
+            50% { left: calc(100% - 70px); transform: scale(0.85); }
+        }
+        .anim-label {
+            position: absolute; bottom: 8px; right: 12px;
+            font-family: 'Fira Code', monospace; font-size: 0.75rem; color: rgba(255,255,255,0.5);
+        }
+
+        /* Hamburger demo */
+        .hamburger-demo {
+            background: #F8F9FA; border-radius: 12px; padding: 25px;
+            margin: 25px 0; display: flex; align-items: center; gap: 30px; flex-wrap: wrap;
+        }
+        .ham-btn {
+            background: var(--primary); border: none; border-radius: 8px;
+            padding: 12px; cursor: pointer; display: flex; flex-direction: column;
+            gap: 5px; align-items: center; justify-content: center; width: 50px; height: 50px;
+        }
+        .ham-btn .bar {
+            width: 26px; height: 3px; background: white; border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .ham-btn.open .bar:nth-child(1) { transform: rotate(45deg) translate(5px, 6px); }
+        .ham-btn.open .bar:nth-child(2) { opacity: 0; }
+        .ham-btn.open .bar:nth-child(3) { transform: rotate(-45deg) translate(5px, -6px); }
+        .ham-text { font-size: 0.95rem; color: #555; flex: 1; }
+
+        /* DOM tree visual */
+        .dom-tree {
+            background: #F8F9FA; border-radius: 12px; padding: 25px; margin: 25px 0; text-align: center;
+        }
+        .dom-node {
+            display: inline-block; padding: 8px 16px; border-radius: 8px;
+            font-family: 'Fira Code', monospace; font-size: 0.85rem; font-weight: 600; margin: 3px;
+        }
+        .dom-root { background: #0E7490; color: white; }
+        .dom-branch { background: #CFFAFE; color: #0E7490; border: 2px solid #0E7490; }
+        .dom-leaf { background: #FEF3C7; color: #92400E; border: 2px solid #D97706; }
+        .dom-row { margin: 4px 0; }
+        .dom-arrow { color: #999; font-size: 0.9rem; }
+
+        /* Event handler flow */
+        .event-flow {
+            background: #F1F5F9; border-radius: 12px; padding: 25px; margin: 25px 0; text-align: center;
+        }
+        .ef-step {
+            display: inline-block; background: white; border: 2px solid var(--primary);
+            border-radius: 10px; padding: 12px 16px; margin: 4px; font-weight: 600;
+            color: var(--primary-dark); font-size: 0.95rem;
+        }
+        .ef-arrow { display: inline-block; margin: 0 6px; color: var(--primary); font-size: 1.4rem; vertical-align: middle; }
+
+        footer { text-align: center; padding: 40px 20px; color: white; margin-top: 40px; }
+        footer a { color: #67E8F9; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.3rem; }
+            main { padding: 30px 20px; }
+            h2 { font-size: 1.5rem; }
+            .concept-grid { grid-template-columns: 1fr; }
+            .comparison { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 10: Creating Interactivity with CSS and JavaScript</h1>
+        <p>CSS Transforms, Keyframe Animations, JavaScript Fundamentals, the DOM, Events, and Functions</p>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Learning Objectives -->
+            <h2>🎯 Learning Objectives</h2>
+
+            <p>By the end of this guide, you will be able to:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🔄 Use CSS Transforms</h4>
+                    <p>Move, resize, rotate, and skew elements with the <code>transform</code> property.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎞️ Create CSS Animations</h4>
+                    <p>Build animations with <code>@keyframes</code> and the animation properties.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>💻 Understand JavaScript</h4>
+                    <p>Describe what JavaScript is, how it differs from Java, and where it runs.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📜 Use the script Element</h4>
+                    <p>Add JavaScript to a page inline or as an external file.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⚡ Write Functions</h4>
+                    <p>Create reusable blocks of code that run when called.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🖱️ Handle Events</h4>
+                    <p>Respond to clicks, hovers, and other user actions with event handlers.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🌳 Work with the DOM</h4>
+                    <p>Select and modify HTML elements using the Document Object Model.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>☰ Build a Hamburger Menu</h4>
+                    <p>Use JavaScript to toggle a mobile navigation menu on and off.</p>
+                </div>
+            </div>
+
+            <!-- CSS Transforms -->
+            <h2>🔄 CSS Transforms</h2>
+
+            <p>The CSS <strong>transform property</strong> lets you move, resize, rotate, and skew elements without changing their position in the document flow. Transforms work on block-level elements and are often combined with the <code>:hover</code> pseudo-class and the <code>transition</code> property to create smooth, interactive effects.</p>
+
+            <h3>Transform Functions</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Function</th>
+                        <th>What It Does</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>translate(x, y)</code></td>
+                        <td>Moves the element from its current position.</td>
+                        <td><code>translate(20px, 10px)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>scale(x, y)</code></td>
+                        <td>Resizes the element. Values greater than 1 enlarge; less than 1 shrink.</td>
+                        <td><code>scale(1.5)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>rotate(angle)</code></td>
+                        <td>Rotates the element clockwise. Negative values rotate counter-clockwise.</td>
+                        <td><code>rotate(45deg)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>skew(x, y)</code></td>
+                        <td>Tilts the sides of the element along the X and/or Y axis.</td>
+                        <td><code>skewX(15deg)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>matrix(a,b,c,d,e,f)</code></td>
+                        <td>A 2D transformation that combines translate, scale, rotate, and skew in a single function with six values.</td>
+                        <td><code>matrix(1,0,0,1,0,0)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Live Transform Demos</h3>
+
+            <p>Hover over each box to see the transform in action.</p>
+
+            <div class="transform-grid">
+                <div class="transform-card">
+                    <div class="transform-box tf-translate">Move</div>
+                    <div class="transform-label">translate()</div>
+                    <div class="transform-hint">hover me</div>
+                </div>
+                <div class="transform-card">
+                    <div class="transform-box tf-scale">Grow</div>
+                    <div class="transform-label">scale()</div>
+                    <div class="transform-hint">hover me</div>
+                </div>
+                <div class="transform-card">
+                    <div class="transform-box tf-rotate">Spin</div>
+                    <div class="transform-label">rotate()</div>
+                    <div class="transform-hint">hover me</div>
+                </div>
+                <div class="transform-card">
+                    <div class="transform-box tf-skew">Tilt</div>
+                    <div class="transform-label">skew()</div>
+                    <div class="transform-hint">hover me</div>
+                </div>
+            </div>
+
+            <div class="syntax-box">
+                <h4>Combining Transforms with Transitions</h4>
+                <pre><span class="selector">.card</span> <span class="punct">{</span>
+    <span class="property">transition</span><span class="punct">:</span> <span class="value">transform 0.3s ease</span><span class="punct">;</span>
+<span class="punct">}</span>
+
+<span class="selector">.card:hover</span> <span class="punct">{</span>
+    <span class="property">transform</span><span class="punct">:</span> <span class="value">scale(1.05) translateY(-4px)</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>Combining multiple transforms:</strong> list them in a single <code>transform</code> declaration separated by spaces. The browser applies them right to left: <code>transform: scale(1.1) rotate(5deg)</code> first rotates, then scales.
+            </div>
+
+            <!-- CSS Animations -->
+            <h2>🎞️ CSS Animations with @keyframes</h2>
+
+            <p>While transitions animate a single property change (like hover), <strong>CSS animations</strong> can run automatically, repeat, and define multiple stages. Animations are built in two steps: define the stages with an <code>@keyframes</code> rule, then apply the animation to an element with the <code>animation</code> properties.</p>
+
+            <h3>Live Animation Demo</h3>
+
+            <div class="anim-stage">
+                <div class="anim-ball"></div>
+                <div class="anim-label">@keyframes in action</div>
+            </div>
+
+            <h3>Step 1: Define @keyframes</h3>
+
+            <p>A <strong>@keyframes rule</strong> names the animation and describes what happens at each stage. The simplest form uses <code>from</code> and <code>to</code> for a two-stage animation. For more control, use percentage values.</p>
+
+            <div class="syntax-box">
+                <h4>A @keyframes Rule</h4>
+                <pre><span class="keyword">@keyframes</span> <span class="func">slide-in</span> <span class="punct">{</span>
+    <span class="selector">from</span> <span class="punct">{</span>
+        <span class="property">transform</span><span class="punct">:</span> <span class="value">translateX(-100%)</span><span class="punct">;</span>
+        <span class="property">opacity</span><span class="punct">:</span> <span class="value">0</span><span class="punct">;</span>
+    <span class="punct">}</span>
+    <span class="selector">to</span> <span class="punct">{</span>
+        <span class="property">transform</span><span class="punct">:</span> <span class="value">translateX(0)</span><span class="punct">;</span>
+        <span class="property">opacity</span><span class="punct">:</span> <span class="value">1</span><span class="punct">;</span>
+    <span class="punct">}</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <h3>Step 2: Apply Animation Properties</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>animation-name</code></td>
+                        <td>The name of the @keyframes rule to use.</td>
+                        <td><code>slide-in</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-duration</code></td>
+                        <td>How long one cycle of the animation takes.</td>
+                        <td><code>0.5s</code>, <code>2s</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-timing-function</code></td>
+                        <td>The speed curve (ease, linear, ease-in, ease-out).</td>
+                        <td><code>ease-in-out</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-delay</code></td>
+                        <td>Time before the animation starts.</td>
+                        <td><code>0.3s</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-iteration-count</code></td>
+                        <td>How many times the animation repeats.</td>
+                        <td><code>3</code>, <code>infinite</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>animation-direction</code></td>
+                        <td>Whether the animation plays forward, backward, or alternates.</td>
+                        <td><code>alternate</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>Applying the Animation to an Element</h4>
+                <pre><span class="selector">.hero-title</span> <span class="punct">{</span>
+    <span class="property">animation-name</span><span class="punct">:</span> <span class="value">slide-in</span><span class="punct">;</span>
+    <span class="property">animation-duration</span><span class="punct">:</span> <span class="value">0.6s</span><span class="punct">;</span>
+    <span class="property">animation-timing-function</span><span class="punct">:</span> <span class="value">ease-out</span><span class="punct">;</span>
+<span class="punct">}</span>
+
+<span class="comment">/* Shorthand version */</span>
+<span class="selector">.hero-title</span> <span class="punct">{</span>
+    <span class="property">animation</span><span class="punct">:</span> <span class="value">slide-in 0.6s ease-out</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Animation is not interactivity.</strong> CSS animations run automatically. They don't respond to clicks or user input. For true interactivity (responding to what the visitor does), you need JavaScript.
+            </div>
+
+            <!-- JavaScript -->
+            <h2>💻 Introduction to JavaScript</h2>
+
+            <p><strong>JavaScript</strong> is the scripting language of the web. It runs in the browser and lets you add interactivity to a webpage: responding to clicks, showing and hiding content, validating forms, building slideshows, and much more.</p>
+
+            <h3>Key Facts About JavaScript</h3>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🌐 Client-Side Language</h4>
+                    <p>JavaScript is a <strong>client-side scripting language</strong>. It runs in the visitor's browser, not on the web server. The browser downloads the script and executes it locally.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🔤 Case Sensitive</h4>
+                    <p>JavaScript is case sensitive. A variable named <code>menuOpen</code> is different from <code>MenuOpen</code> or <code>MENUOPEN</code>. Consistency matters.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>☕ Not Java</h4>
+                    <p>Despite the name, JavaScript and Java are completely different languages. Java is a full programming language used for large applications. JavaScript is a scripting language designed for the web.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🐪 camelCase Naming</h4>
+                    <p>JavaScript variables and functions use <strong>camelCase</strong>: first word lowercase, each additional word capitalized. Examples: <code>firstName</code>, <code>toggleMenu</code>, <code>backgroundColor</code>.</p>
+                </div>
+            </div>
+
+            <h3>Client-Side vs. Server-Side</h3>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>🖥️ Client-Side (JavaScript)</h4>
+                    <p>Code runs in the visitor's browser. Fast response because there's no round trip to the server. Handles interactivity, animations, and form validation.</p>
+                </div>
+                <div class="comparison-item good">
+                    <h4>🌐 Server-Side (PHP, Python, etc.)</h4>
+                    <p>Code runs on the web server. Handles databases, user authentication, and processing that can't be trusted to the visitor's browser.</p>
+                </div>
+            </div>
+
+            <!-- Script Element -->
+            <h2>📜 The script Element</h2>
+
+            <p>JavaScript is added to an HTML page using the <code>&lt;script&gt;</code> element. There are two approaches: write the code directly inside the HTML page (inline), or link to a separate <code>.js</code> file (external).</p>
+
+            <h3>Inline JavaScript</h3>
+
+            <p>The script is placed directly between <code>&lt;script&gt;</code> tags, usually just before the closing <code>&lt;/body&gt;</code> tag so the HTML loads first.</p>
+
+            <div class="syntax-box">
+                <h4>Inline Script</h4>
+                <pre><span class="tag">&lt;body&gt;</span>
+    <span class="comment">&lt;!-- page content above --&gt;</span>
+
+    <span class="tag">&lt;script&gt;</span>
+        <span class="js-fn">alert</span><span class="punct">(</span><span class="js-str">"Welcome to Prairie Bakery!"</span><span class="punct">);</span>
+    <span class="tag">&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span></pre>
+            </div>
+
+            <h3>External JavaScript</h3>
+
+            <p>An <strong>external JavaScript file</strong> has the <code>.js</code> extension and contains nothing but JavaScript code (no HTML tags). The HTML page links to it using the <code>src</code> attribute on the script element.</p>
+
+            <div class="syntax-box">
+                <h4>Linking an External .js File</h4>
+                <pre><span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"scripts/main.js"</span><span class="tag">&gt;&lt;/script&gt;</span></pre>
+            </div>
+
+            <div class="success-box">
+                <strong>External files are the professional standard.</strong> Just like external CSS, external JavaScript keeps logic separate from structure. One file can be shared across every page, and changes happen in a single place.
+            </div>
+
+            <h3>JavaScript Comments</h3>
+
+            <p>Like HTML and CSS, JavaScript supports comments. Use them to explain what your code does.</p>
+
+            <div class="syntax-box">
+                <h4>Two Comment Styles</h4>
+                <pre><span class="comment">// This is a single-line comment</span>
+
+<span class="comment">/* This is a
+   multi-line comment */</span></pre>
+            </div>
+
+            <!-- JavaScript Core Concepts -->
+            <h2>🧱 JavaScript Core Concepts</h2>
+
+            <h3>Objects, Properties, and Methods</h3>
+
+            <p>JavaScript is built around <strong>objects</strong>. An object is a container that holds related data and actions. The data inside an object is stored in <strong>properties</strong>. The actions an object can perform are called <strong>methods</strong>.</p>
+
+            <div class="syntax-box">
+                <h4>Objects, Properties, and Methods</h4>
+                <pre><span class="comment">// The document object represents the webpage</span>
+<span class="js-obj">document</span>.<span class="js-var">title</span>              <span class="comment">// a property (data)</span>
+<span class="js-obj">document</span>.<span class="js-fn">getElementById</span>()   <span class="comment">// a method (action)</span></pre>
+            </div>
+
+            <h3>Variables</h3>
+
+            <p>A <strong>variable</strong> is a named container for a value. You create a variable with <code>let</code> or <code>const</code>, give it a name, and assign it a value with the equals sign.</p>
+
+            <div class="syntax-box">
+                <h4>Declaring Variables</h4>
+                <pre><span class="js-kw">let</span> <span class="js-var">visitorName</span> <span class="punct">=</span> <span class="js-str">"Alex"</span><span class="punct">;</span>       <span class="comment">// can change later</span>
+<span class="js-kw">const</span> <span class="js-var">bakeryName</span> <span class="punct">=</span> <span class="js-str">"Prairie Bakery"</span><span class="punct">;</span>  <span class="comment">// cannot change</span></pre>
+            </div>
+
+            <h3>Statements</h3>
+
+            <p>A <strong>statement</strong> is a single instruction that the browser executes. Each statement typically ends with a semicolon. A JavaScript program is a sequence of statements run from top to bottom.</p>
+
+            <h3>Functions</h3>
+
+            <p>A <strong>function</strong> is a reusable block of statements that runs when called. Functions can accept inputs called <strong>arguments</strong> (or parameters) and can return a result.</p>
+
+            <div class="syntax-box">
+                <h4>Defining and Calling a Function</h4>
+                <pre><span class="comment">// Define the function</span>
+<span class="js-kw">function</span> <span class="js-fn">greetVisitor</span><span class="punct">(</span><span class="js-var">name</span><span class="punct">) {</span>
+    <span class="js-fn">alert</span><span class="punct">(</span><span class="js-str">"Welcome, "</span> <span class="punct">+</span> <span class="js-var">name</span> <span class="punct">+</span> <span class="js-str">"!"</span><span class="punct">);</span>
+<span class="punct">}</span>
+
+<span class="comment">// Call the function</span>
+<span class="js-fn">greetVisitor</span><span class="punct">(</span><span class="js-str">"Alex"</span><span class="punct">);</span>  <span class="comment">// shows "Welcome, Alex!"</span></pre>
+            </div>
+
+            <h3>The if/else Statement</h3>
+
+            <p>The <strong>if/else statement</strong> lets your code make decisions. If a condition is true, one block runs; otherwise, a different block runs.</p>
+
+            <div class="syntax-box">
+                <h4>An if/else Example</h4>
+                <pre><span class="js-kw">let</span> <span class="js-var">hour</span> <span class="punct">=</span> <span class="js-num">9</span><span class="punct">;</span>
+
+<span class="js-kw">if</span> <span class="punct">(</span><span class="js-var">hour</span> <span class="punct">&lt;</span> <span class="js-num">12</span><span class="punct">) {</span>
+    <span class="js-fn">alert</span><span class="punct">(</span><span class="js-str">"Good morning!"</span><span class="punct">);</span>
+<span class="punct">}</span> <span class="js-kw">else</span> <span class="punct">{</span>
+    <span class="js-fn">alert</span><span class="punct">(</span><span class="js-str">"Good afternoon!"</span><span class="punct">);</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <!-- Events -->
+            <h2>🖱️ Events and Event Handlers</h2>
+
+            <p>An <strong>event</strong> is something that happens on a webpage: a click, a keystroke, a page finishing its load, a mouse hovering over an element. An <strong>event handler</strong> is JavaScript code that runs in response to an event.</p>
+
+            <div class="event-flow">
+                <div class="ef-step">🖱️ Visitor clicks</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">⚡ Event fires</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">📜 Handler runs</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">🔄 Page updates</div>
+            </div>
+
+            <h3>Common Event Handlers</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event Handler</th>
+                        <th>Fires When</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>onclick</code></td>
+                        <td>The element is clicked.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onmouseover</code></td>
+                        <td>The mouse pointer enters the element.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onmouseout</code></td>
+                        <td>The mouse pointer leaves the element.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onload</code></td>
+                        <td>The page or an image finishes loading.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onsubmit</code></td>
+                        <td>A form is submitted.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onkeydown</code></td>
+                        <td>A keyboard key is pressed.</td>
+                    </tr>
+                    <tr>
+                        <td><code>onchange</code></td>
+                        <td>The value of a form control changes.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>Using an onclick Event Handler</h4>
+                <pre><span class="comment">&lt;!-- In the HTML --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="string">"showHours()"</span><span class="tag">&gt;</span>Our Hours<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">// In the JavaScript</span>
+<span class="js-kw">function</span> <span class="js-fn">showHours</span><span class="punct">() {</span>
+    <span class="js-fn">alert</span><span class="punct">(</span><span class="js-str">"Open Tue-Sat, 7 AM to 2 PM"</span><span class="punct">);</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <!-- DOM -->
+            <h2>🌳 The Document Object Model (DOM)</h2>
+
+            <p>The <strong>Document Object Model</strong> (DOM) is a tree-like representation of every element on a webpage. When the browser loads an HTML page, it builds the DOM in memory. JavaScript uses the DOM to find, read, change, add, or remove elements on the page.</p>
+
+            <div class="dom-tree">
+                <div class="dom-row"><span class="dom-node dom-root">document</span></div>
+                <div class="dom-row"><span class="dom-arrow">↓</span></div>
+                <div class="dom-row"><span class="dom-node dom-branch">&lt;html&gt;</span></div>
+                <div class="dom-row"><span class="dom-arrow">↙</span> <span class="dom-arrow">↘</span></div>
+                <div class="dom-row">
+                    <span class="dom-node dom-branch">&lt;head&gt;</span>
+                    <span class="dom-node dom-branch">&lt;body&gt;</span>
+                </div>
+                <div class="dom-row" style="margin-left: 120px;">
+                    <span class="dom-arrow">↙</span> <span class="dom-arrow">↓</span> <span class="dom-arrow">↘</span>
+                </div>
+                <div class="dom-row" style="margin-left: 60px;">
+                    <span class="dom-node dom-leaf">&lt;header&gt;</span>
+                    <span class="dom-node dom-leaf">&lt;main&gt;</span>
+                    <span class="dom-node dom-leaf">&lt;footer&gt;</span>
+                </div>
+            </div>
+
+            <h3>Common DOM Methods</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>getElementById("id")</code></td>
+                        <td>The single element with the matching <code>id</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><code>querySelector("selector")</code></td>
+                        <td>The <strong>first</strong> element matching a CSS selector.</td>
+                    </tr>
+                    <tr>
+                        <td><code>querySelectorAll("selector")</code></td>
+                        <td>All elements matching a CSS selector (a list).</td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByTagName("tag")</code></td>
+                        <td>All elements with the given tag name.</td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByClassName("class")</code></td>
+                        <td>All elements with the given class name.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>Finding and Changing an Element</h4>
+                <pre><span class="comment">// Find the element with id="banner"</span>
+<span class="js-kw">let</span> <span class="js-var">banner</span> <span class="punct">=</span> <span class="js-obj">document</span>.<span class="js-fn">getElementById</span><span class="punct">(</span><span class="js-str">"banner"</span><span class="punct">);</span>
+
+<span class="comment">// Change its text</span>
+<span class="js-var">banner</span>.<span class="js-var">textContent</span> <span class="punct">=</span> <span class="js-str">"Now serving fresh pastries!"</span><span class="punct">;</span>
+
+<span class="comment">// Change its style</span>
+<span class="js-var">banner</span>.<span class="js-var">style</span>.<span class="js-var">backgroundColor</span> <span class="punct">=</span> <span class="js-str">"#0891B2"</span><span class="punct">;</span></pre>
+            </div>
+
+            <!-- Hamburger Menu -->
+            <h2>☰ The Hamburger Menu</h2>
+
+            <p>The <strong>hamburger icon</strong> is a menu button consisting of three horizontal parallel lines. It has become the universal symbol for "tap here to see the navigation menu" on mobile devices. The hamburger hides the navigation links by default to save screen space and reveals them when tapped.</p>
+
+            <h3>How It Works</h3>
+
+            <div class="event-flow">
+                <div class="ef-step">☰ Visitor taps icon</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">⚡ onclick fires</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">📜 Function toggles class</div>
+                <span class="ef-arrow">→</span>
+                <div class="ef-step">🧭 Nav shows/hides</div>
+            </div>
+
+            <h3>Try It: Click the Hamburger</h3>
+
+            <div class="hamburger-demo">
+                <button class="ham-btn" onclick="this.classList.toggle('open');" aria-label="Toggle menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+                <div class="ham-text">Click the icon to see it toggle between the hamburger and close states. On a real site, the same click would show or hide the navigation links.</div>
+            </div>
+
+            <div class="syntax-box">
+                <h4>A Simple Hamburger Toggle</h4>
+                <pre><span class="comment">&lt;!-- HTML: the hamburger button --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="string">"menu-btn"</span>
+        <span class="attr">onclick</span>=<span class="string">"toggleMenu()"</span><span class="tag">&gt;</span>☰<span class="tag">&lt;/button&gt;</span>
+
+<span class="tag">&lt;nav</span> <span class="attr">id</span>=<span class="string">"mobile-nav"</span> <span class="attr">class</span>=<span class="string">"hidden"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"index.html"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"menu.html"</span><span class="tag">&gt;</span>Menu<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"about.html"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/nav&gt;</span>
+
+<span class="comment">// JavaScript: toggle the "hidden" class</span>
+<span class="js-kw">function</span> <span class="js-fn">toggleMenu</span><span class="punct">() {</span>
+    <span class="js-kw">let</span> <span class="js-var">nav</span> <span class="punct">=</span> <span class="js-obj">document</span>.<span class="js-fn">getElementById</span><span class="punct">(</span><span class="js-str">"mobile-nav"</span><span class="punct">);</span>
+    <span class="js-var">nav</span>.<span class="js-var">classList</span>.<span class="js-fn">toggle</span><span class="punct">(</span><span class="js-str">"hidden"</span><span class="punct">);</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>classList.toggle() is powerful.</strong> The <code>toggle</code> method adds a class if it's missing or removes it if it's there. One line of code handles both opening and closing.
+            </div>
+
+            <!-- jQuery and Libraries -->
+            <h2>📚 JavaScript Libraries</h2>
+
+            <p>A <strong>JavaScript library</strong> is a pre-written collection of functions that simplifies common tasks. Instead of writing everything from scratch, you include the library and call its ready-made functions.</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>📦 jQuery</h4>
+                    <p>Once the most popular JS library. Simplifies DOM selection, animation, and event handling into short, readable calls. Still found in legacy codebases, though modern JavaScript has reduced the need for it.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⚛️ React</h4>
+                    <p>A library by Meta for building user interfaces out of reusable components. Dominant in modern web application development.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>💚 Vue.js</h4>
+                    <p>A progressive framework for building web interfaces. Known for a gentle learning curve and clear documentation.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🟢 Node.js</h4>
+                    <p>A runtime that lets JavaScript run on a server instead of in a browser. Enables full-stack JavaScript development.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <strong>JSON is not a library.</strong> JSON (JavaScript Object Notation) is a lightweight <em>data format</em> used to store and exchange data. It looks like JavaScript object syntax but is used across many languages, not just JavaScript.
+            </div>
+
+            <!-- Best Practices -->
+            <h2>✨ Best Practices</h2>
+
+            <div class="highlight-box">
+                <h4>Habits for interactivity</h4>
+                <ul>
+                    <li><strong>Pair transforms with transitions.</strong> A transform without a transition snaps instantly. Adding <code>transition: transform 0.3s ease</code> makes the change smooth.</li>
+                    <li><strong>Keep animations subtle.</strong> A gentle slide or fade adds polish. A spinning, bouncing, color-cycling header adds headaches.</li>
+                    <li><strong>Use external .js files.</strong> Keep JavaScript out of your HTML, just as you keep CSS in external stylesheets.</li>
+                    <li><strong>Place script tags at the bottom of the body.</strong> This ensures the HTML is loaded before JavaScript tries to find elements.</li>
+                    <li><strong>Use camelCase for variable and function names.</strong> It is the universal JavaScript convention.</li>
+                    <li><strong>Comment your functions.</strong> A short comment explaining what a function does saves time for anyone reading the code later.</li>
+                    <li><strong>Use getElementById or querySelector to find elements.</strong> They return exactly what you need without searching the entire page manually.</li>
+                    <li><strong>Test in multiple browsers.</strong> JavaScript behavior can vary across Chrome, Firefox, Safari, and Edge.</li>
+                    <li><strong>Don't use JavaScript when CSS can do the job.</strong> Hover effects, simple transitions, and basic animations are faster and smoother in CSS.</li>
+                    <li><strong>Validate your HTML and CSS after adding scripts.</strong> JavaScript errors can silently break page features.</li>
+                </ul>
+            </div>
+
+            <!-- Quick Reference -->
+            <h2>📚 Quick Reference</h2>
+
+            <div class="quick-ref">
+                <h3>Core Vocabulary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Transform property</td>
+                            <td>CSS property that moves, resizes, rotates, or skews an element</td>
+                        </tr>
+                        <tr>
+                            <td><code>translate()</code></td>
+                            <td>Transform function that moves an element from its current position</td>
+                        </tr>
+                        <tr>
+                            <td><code>scale()</code></td>
+                            <td>Transform function that resizes an element</td>
+                        </tr>
+                        <tr>
+                            <td><code>rotate()</code></td>
+                            <td>Transform function that spins an element clockwise or counter-clockwise</td>
+                        </tr>
+                        <tr>
+                            <td><code>skew()</code></td>
+                            <td>Transform function that tilts the sides of an element</td>
+                        </tr>
+                        <tr>
+                            <td><code>@keyframes</code></td>
+                            <td>CSS at-rule that defines the stages of an animation</td>
+                        </tr>
+                        <tr>
+                            <td>Animation properties</td>
+                            <td>CSS properties (name, duration, timing, delay, iteration) that apply a @keyframes animation to an element</td>
+                        </tr>
+                        <tr>
+                            <td>JavaScript</td>
+                            <td>A client-side scripting language used to add interactivity to webpages</td>
+                        </tr>
+                        <tr>
+                            <td>Client-side scripting</td>
+                            <td>Code that runs in the visitor's browser, not on the web server</td>
+                        </tr>
+                        <tr>
+                            <td>Object</td>
+                            <td>A container in JavaScript that holds related properties and methods</td>
+                        </tr>
+                        <tr>
+                            <td>Property (JS)</td>
+                            <td>A data value stored inside a JavaScript object</td>
+                        </tr>
+                        <tr>
+                            <td>Method</td>
+                            <td>An action (function) attached to a JavaScript object</td>
+                        </tr>
+                        <tr>
+                            <td>Variable</td>
+                            <td>A named container for a value, declared with <code>let</code> or <code>const</code></td>
+                        </tr>
+                        <tr>
+                            <td>Statement</td>
+                            <td>A single instruction in JavaScript</td>
+                        </tr>
+                        <tr>
+                            <td>Function</td>
+                            <td>A reusable block of code that runs when called</td>
+                        </tr>
+                        <tr>
+                            <td>Argument</td>
+                            <td>A value passed into a function when it is called</td>
+                        </tr>
+                        <tr>
+                            <td>Event</td>
+                            <td>Something that happens on a webpage (click, hover, load, submit)</td>
+                        </tr>
+                        <tr>
+                            <td>Event handler</td>
+                            <td>JavaScript code that runs in response to an event</td>
+                        </tr>
+                        <tr>
+                            <td>DOM</td>
+                            <td>Document Object Model, the browser's tree representation of a page's elements</td>
+                        </tr>
+                        <tr>
+                            <td><code>getElementById()</code></td>
+                            <td>DOM method that returns the element with a matching id</td>
+                        </tr>
+                        <tr>
+                            <td><code>querySelector()</code></td>
+                            <td>DOM method that returns the first element matching a CSS selector</td>
+                        </tr>
+                        <tr>
+                            <td>Hamburger icon</td>
+                            <td>A three-line menu button used on mobile websites to toggle navigation</td>
+                        </tr>
+                        <tr>
+                            <td>jQuery</td>
+                            <td>A popular JavaScript library that simplifies DOM manipulation and events</td>
+                        </tr>
+                        <tr>
+                            <td>JSON</td>
+                            <td>JavaScript Object Notation, a lightweight data format for storing and exchanging data</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Web Design Quick Guides</a></p>
+            <p>Responsive Web Design Quick Reference Guide</p>
+        </footer>
+    </div>
+</body>
+
+</html>
