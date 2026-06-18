@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 12: Getting Started with Bootstrap</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4338CA;
+            --primary-dark: #3730A3;
+            --accent: #06B6D4;
+            --success: #107C10;
+            --danger: #D83B01;
+            --warning: #FFB900;
+            --bg-dark: #1E1E1E;
+            --text-dark: #252525;
+            --text-light: #FAFAFA;
+            --code-bg: #2D2D30;
+            --border: #E1E1E1;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #4338CA 0%, #3730A3 100%);
+            min-height: 100vh;
+        }
+
+        .container { max-width: 950px; margin: 0 auto; padding: 40px 20px; }
+
+        header {
+            text-align: center; padding: 15px 20px; background: var(--bg-dark);
+            color: var(--text-light); position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+        header h1 {
+            font-family: 'Merriweather', serif; font-size: 1.6rem; margin-bottom: 5px;
+            background: linear-gradient(135deg, #A5B4FC 0%, #818CF8 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+        header p { font-size: 0.95rem; opacity: 0.9; color: #B4B4B4; }
+
+        main {
+            background: white; border-radius: 20px; padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow); margin-top: 20px;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif; font-size: 1.8rem; color: var(--primary-dark);
+            margin: 50px 0 25px 0; padding-bottom: 12px; border-bottom: 3px solid var(--primary);
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2:first-child { margin-top: 0; }
+        h3 { font-size: 1.35rem; color: var(--text-dark); margin: 35px 0 18px 0; font-weight: 700; }
+        h4 { font-size: 1.1rem; color: var(--primary-dark); margin: 25px 0 12px 0; font-weight: 600; }
+        p { margin-bottom: 18px; font-size: 1.05rem; }
+        ul, ol { margin: 0 0 18px 25px; font-size: 1.05rem; }
+        ul li, ol li { margin-bottom: 8px; }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            border-left: 5px solid var(--primary); padding: 25px;
+            border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .highlight-box h4 { margin-top: 0; color: var(--primary-dark); }
+
+        .tip-box {
+            background: linear-gradient(135deg, #ECFEFF 0%, #CFFAFE 100%);
+            border-left: 5px solid var(--accent); padding: 20px 25px;
+            border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .tip-box::before { content: "💡 "; font-size: 1.2rem; }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF3E0 0%, #FFF8E1 100%);
+            border-left: 5px solid var(--warning); padding: 20px 25px;
+            border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .warning-box::before { content: "⚠️ "; font-size: 1.2rem; }
+
+        .success-box {
+            background: linear-gradient(135deg, #E8F5E9 0%, #F1F8E9 100%);
+            border-left: 5px solid var(--success); padding: 20px 25px;
+            border-radius: 0 12px 12px 0; margin: 25px 0;
+        }
+        .success-box::before { content: "✅ "; font-size: 1.2rem; }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace; background: #F5F5F5;
+            padding: 3px 8px; border-radius: 4px; font-size: 0.9rem; color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg); color: #D4D4D4; padding: 20px; border-radius: 10px;
+            overflow-x: auto; margin: 20px 0; font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem; line-height: 1.6;
+        }
+        pre .tag { color: #569CD6; } pre .attr { color: #9CDCFE; } pre .string { color: #CE9178; }
+        pre .comment { color: #6A9955; } pre .class-val { color: #4EC9B0; } pre .punct { color: #D4D4D4; }
+
+        table {
+            width: 100%; border-collapse: collapse; margin: 25px 0; background: white;
+            border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        th, td { padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--border); }
+        th {
+            background: var(--primary); color: white; font-weight: 600;
+            text-transform: uppercase; font-size: 0.83rem; letter-spacing: 0.5px;
+        }
+        tr:hover { background: #F8F9FA; }
+        tr:last-child td { border-bottom: none; }
+
+        .concept-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px; margin: 25px 0;
+        }
+        .concept-card {
+            background: linear-gradient(135deg, #F8F9FA 0%, #FFFFFF 100%);
+            border: 2px solid var(--border); border-radius: 12px; padding: 25px; transition: all 0.3s ease;
+        }
+        .concept-card:hover {
+            border-color: var(--primary); box-shadow: 0 8px 25px rgba(67,56,202,0.15); transform: translateY(-3px);
+        }
+        .concept-card h4 { margin-top: 0; color: var(--primary-dark); display: flex; align-items: center; gap: 10px; }
+        .concept-card p { margin-bottom: 0; color: #666; font-size: 0.95rem; }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #EEF2FF 0%, #E0E7FF 100%);
+            border: 2px solid var(--primary); border-radius: 12px; padding: 20px; margin: 20px 0;
+        }
+        .syntax-box h4 { color: var(--primary-dark); margin-top: 0; margin-bottom: 10px; }
+        .syntax-box pre { margin: 0; background: #1E1E1E; }
+
+        .quick-ref {
+            background: var(--bg-dark); color: var(--text-light); padding: 30px;
+            border-radius: 15px; margin: 30px 0;
+        }
+        .quick-ref h3 { color: #A5B4FC; margin-top: 0; margin-bottom: 20px; }
+        .quick-ref table { background: #2D2D30; box-shadow: none; }
+        .quick-ref th { background: #3E3E42; }
+        .quick-ref td { color: #D4D4D4; border-color: #3E3E42; }
+        .quick-ref tr:hover { background: #383838; }
+        .quick-ref code { background: #1E1E1E; color: #9CDCFE; }
+
+        .comparison {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 25px 0;
+        }
+        .comparison-item { background: #F8F9FA; border-radius: 10px; padding: 20px; }
+        .comparison-item h4 { margin-top: 0; }
+        .comparison-item.good { border-left: 4px solid var(--success); }
+        .comparison-item.neutral { border-left: 4px solid var(--primary); }
+
+        /* Bootstrap color swatch grid */
+        .color-swatches {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+            gap: 12px; margin: 25px 0;
+        }
+        .swatch {
+            border-radius: 10px; overflow: hidden; box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+            text-align: center;
+        }
+        .swatch-color { height: 60px; }
+        .swatch-label {
+            padding: 8px 6px; font-size: 0.78rem; font-weight: 700;
+            font-family: 'Fira Code', monospace; background: white; color: #333;
+        }
+
+        /* Grid visual */
+        .grid-visual { background: #F8F9FA; border-radius: 12px; padding: 20px; margin: 25px 0; }
+        .grid-row { display: flex; gap: 8px; margin-bottom: 8px; }
+        .grid-row:last-child { margin-bottom: 0; }
+        .grid-col {
+            background: var(--primary); color: white; border-radius: 6px; padding: 14px 8px;
+            text-align: center; font-family: 'Fira Code', monospace; font-size: 0.78rem;
+            font-weight: 600; flex: 1;
+        }
+        .grid-col.alt { background: var(--primary-dark); }
+        .grid-col.wide { flex: 2; }
+        .grid-col.widest { flex: 3; }
+        .grid-col.narrow { flex: 1; }
+
+        /* Spacing shorthand visual */
+        .spacing-demo {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px; margin: 25px 0;
+        }
+        .spacing-card {
+            background: #EEF2FF; border-radius: 8px; padding: 16px; text-align: center;
+            border: 2px solid var(--primary);
+        }
+        .spacing-card code { font-size: 0.82rem; }
+        .spacing-card p { margin: 6px 0 0; font-size: 0.82rem; color: #555; }
+
+        /* CMS comparison cards */
+        .cms-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px; margin: 25px 0;
+        }
+        .cms-card {
+            background: #F8F9FA; border-radius: 12px; padding: 22px;
+            border-top: 5px solid var(--primary); text-align: center;
+        }
+        .cms-card h4 { margin-top: 0; color: var(--primary-dark); font-size: 1.15rem; }
+        .cms-card p { font-size: 0.9rem; color: #555; margin-bottom: 0; }
+
+        footer { text-align: center; padding: 40px 20px; color: white; margin-top: 40px; }
+        footer a { color: #A5B4FC; text-decoration: none; }
+        footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 1.3rem; }
+            main { padding: 30px 20px; }
+            h2 { font-size: 1.5rem; }
+            .concept-grid { grid-template-columns: 1fr; }
+            .comparison { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 12: Getting Started with Bootstrap</h1>
+        <p>Web Frameworks, the Bootstrap Grid, Navbar, Components, Utilities, and Content Management Systems</p>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Learning Objectives -->
+            <h2>🎯 Learning Objectives</h2>
+            <p>By the end of this guide, you will be able to:</p>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🏗️ Describe Bootstrap</h4>
+                    <p>Explain what a web framework is and how Bootstrap simplifies responsive design.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📄 Use the Starter Template</h4>
+                    <p>Create a Bootstrap webpage using the starter template and CDN links.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🧭 Build a Navbar</h4>
+                    <p>Add a responsive navigation bar with a hamburger menu using Bootstrap classes.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📦 Use Containers</h4>
+                    <p>Choose between <code>container</code> and <code>container-fluid</code> for layout.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🟦 Apply the Grid</h4>
+                    <p>Lay out content in responsive columns using Bootstrap's 12-column grid system.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎨 Style with Utilities</h4>
+                    <p>Apply Bootstrap color, spacing, image, text, and table utility classes.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⚡ Write jQuery</h4>
+                    <p>Understand the jQuery document ready event and use jQuery methods.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🌐 Describe CMS Platforms</h4>
+                    <p>Explain what a CMS is and compare WordPress, Joomla, and Drupal.</p>
+                </div>
+            </div>
+
+            <!-- What is Bootstrap -->
+            <h2>🏗️ What Is Bootstrap?</h2>
+
+            <p>
+                <strong>Bootstrap</strong> is a popular, mobile-first, front-end, responsive design
+                web framework developed by Twitter and released as an open-source project.
+                It provides a collection of ready-made HTML, CSS, and JavaScript components
+                that developers can use to build consistent, responsive websites without
+                writing every style rule from scratch.
+            </p>
+
+            <h3>What Is a Web Framework?</h3>
+
+            <p>
+                A <strong>web framework</strong> is a development tool that consists of HTML, CSS,
+                and JavaScript. It provides a standard foundation on which to build a website
+                and simplifies the coding process by providing access to predefined style sheets
+                and script files. Instead of writing all your own CSS, you apply Bootstrap's
+                pre-built class names to HTML elements and the styles apply automatically.
+            </p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>📱 Mobile-First</h4>
+                    <p>Bootstrap is designed mobile-first. Base styles target small screens, and larger breakpoints layer on enhancements, exactly as we learned in Guides 5 and 6.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🎨 Predefined Classes</h4>
+                    <p>Bootstrap contains hundreds of predefined CSS class names. Adding a class to an HTML element instantly applies polished, tested styles to it.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>⚡ JavaScript Components</h4>
+                    <p>Bootstrap includes JavaScript-powered components such as collapsible navbars, modals, tabs, and carousels, all built with jQuery.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>🔁 Consistency</h4>
+                    <p>Because Bootstrap resets browser defaults and applies consistent rules, pages look the same across Chrome, Firefox, Safari, and Edge.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Bootstrap vs. writing your own CSS.</strong> Writing your own CSS gives you complete control but requires much more time. Bootstrap gets you to a polished, responsive result quickly. Many professional developers use both: Bootstrap for structure and utilities, custom CSS for brand-specific overrides.
+            </div>
+
+            <!-- CDN -->
+            <h2>🌐 The Bootstrap CDN</h2>
+
+            <p>
+                To use Bootstrap, you either download its files or link to them from a
+                <strong>CDN (content delivery network)</strong>. A CDN is a network of servers
+                that delivers web content to visitors based on their geographic location.
+                The closest server to the visitor delivers the file, making the page load faster.
+            </p>
+
+            <p>
+                Linking to a CDN also means you don't have to host the Bootstrap files yourself.
+                Visitors who have already downloaded Bootstrap from the CDN for another site may
+                have it cached in their browser, making your page load even faster.
+            </p>
+
+            <h3>The Bootstrap Starter Template</h3>
+
+            <p>
+                The <strong>Bootstrap starter template</strong> is a minimal HTML 5 page that
+                includes the CDN links needed to activate Bootstrap. It includes all basic
+                HTML elements needed to create an HTML 5 webpage: DOCTYPE, html, head, and body
+                elements, along with the meta viewport tag and the Bootstrap CSS and JavaScript links.
+            </p>
+
+            <div class="syntax-box">
+                <h4>Bootstrap Starter Template Structure</h4>
+                <pre><span class="comment">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html</span> <span class="attr">lang</span>=<span class="string">"en"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;head&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">charset</span>=<span class="string">"UTF-8"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;meta</span> <span class="attr">name</span>=<span class="string">"viewport"</span>
+          <span class="attr">content</span>=<span class="string">"width=device-width, initial-scale=1.0"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;title&gt;</span>My Bootstrap Page<span class="tag">&lt;/title&gt;</span>
+
+    <span class="comment">&lt;!-- Bootstrap CSS (from CDN) --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="string">"stylesheet"</span>
+          <span class="attr">href</span>=<span class="string">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span>
+<span class="tag">&lt;body&gt;</span>
+
+    <span class="comment">&lt;!-- Your page content goes here --&gt;</span>
+
+    <span class="comment">&lt;!-- Bootstrap JS Bundle (includes Popper.js) --&gt;</span>
+    <span class="tag">&lt;script</span>
+        <span class="attr">src</span>=<span class="string">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;/script&gt;</span>
+<span class="tag">&lt;/body&gt;</span>
+<span class="tag">&lt;/html&gt;</span></pre>
+            </div>
+
+            <div class="warning-box">
+                <strong>Order matters.</strong> The Bootstrap CSS link goes in the <code>&lt;head&gt;</code>. The Bootstrap JavaScript bundle goes at the bottom of the <code>&lt;body&gt;</code>, just before the closing tag. The JS bundle includes <strong>Popper.js</strong>, a positioning library required by Bootstrap components like dropdowns and tooltips.
+            </div>
+
+            <!-- Containers -->
+            <h2>📦 Containers</h2>
+
+            <p>
+                Every Bootstrap layout starts with a <strong>container</strong>. Containers are
+                required to properly align and pad content. Bootstrap provides two main container classes.
+            </p>
+
+            <div class="comparison">
+                <div class="comparison-item neutral">
+                    <h4><code>container</code></h4>
+                    <p>Sets a fixed maximum width based on the current viewport size. The content stays centered and doesn't stretch the full width of very wide screens. Breakpoints determine the max-width at each size.</p>
+                </div>
+                <div class="comparison-item neutral">
+                    <h4><code>container-fluid</code></h4>
+                    <p>Sets the width to 100% of the viewport at all times. The content always spans the full browser width. Best for full-width sections like hero banners or background images.</p>
+                </div>
+            </div>
+
+            <div class="syntax-box">
+                <h4>Using Containers</h4>
+                <pre><span class="comment">&lt;!-- Fixed-width, centered container --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container"</span><span class="tag">&gt;</span>
+    Page content here
+<span class="tag">&lt;/div&gt;</span>
+
+<span class="comment">&lt;!-- Full-width fluid container --&gt;</span>
+<span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container-fluid"</span><span class="tag">&gt;</span>
+    Full-width content here
+<span class="tag">&lt;/div&gt;</span></pre>
+            </div>
+
+            <!-- Navbar -->
+            <h2>🧭 The Bootstrap Navbar</h2>
+
+            <p>
+                Bootstrap's <strong>navbar</strong> is a responsive navigation bar component.
+                It automatically collapses into a hamburger menu on small screens and expands
+                to a horizontal link row on larger screens. Bootstrap handles all of this
+                with class names and a small amount of JavaScript.
+            </p>
+
+            <h3>Key Navbar Classes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>navbar</code></td>
+                        <td>Identifies the element as a Bootstrap navbar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-expand-lg</code></td>
+                        <td>Expands the navbar horizontally on large screens and collapses it on smaller ones.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-dark</code></td>
+                        <td>Formats navbar link text as white for use on dark backgrounds.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-light</code></td>
+                        <td>Formats navbar link text as dark/black for use on light backgrounds.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-brand</code></td>
+                        <td>Styles the site logo or name as the main brand link in the navbar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-nav</code></td>
+                        <td>Styles the list of navigation links inside the navbar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>nav-item</code></td>
+                        <td>Applied to each list item (<code>&lt;li&gt;</code>) inside the navbar.</td>
+                    </tr>
+                    <tr>
+                        <td><code>nav-link</code></td>
+                        <td>Applied to each anchor tag inside a nav item.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-toggler</code></td>
+                        <td>Styles the hamburger button that appears on small screens.</td>
+                    </tr>
+                    <tr>
+                        <td><code>navbar-collapse</code></td>
+                        <td>Wraps the collapsible section of the navbar that the hamburger toggles.</td>
+                    </tr>
+                    <tr>
+                        <td><code>collapse</code></td>
+                        <td>Specifies collapsible content (hidden by default on small screens).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Navbar Background Color Classes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Background Color</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>bg-primary</code></td>
+                        <td>Blue</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-dark</code></td>
+                        <td>Near black</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-light</code></td>
+                        <td>Light gray</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-secondary</code></td>
+                        <td>Medium gray</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-success</code></td>
+                        <td>Green</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-danger</code></td>
+                        <td>Red</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-warning</code></td>
+                        <td>Orange/Yellow</td>
+                    </tr>
+                    <tr>
+                        <td><code>bg-info</code></td>
+                        <td>Teal/Cyan</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>The Hamburger Menu</h3>
+
+            <p>
+                The hamburger icon collapses the navbar on small screens.
+                Bootstrap builds it with a <code>&lt;button&gt;</code> that contains a
+                <code>&lt;span&gt;</code> with the class <code>navbar-toggler-icon</code>.
+                Bootstrap's JavaScript watches for clicks on that button and toggles the
+                visibility of the <code>navbar-collapse</code> section.
+            </p>
+
+            <div class="syntax-box">
+                <h4>A Bootstrap Navbar with Hamburger</h4>
+                <pre><span class="tag">&lt;nav</span> <span class="attr">class</span>=<span class="string">"navbar navbar-expand-lg navbar-dark bg-dark"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container"</span><span class="tag">&gt;</span>
+
+        <span class="comment">&lt;!-- Brand name or logo --&gt;</span>
+        <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="string">"navbar-brand"</span> <span class="attr">href</span>=<span class="string">"index.html"</span><span class="tag">&gt;</span>My Site<span class="tag">&lt;/a&gt;</span>
+
+        <span class="comment">&lt;!-- Hamburger button (shown only on small screens) --&gt;</span>
+        <span class="tag">&lt;button</span> <span class="attr">class</span>=<span class="string">"navbar-toggler"</span>
+                <span class="attr">type</span>=<span class="string">"button"</span>
+                <span class="attr">data-bs-toggle</span>=<span class="string">"collapse"</span>
+                <span class="attr">data-bs-target</span>=<span class="string">"#navMenu"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;span</span> <span class="attr">class</span>=<span class="string">"navbar-toggler-icon"</span><span class="tag">&gt;&lt;/span&gt;</span>
+        <span class="tag">&lt;/button&gt;</span>
+
+        <span class="comment">&lt;!-- Collapsible link list --&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"collapse navbar-collapse"</span> <span class="attr">id</span>=<span class="string">"navMenu"</span><span class="tag">&gt;</span>
+            <span class="tag">&lt;ul</span> <span class="attr">class</span>=<span class="string">"navbar-nav"</span><span class="tag">&gt;</span>
+                <span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="string">"nav-item"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="string">"nav-link"</span> <span class="attr">href</span>=<span class="string">"index.html"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+                <span class="tag">&lt;/li&gt;</span>
+                <span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="string">"nav-item"</span><span class="tag">&gt;</span>
+                    <span class="tag">&lt;a</span> <span class="attr">class</span>=<span class="string">"nav-link"</span> <span class="attr">href</span>=<span class="string">"about.html"</span><span class="tag">&gt;</span>About<span class="tag">&lt;/a&gt;</span>
+                <span class="tag">&lt;/li&gt;</span>
+            <span class="tag">&lt;/ul&gt;</span>
+        <span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/nav&gt;</span></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>Using # as a placeholder href.</strong> When you add links to a navbar but the destination pages don't exist yet, use <code>href="#"</code> as a placeholder. This lets you click the link without getting a "page not found" error during development.
+            </div>
+
+            <!-- Jumbotron -->
+            <h2>🟦 The Jumbotron</h2>
+
+            <p>
+                A <strong>jumbotron</strong> is a large, responsive box used to prominently
+                display webpage information. Jumbotrons are most commonly used for
+                <strong>hero content</strong> near the top of a page, such as a bold headline,
+                a short tagline, and a call-to-action button.
+            </p>
+
+            <p>
+                In Bootstrap 5, the jumbotron is no longer a built-in class. Instead, you
+                create the same effect by combining utility classes for padding, background
+                color, and rounded corners on any <code>&lt;div&gt;</code>.
+            </p>
+
+            <div class="syntax-box">
+                <h4>Creating a Jumbotron-Style Hero Section</h4>
+                <pre><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container mt-4"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"p-5 bg-light rounded-3"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;h1</span> <span class="attr">class</span>=<span class="string">"display-4"</span><span class="tag">&gt;</span>Welcome to Our Site<span class="tag">&lt;/h1&gt;</span>
+        <span class="tag">&lt;p</span> <span class="attr">class</span>=<span class="string">"lead"</span><span class="tag">&gt;</span>
+            A quick summary of what this site is about.
+        <span class="tag">&lt;/p&gt;</span>
+        <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"about.html"</span> <span class="attr">class</span>=<span class="string">"btn btn-primary btn-lg"</span><span class="tag">&gt;</span>
+            Learn More
+        <span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+            </div>
+
+            <!-- Bootstrap Colors -->
+            <h2>🎨 Bootstrap Color System</h2>
+
+            <p>
+                Bootstrap uses <strong>eight semantic colors</strong> to represent specific
+                meanings consistently across components. Each color has a name that signals
+                intent, and it appears as a suffix on class names like
+                <code>bg-*</code>, <code>btn-*</code>, <code>text-*</code>, and <code>alert-*</code>.
+            </p>
+
+            <div class="color-swatches">
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#0D6EFD;"></div>
+                    <div class="swatch-label">primary<br><span style="color:#888;font-weight:400">blue</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#6C757D;"></div>
+                    <div class="swatch-label">secondary<br><span style="color:#888;font-weight:400">med gray</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#198754;"></div>
+                    <div class="swatch-label">success<br><span style="color:#888;font-weight:400">green</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#DC3545;"></div>
+                    <div class="swatch-label">danger<br><span style="color:#888;font-weight:400">red</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#FFC107;"></div>
+                    <div class="swatch-label">warning<br><span style="color:#888;font-weight:400">orange/yel</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#0DCAF0;"></div>
+                    <div class="swatch-label">info<br><span style="color:#888;font-weight:400">teal</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#F8F9FA; border: 1px solid #ddd;"></div>
+                    <div class="swatch-label">light<br><span style="color:#888;font-weight:400">lt gray</span></div>
+                </div>
+                <div class="swatch">
+                    <div class="swatch-color" style="background:#212529;"></div>
+                    <div class="swatch-label">dark<br><span style="color:#888;font-weight:400">near black</span></div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>The Color Pattern</h4>
+                <p>The color name is always a suffix. The prefix tells you what property is being set:</p>
+                <ul>
+                    <li><code>bg-success</code> sets the background color to green.</li>
+                    <li><code>text-danger</code> sets the text color to red.</li>
+                    <li><code>btn-warning</code> creates an orange/yellow button.</li>
+                    <li><code>alert-info</code> creates a teal informational message box.</li>
+                </ul>
+            </div>
+
+            <!-- Spacing Utilities -->
+            <h2>📐 Spacing Utilities</h2>
+
+            <p>
+                Bootstrap makes it easy to add responsive margin and padding to any element
+                using shorthand utility classes. The pattern is consistent and follows the same
+                logic across all properties.
+            </p>
+
+            <h3>The Spacing Class Pattern</h3>
+
+            <p>
+                Spacing classes follow the format: <code>{property}{side}-{size}</code>
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Part</th>
+                        <th>Values</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Property</strong></td>
+                        <td><code>m</code> or <code>p</code></td>
+                        <td><code>m</code> for margin, <code>p</code> for padding.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Side</strong></td>
+                        <td><code>t</code> <code>b</code> <code>s</code> <code>e</code> <code>x</code> <code>y</code></td>
+                        <td>top, bottom, start (left), end (right), x (horizontal), y (vertical). Omit for all sides.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Size</strong></td>
+                        <td><code>0</code> to <code>5</code>, or <code>auto</code></td>
+                        <td>0 removes spacing; 5 is the largest; auto centers elements.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="spacing-demo">
+                <div class="spacing-card"><code>mt-3</code><p>margin top, size 3</p></div>
+                <div class="spacing-card"><code>mb-4</code><p>margin bottom, size 4</p></div>
+                <div class="spacing-card"><code>px-3</code><p>padding left and right, size 3</p></div>
+                <div class="spacing-card"><code>py-5</code><p>padding top and bottom, size 5</p></div>
+                <div class="spacing-card"><code>mx-auto</code><p>margin left and right auto (centers element)</p></div>
+                <div class="spacing-card"><code>p-0</code><p>remove all padding</p></div>
+            </div>
+
+            <!-- Grid System -->
+            <h2>🟦 The Bootstrap Grid System</h2>
+
+            <p>
+                The Bootstrap <strong>grid system</strong> is a 12-column, responsive layout
+                system built with CSS Flexbox. Content is placed into rows and columns.
+                The number of columns each piece of content occupies can change at different
+                viewport widths, letting you build layouts that reflow beautifully from phone
+                to desktop.
+            </p>
+
+            <h3>How the Grid Works</h3>
+
+            <ol>
+                <li>A <strong>container</strong> or <strong>container-fluid</strong> wraps the grid.</li>
+                <li>A <code>&lt;div class="row"&gt;</code> creates a horizontal row.</li>
+                <li><code>&lt;div class="col-*"&gt;</code> elements inside the row define the columns.</li>
+                <li>Column numbers must add up to <strong>12</strong> per row.</li>
+            </ol>
+
+            <h3>Column Classes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Applies At</th>
+                        <th>Example Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>col</code></td>
+                        <td>All screen sizes</td>
+                        <td>Equal-width columns that share available space equally.</td>
+                    </tr>
+                    <tr>
+                        <td><code>col-{n}</code></td>
+                        <td>All screen sizes</td>
+                        <td>Exactly n columns wide out of 12 (e.g., <code>col-6</code> = half width).</td>
+                    </tr>
+                    <tr>
+                        <td><code>col-sm-{n}</code></td>
+                        <td>576px and wider</td>
+                        <td>n columns wide on small screens and up; full width below.</td>
+                    </tr>
+                    <tr>
+                        <td><code>col-md-{n}</code></td>
+                        <td>768px and wider</td>
+                        <td>n columns wide on medium screens and up; full width below.</td>
+                    </tr>
+                    <tr>
+                        <td><code>col-lg-{n}</code></td>
+                        <td>992px and wider</td>
+                        <td>n columns wide on large screens and up; full width below.</td>
+                    </tr>
+                    <tr>
+                        <td><code>col-xl-{n}</code></td>
+                        <td>1200px and wider</td>
+                        <td>n columns wide on extra-large screens and up.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Grid Layout Examples</h3>
+
+            <div class="grid-visual">
+                <p style="font-size:0.85rem;color:#666;margin-bottom:10px;"><strong>Three equal columns: col-4 col-4 col-4</strong></p>
+                <div class="grid-row">
+                    <div class="grid-col">col-4</div>
+                    <div class="grid-col alt">col-4</div>
+                    <div class="grid-col">col-4</div>
+                </div>
+
+                <p style="font-size:0.85rem;color:#666;margin:14px 0 10px;"><strong>Two unequal columns: col-8 col-4</strong></p>
+                <div class="grid-row">
+                    <div class="grid-col wide">col-8</div>
+                    <div class="grid-col alt">col-4</div>
+                </div>
+
+                <p style="font-size:0.85rem;color:#666;margin:14px 0 10px;"><strong>Responsive: col-12 col-md-6 (stacks on mobile, side-by-side on tablet)</strong></p>
+                <div class="grid-row">
+                    <div class="grid-col">col-12 col-md-6</div>
+                    <div class="grid-col alt">col-12 col-md-6</div>
+                </div>
+            </div>
+
+            <div class="syntax-box">
+                <h4>A Three-Column Grid Row</h4>
+                <pre><span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"container"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"row"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"col-12 col-md-4"</span><span class="tag">&gt;</span>Column 1<span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"col-12 col-md-4"</span><span class="tag">&gt;</span>Column 2<span class="tag">&lt;/div&gt;</span>
+        <span class="tag">&lt;div</span> <span class="attr">class</span>=<span class="string">"col-12 col-md-4"</span><span class="tag">&gt;</span>Column 3<span class="tag">&lt;/div&gt;</span>
+    <span class="tag">&lt;/div&gt;</span>
+<span class="tag">&lt;/div&gt;</span></pre>
+            </div>
+
+            <!-- Images, Text, Tables -->
+            <h2>🖼️ Images, Text, and Tables</h2>
+
+            <h3>Responsive Images</h3>
+
+            <p>
+                A <strong>responsive image</strong> grows and shrinks to fit its container.
+                Bootstrap includes a predefined style rule for the <code>img-fluid</code> class
+                that sets <code>max-width: 100%</code> and <code>height: auto</code>.
+                Simply add the class to any <code>&lt;img&gt;</code> element.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>img-fluid</code></td>
+                        <td>Makes the image responsive (scales with its container).</td>
+                    </tr>
+                    <tr>
+                        <td><code>rounded</code></td>
+                        <td>Adds slightly rounded corners to the image.</td>
+                    </tr>
+                    <tr>
+                        <td><code>rounded-circle</code></td>
+                        <td>Clips the image into a circle. Best with square images.</td>
+                    </tr>
+                    <tr>
+                        <td><code>img-thumbnail</code></td>
+                        <td>Adds a rounded border to make the image look like a thumbnail.</td>
+                    </tr>
+                    <tr>
+                        <td><code>float-start</code></td>
+                        <td>Floats the image to the left with text wrapping on the right.</td>
+                    </tr>
+                    <tr>
+                        <td><code>float-end</code></td>
+                        <td>Floats the image to the right with text wrapping on the left.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Text Utilities</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>display-1</code> through <code>display-6</code></td>
+                        <td>Extra-large heading styles, larger than standard h1-h6.</td>
+                    </tr>
+                    <tr>
+                        <td><code>lead</code></td>
+                        <td>Makes a paragraph slightly larger and lighter for introductory text.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-center</code></td>
+                        <td>Centers text horizontally.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-start</code> / <code>text-end</code></td>
+                        <td>Aligns text left or right.</td>
+                    </tr>
+                    <tr>
+                        <td><code>fw-bold</code></td>
+                        <td>Makes text bold (font-weight: bold).</td>
+                    </tr>
+                    <tr>
+                        <td><code>fst-italic</code></td>
+                        <td>Makes text italic.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-primary</code></td>
+                        <td>Sets text color to the Bootstrap primary blue.</td>
+                    </tr>
+                    <tr>
+                        <td><code>text-muted</code></td>
+                        <td>Sets text to a muted gray for secondary content.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Table Classes</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Class</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>table</code></td>
+                        <td>Required base class. Applies Bootstrap's base table styles.</td>
+                    </tr>
+                    <tr>
+                        <td><code>table-striped</code></td>
+                        <td>Alternating background colors on odd and even rows.</td>
+                    </tr>
+                    <tr>
+                        <td><code>table-hover</code></td>
+                        <td>Highlights a row when the mouse pointer is over it.</td>
+                    </tr>
+                    <tr>
+                        <td><code>table-bordered</code></td>
+                        <td>Adds borders on all sides of the table and cells.</td>
+                    </tr>
+                    <tr>
+                        <td><code>table-dark</code></td>
+                        <td>Dark background with light text on the entire table.</td>
+                    </tr>
+                    <tr>
+                        <td><code>table-responsive</code></td>
+                        <td>Wraps the table in a horizontally scrollable container on small screens.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>A Styled Bootstrap Table</h4>
+                <pre><span class="tag">&lt;table</span> <span class="attr">class</span>=<span class="string">"table table-striped table-hover table-bordered"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;thead</span> <span class="attr">class</span>=<span class="string">"table-dark"</span><span class="tag">&gt;</span>
+        <span class="tag">&lt;tr&gt;</span>
+            <span class="tag">&lt;th&gt;</span>Name<span class="tag">&lt;/th&gt;</span>
+            <span class="tag">&lt;th&gt;</span>Role<span class="tag">&lt;/th&gt;</span>
+        <span class="tag">&lt;/tr&gt;</span>
+    <span class="tag">&lt;/thead&gt;</span>
+    <span class="tag">&lt;tbody&gt;</span>
+        <span class="tag">&lt;tr&gt;&lt;td&gt;</span>Maya<span class="tag">&lt;/td&gt;&lt;td&gt;</span>Designer<span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+        <span class="tag">&lt;tr&gt;&lt;td&gt;</span>Jordan<span class="tag">&lt;/td&gt;&lt;td&gt;</span>Developer<span class="tag">&lt;/td&gt;&lt;/tr&gt;</span>
+    <span class="tag">&lt;/tbody&gt;</span>
+<span class="tag">&lt;/table&gt;</span></pre>
+            </div>
+
+            <!-- jQuery -->
+            <h2>⚡ jQuery and Bootstrap</h2>
+
+            <p>
+                <strong>jQuery</strong> is a JavaScript library that simplifies selecting HTML
+                elements and performing actions on them. Bootstrap relies on jQuery for its
+                interactive components, including the collapsible navbar, modal dialogs,
+                and dropdown menus.
+            </p>
+
+            <h3>The Document Ready Event</h3>
+
+            <p>
+                The most important jQuery pattern is the <strong>document ready event</strong>.
+                Any jQuery code placed inside this function runs only after the entire HTML
+                page has finished loading, ensuring all elements exist before your script
+                tries to find them.
+            </p>
+
+            <div class="syntax-box">
+                <h4>The jQuery Document Ready Pattern</h4>
+                <pre><span class="comment">// jQuery document ready event</span>
+$(<span class="string">document</span>).ready(<span class="string">function</span>() {
+
+    <span class="comment">// All jQuery code goes inside here</span>
+    $(<span class="string">".my-button"</span>).click(<span class="string">function</span>() {
+        $(<span class="string">"#message"</span>).show();
+    });
+
+});</pre>
+            </div>
+
+            <h3>Common jQuery Methods</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>.show()</code></td>
+                        <td>Makes a hidden element visible.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.hide()</code></td>
+                        <td>Hides a visible element.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.toggle()</code></td>
+                        <td>Alternates between show and hide each time it is called.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.click()</code></td>
+                        <td>Attaches a function to run when the element is clicked.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.addClass()</code></td>
+                        <td>Adds a CSS class to the selected element.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.removeClass()</code></td>
+                        <td>Removes a CSS class from the selected element.</td>
+                    </tr>
+                    <tr>
+                        <td><code>.css()</code></td>
+                        <td>Gets or sets a CSS property value directly on the element.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Custom CSS -->
+            <h2>🎨 Adding Custom Styles</h2>
+
+            <p>
+                Bootstrap's predefined styles are a starting point, not a ceiling.
+                You can override or extend them with your own stylesheet linked
+                <strong>after</strong> the Bootstrap CDN link. Rules in your file
+                that share the same selector as Bootstrap rules will take effect because
+                they appear later in the cascade.
+            </p>
+
+            <p>
+                You can also write custom media queries using the same breakpoints Bootstrap
+                uses (576px, 768px, 992px, 1200px, 1400px) to coordinate your styles
+                with Bootstrap's grid behavior at every viewport size.
+            </p>
+
+            <div class="syntax-box">
+                <h4>Linking a Custom Stylesheet After Bootstrap</h4>
+                <pre><span class="tag">&lt;head&gt;</span>
+    <span class="comment">&lt;!-- Bootstrap CSS first --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="string">"stylesheet"</span>
+          <span class="attr">href</span>=<span class="string">"https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"</span><span class="tag">&gt;</span>
+
+    <span class="comment">&lt;!-- Your custom CSS second (overrides Bootstrap where needed) --&gt;</span>
+    <span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="string">"stylesheet"</span> <span class="attr">href</span>=<span class="string">"styles.css"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;/head&gt;</span></pre>
+            </div>
+
+            <!-- ARIA -->
+            <h2>♿ Accessibility with ARIA</h2>
+
+            <p>
+                <strong>ARIA</strong> stands for <strong>Accessible Rich Internet Applications</strong>.
+                ARIA attributes are added to HTML elements to provide additional information to
+                screen readers and assistive technology, especially for interactive components
+                like navbars and modals that wouldn't otherwise communicate their state.
+            </p>
+
+            <p>
+                Bootstrap adds ARIA attributes automatically on many of its components.
+                For example, the hamburger button includes <code>aria-expanded="false"</code>
+                (updated to <code>true</code> by JavaScript when the menu opens) and
+                <code>aria-label</code> to describe the button's purpose.
+            </p>
+
+            <!-- CMS -->
+            <h2>🌐 Content Management Systems</h2>
+
+            <p>
+                A <strong>content management system (CMS)</strong> is an online system used to
+                manage website content. A CMS lets non-technical users create, edit, and publish
+                pages without knowing any HTML or CSS. It separates content from design, similar
+                to how CSS separates style from HTML structure.
+            </p>
+
+            <h3>CMS Architecture</h3>
+
+            <p>
+                A typical CMS consists of two parts that work together:
+            </p>
+
+            <div class="comparison">
+                <div class="comparison-item neutral">
+                    <h4>CMA (Content Management Application)</h4>
+                    <p>The editor-facing side. Content authors use it to add, remove, and modify content without writing HTML. Think of it as the dashboard or admin panel.</p>
+                </div>
+                <div class="comparison-item neutral">
+                    <h4>CDA (Content Delivery Application)</h4>
+                    <p>The visitor-facing side. It takes the content from the database and assembles it into finished HTML pages for the visitor's browser.</p>
+                </div>
+            </div>
+
+            <p>
+                CMSs are especially useful for organizations with many content contributors.
+                The web developer sets up the design once and "locks it down," so that authors
+                can only update content rather than accidentally change the layout.
+            </p>
+
+            <h3>Popular CMS Platforms</h3>
+
+            <div class="cms-grid">
+                <div class="cms-card">
+                    <h4>WordPress</h4>
+                    <p>The most widely used CMS, powering roughly 35% of all websites with over 60% CMS market share. Used for blogs, business sites, and e-commerce. Offers thousands of plugins and themes.</p>
+                </div>
+                <div class="cms-card">
+                    <h4>Joomla</h4>
+                    <p>The second most popular CMS. Open-source and ideal for experienced developers who enjoy coding. Used for e-commerce, nonprofit, and government websites.</p>
+                </div>
+                <div class="cms-card">
+                    <h4>Drupal</h4>
+                    <p>The third most popular CMS. Open-source, distributed under the GNU General Public License. Favored by high-traffic websites in transportation, healthcare, higher education, and nonprofits.</p>
+                </div>
+            </div>
+
+            <!-- Sass -->
+            <h2>🔧 Sass: Bootstrap Under the Hood</h2>
+
+            <p>
+                <strong>Sass</strong> stands for <strong>Syntactically Awesome Style Sheets</strong>.
+                It is a CSS extension language that adds features like variables, nesting,
+                and reusable mixins to CSS. Bootstrap itself is written in Sass and then
+                compiled to standard CSS before it is distributed.
+            </p>
+
+            <p>
+                As a Bootstrap user, you do not need to know Sass. But if you want to
+                customize Bootstrap at a deep level (changing the default blue to your
+                brand color throughout the entire framework), Sass is the tool for it.
+            </p>
+
+            <!-- Best Practices -->
+            <h2>✨ Best Practices</h2>
+
+            <div class="highlight-box">
+                <h4>Habits for working with Bootstrap</h4>
+                <ul>
+                    <li><strong>Link Bootstrap CSS before your custom stylesheet.</strong> Your styles will override Bootstrap's where selectors match, because they come later in the cascade.</li>
+                    <li><strong>Link Bootstrap JS at the bottom of the body.</strong> Place the script bundle just before <code>&lt;/body&gt;</code> so the HTML is parsed before the script runs.</li>
+                    <li><strong>Start with a container.</strong> Every Bootstrap layout should start with <code>container</code> or <code>container-fluid</code> wrapping your rows and columns.</li>
+                    <li><strong>Column totals must equal 12.</strong> If columns in a row add up to more than 12, the extras wrap to a new line.</li>
+                    <li><strong>Use semantic color names correctly.</strong> Apply <code>btn-danger</code> for genuinely dangerous actions, not just because red looks good.</li>
+                    <li><strong>Make every image responsive.</strong> Add <code>img-fluid</code> to every <code>&lt;img&gt;</code> inside a Bootstrap layout.</li>
+                    <li><strong>Add ARIA attributes to interactive components.</strong> Bootstrap's components include them automatically, but any custom interactive elements need them too.</li>
+                    <li><strong>Validate your HTML.</strong> Bootstrap works with valid HTML. Structural errors can break component behavior.</li>
+                </ul>
+            </div>
+
+            <!-- Quick Reference -->
+            <h2>📚 Quick Reference</h2>
+
+            <div class="quick-ref">
+                <h3>Core Vocabulary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Term</th>
+                            <th>Definition</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Bootstrap</td>
+                            <td>A popular, mobile-first, front-end, responsive design web framework</td>
+                        </tr>
+                        <tr>
+                            <td>Web framework</td>
+                            <td>A development tool consisting of HTML, CSS, and JavaScript that provides a standard foundation for building websites</td>
+                        </tr>
+                        <tr>
+                            <td>CDN</td>
+                            <td>Content delivery network: a network of servers that delivers web content based on the user's geographic location</td>
+                        </tr>
+                        <tr>
+                            <td>Starter template</td>
+                            <td>A minimal HTML 5 page that includes the CDN links needed to activate Bootstrap</td>
+                        </tr>
+                        <tr>
+                            <td>Popper.js</td>
+                            <td>A JavaScript library that helps position elements such as dropdowns and tooltips on a webpage; included in Bootstrap's JS bundle</td>
+                        </tr>
+                        <tr>
+                            <td>Container</td>
+                            <td>A Bootstrap class that wraps content at a fixed max-width based on the viewport</td>
+                        </tr>
+                        <tr>
+                            <td>Container-fluid</td>
+                            <td>A Bootstrap class that sets content width to 100% of the viewport</td>
+                        </tr>
+                        <tr>
+                            <td>Navbar</td>
+                            <td>A responsive Bootstrap navigation bar component</td>
+                        </tr>
+                        <tr>
+                            <td>Jumbotron</td>
+                            <td>A large, responsive box used to prominently display webpage information (often hero content)</td>
+                        </tr>
+                        <tr>
+                            <td>Bootstrap grid</td>
+                            <td>A 12-column, responsive layout system built with Flexbox</td>
+                        </tr>
+                        <tr>
+                            <td>img-fluid</td>
+                            <td>Bootstrap class that makes an image responsive by setting max-width to 100% and height to auto</td>
+                        </tr>
+                        <tr>
+                            <td>jQuery</td>
+                            <td>A JavaScript library used by Bootstrap for interactive components</td>
+                        </tr>
+                        <tr>
+                            <td>Document ready event</td>
+                            <td>A jQuery event that fires when the entire HTML page has loaded, signaling it is safe to run scripts</td>
+                        </tr>
+                        <tr>
+                            <td>ARIA</td>
+                            <td>Accessible Rich Internet Applications: attributes added to HTML to improve screen reader support</td>
+                        </tr>
+                        <tr>
+                            <td>Sass</td>
+                            <td>Syntactically Awesome Style Sheets: a CSS extension language used to write Bootstrap's source code</td>
+                        </tr>
+                        <tr>
+                            <td>CMS</td>
+                            <td>Content management system: an online system used to manage website content without requiring HTML knowledge</td>
+                        </tr>
+                        <tr>
+                            <td>CMA</td>
+                            <td>Content management application: the author-facing part of a CMS for adding and editing content</td>
+                        </tr>
+                        <tr>
+                            <td>CDA</td>
+                            <td>Content delivery application: the visitor-facing part of a CMS that assembles finished pages</td>
+                        </tr>
+                        <tr>
+                            <td>WordPress</td>
+                            <td>The most widely used CMS, powering roughly 35% of all websites</td>
+                        </tr>
+                        <tr>
+                            <td>Joomla</td>
+                            <td>The second most popular CMS; open-source, ideal for experienced developers</td>
+                        </tr>
+                        <tr>
+                            <td>Drupal</td>
+                            <td>The third most popular CMS; open-source, favored by high-traffic websites</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p><a href="index.html">← Back to Web Design Quick Guides</a></p>
+            <p>Responsive Web Design Quick Reference Guide</p>
+        </footer>
+    </div>
+</body>
+</html>
