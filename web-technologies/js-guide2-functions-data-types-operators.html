@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 2: Working with Functions, Data Types, and Operators</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* Scope diagram */
+        .scope-diagram {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .scope-box {
+            border: 2px dashed #A8A29E;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .scope-box.global {
+            background: rgba(59, 130, 246, 0.06);
+            border-color: #60A5FA;
+        }
+
+        .scope-box .scope-label {
+            font-weight: 700;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #2563EB;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .scope-box.function {
+            background: rgba(245, 158, 11, 0.08);
+            border-color: var(--primary);
+            margin-top: 15px;
+            padding: 18px;
+        }
+
+        .scope-box.function .scope-label {
+            color: var(--primary-dark);
+        }
+
+        .scope-box.block {
+            background: rgba(16, 185, 129, 0.08);
+            border-color: var(--success);
+            margin-top: 15px;
+            padding: 16px;
+        }
+
+        .scope-box.block .scope-label {
+            color: #047857;
+        }
+
+        .scope-box p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: #57534E;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Console mockup */
+        .console-mock {
+            background: #1C1917;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 22px 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .console-mock .console-bar {
+            background: #292524;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .console-mock .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .console-mock .dot.red { background: #EF4444; }
+        .console-mock .dot.yellow { background: #F59E0B; }
+        .console-mock .dot.green { background: #10B981; }
+
+        .console-mock .console-title {
+            color: #A8A29E;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .console-mock .console-body {
+            padding: 16px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        .console-mock .console-line {
+            padding: 4px 0;
+            color: #D6D3D1;
+        }
+
+        .console-mock .console-error {
+            color: #FCA5A5;
+            border-left: 3px solid #EF4444;
+            padding-left: 10px;
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .console-mock .console-arrow {
+            color: #60A5FA;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 2: Working with Functions, Data Types, and Operators</h1>
+        <p>Functions, Events, Scope, Primitive Types, Operators, Precedence, and the Browser Console</p>
+        <nav class="nav-pills">
+            <a href="#section-functions" class="nav-pill">Functions</a>
+            <a href="#section-events" class="nav-pill">Events</a>
+            <a href="#section-builtin" class="nav-pill">Built-In Functions</a>
+            <a href="#section-scope" class="nav-pill">Scope</a>
+            <a href="#section-data-types" class="nav-pill">Data Types</a>
+            <a href="#section-operators" class="nav-pill">Operators</a>
+            <a href="#section-precedence" class="nav-pill">Precedence</a>
+            <a href="#section-forms" class="nav-pill">Form Controls</a>
+            <a href="#section-console" class="nav-pill">Console</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">f()</div>
+                <div>
+                    <h2>Functions, Types, and Operators</h2>
+                    <p>Functions let you package logic into reusable blocks. Data types determine what kind of information a variable can hold. Operators combine values into new results. Together, these three concepts form the working vocabulary you will use in nearly every JavaScript program you write.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-functions">🧩 Working with Functions</h2>
+
+            <h3>Defining a Function</h3>
+            <p>A <strong>function</strong> is a collection of statements that share a common purpose or that calculate and return a value. Functions let you write a block of logic once and reuse it anywhere in a program. The statements that make up a function are enclosed in curly braces, forming what is known as a <strong>command block</strong>.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Named Function Definition</h4>
+                <pre><code><span class="keyword">function</span> <span class="func">functionName</span>(<span class="var">parameter1</span>, <span class="var">parameter2</span>) {
+  <span class="comment">// statements that make up the function</span>
+}</code></pre>
+            </div>
+
+            <p>A <strong>named function</strong> is assigned an identifier so it can be referenced and called elsewhere in the program. A <strong>parameter</strong> is a variable listed in the function definition that receives a value when the function is called. Functions can be defined with zero, one, or multiple parameters.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">greetCustomer</span>(<span class="var">customerName</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Welcome, "</span> + <span class="var">customerName</span> + <span class="string">"!"</span>);
+}</code></pre>
+
+            <h3>Anonymous Functions</h3>
+            <p>An <strong>anonymous function</strong> is a function defined without a name. Because it has no identifier, it cannot be called by name elsewhere in the program. Anonymous functions are typically defined at the exact place they are needed, such as directly inside an event handler or as an argument to another function.</p>
+
+            <pre><code><span class="comment">// An anonymous function assigned to a variable</span>
+<span class="keyword">const</span> <span class="var">squareNumber</span> = <span class="keyword">function</span>(<span class="var">value</span>) {
+  <span class="keyword">return</span> <span class="var">value</span> * <span class="var">value</span>;
+};</code></pre>
+
+            <div class="tip-box">
+                Use a named function when the same logic needs to be called from multiple places. Use an anonymous function for a one-time task tied to a single event or a single call.
+            </div>
+
+            <h3>Calling a Function</h3>
+            <p>To <strong>call</strong> a function means to execute it using an expression containing the function's name followed by parentheses. Any values placed inside those parentheses are called <strong>arguments</strong> (sometimes called <strong>actual parameters</strong>). Sending these values to a function's parameters is known as <strong>passing arguments</strong>.</p>
+
+            <pre><code><span class="comment">// Function definition</span>
+<span class="keyword">function</span> <span class="func">calculateArea</span>(<span class="var">width</span>, <span class="var">height</span>) {
+  <span class="keyword">return</span> <span class="var">width</span> * <span class="var">height</span>;
+}
+
+<span class="comment">// Function call, passing two arguments</span>
+<span class="keyword">let</span> <span class="var">roomArea</span> = <span class="func">calculateArea</span>(<span class="num">12</span>, <span class="num">9</span>);</code></pre>
+
+            <h3>Returning a Value from a Function</h3>
+            <p>A <code>return</code> statement sends a value back to whatever expression called the function. Once a <code>return</code> statement executes, the function stops running immediately; any code after it inside the same function is never reached. A function can contain multiple <code>return</code> statements as long as only one of them executes per call, often inside different branches of a conditional structure.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">classifyTemperature</span>(<span class="var">degreesF</span>) {
+  <span class="keyword">if</span> (<span class="var">degreesF</span> >= <span class="num">90</span>) {
+    <span class="keyword">return</span> <span class="string">"Hot"</span>;
+  }
+  <span class="keyword">if</span> (<span class="var">degreesF</span> >= <span class="num">60</span>) {
+    <span class="keyword">return</span> <span class="string">"Mild"</span>;
+  }
+  <span class="keyword">return</span> <span class="string">"Cold"</span>;
+}
+
+<span class="keyword">let</span> <span class="var">result</span> = <span class="func">classifyTemperature</span>(<span class="num">72</span>); <span class="comment">// "Mild"</span></code></pre>
+
+            <div class="warning-box">
+                A function without a <code>return</code> statement still completes successfully, but the expression that called it receives <code>undefined</code>. Only include a <code>return</code> statement when the function is meant to produce a usable value.
+            </div>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-events">🖱️ Managing Events with Functions</h2>
+
+            <h3>Event Handlers as HTML Attributes</h3>
+            <p>The simplest way to tie a function to an event is an event handler attribute directly on an HTML element. This approach is easy to read, but it has a drawback: it mixes JavaScript logic into the HTML file, making the page harder to maintain as a project grows.</p>
+
+            <pre><code><span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="string">"showConfirmation()"</span><span class="tag">&gt;</span>Submit Order<span class="tag">&lt;/button&gt;</span></code></pre>
+
+            <h3>Events as Object Properties</h3>
+            <p>A function can also be attached to an event by assigning it directly to a property of a page object in JavaScript code, rather than in HTML markup. This keeps logic out of the HTML, but has two limitations: you cannot pass custom parameter values to the function this way, and only one function can be assigned to a given event property at a time (assigning a second function overwrites the first).</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Event as an Object Property</h4>
+                <pre><code><span class="var">objectReference</span>.<span class="var">onevent</span> = <span class="var">functionName</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">showConfirmation</span>() {
+  <span class="var">window</span>.<span class="func">alert</span>(<span class="string">"Order submitted!"</span>);
+}
+
+<span class="comment">// Note: no parentheses after functionName, since we are</span>
+<span class="comment">// assigning a reference to the function, not calling it</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"submitBtn"</span>).<span class="var">onclick</span> = <span class="func">showConfirmation</span>;</code></pre>
+
+            <h3>Event Listeners</h3>
+            <p>An <strong>event listener</strong> is a method that listens for an event as it travels through the page, and runs a function when that event occurs. Unlike the previous two approaches, a single object can have multiple listeners attached to the same event, and each listener can be added or removed independently.</p>
+
+            <h4>The Event Model: Capture and Bubbling Phases</h4>
+            <p>JavaScript's <strong>event model</strong> describes how an event travels through the page in two phases:</p>
+            <ul>
+                <li><strong>Capture phase:</strong> the event travels from the most general object (the browser window) down through the page structure to the most specific element involved (for example, the exact button that was clicked).</li>
+                <li><strong>Bubbling phase:</strong> the event then travels back up, from that specific element through its containing elements, ending again at the browser window.</li>
+            </ul>
+
+            <p>An event listener can be configured to respond during either the capture phase or the bubbling phase. Most listeners use the bubbling phase, which is the default.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: addEventListener()</h4>
+                <pre><code><span class="var">objectReference</span>.<span class="func">addEventListener</span>(<span class="string">"event"</span>, <span class="var">functionName</span>, <span class="var">useCapture</span>);</code></pre>
+            </div>
+
+            <p>The method takes three parameters: the event name (as a string, without the <code>on</code> prefix), the function to run, and an optional Boolean indicating whether to use the capture phase (<code>true</code>) or the bubbling phase (<code>false</code>, the default).</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">highlightRow</span>() {
+  <span class="keyword">this</span>.<span class="var">style</span>.<span class="var">backgroundColor</span> = <span class="string">"#FDE68A"</span>;
+}
+
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderRow"</span>).<span class="func">addEventListener</span>(<span class="string">"click"</span>, <span class="func">highlightRow</span>, <span class="keyword">false</span>);</code></pre>
+
+            <h3>Events and Anonymous Functions</h3>
+            <p>An anonymous function can be defined directly inside an event handler attribute or inside <code>addEventListener()</code>. This is useful when you need to pass specific argument values to a named function in response to an event, since assigning the named function directly (as shown above) does not allow custom arguments.</p>
+
+            <pre><code><span class="comment">// Anonymous function wraps a named function call with an argument</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"resetBtn"</span>).<span class="func">addEventListener</span>(<span class="string">"click"</span>, <span class="keyword">function</span>() {
+  <span class="func">resetForm</span>(<span class="string">"orderForm"</span>);
+});</code></pre>
+
+            <h3>Applying a Function to the Page Load Event</h3>
+            <p>A common pattern is attaching a setup function to the page's <code>load</code> event so that form defaults, initial values, or other listeners are configured as soon as the page is ready.</p>
+
+            <pre><code><span class="var">window</span>.<span class="func">addEventListener</span>(<span class="string">"load"</span>, <span class="func">initializeForm</span>);
+
+<span class="keyword">function</span> <span class="func">initializeForm</span>() {
+  <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"quantity"</span>).<span class="var">value</span> = <span class="num">1</span>;
+}</code></pre>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-builtin">⚙️ Using Built-In JavaScript Functions</h2>
+
+            <p>JavaScript provides many <strong>built-in functions</strong> that perform common tasks without requiring you to write the logic yourself. These functions are called the same way you call any function you define: by name, followed by parentheses containing any required arguments.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Built-In Function</th>
+                        <th>Purpose</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>parseInt()</code></td>
+                        <td>Converts a string to an integer</td>
+                        <td><code>parseInt("42")</code> &rarr; <code>42</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>parseFloat()</code></td>
+                        <td>Converts a string to a floating-point number</td>
+                        <td><code>parseFloat("3.14")</code> &rarr; <code>3.14</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>isNaN()</code></td>
+                        <td>Tests whether a value is "Not a Number"</td>
+                        <td><code>isNaN("abc")</code> &rarr; <code>true</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>String()</code></td>
+                        <td>Converts a value to a string</td>
+                        <td><code>String(2026)</code> &rarr; <code>"2026"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>Number()</code></td>
+                        <td>Converts a value to a number</td>
+                        <td><code>Number("18")</code> &rarr; <code>18</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>encodeURIComponent()</code></td>
+                        <td>Encodes special characters for use in a URL</td>
+                        <td><code>encodeURIComponent("a b")</code> &rarr; <code>"a%20b"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                Built-in functions belong to JavaScript itself and are available everywhere, with no setup required. This differs from methods, which belong to a specific object and are called using dot notation, such as <code>document.write()</code>.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-scope">🔭 Understanding Variable Scope</h2>
+
+            <p><strong>Scope</strong> refers to where in a program a variable or function can be referenced. JavaScript recognizes several layers of scope, determined largely by which keyword was used to declare the variable.</p>
+
+            <h3>Block Scope and Function Scope</h3>
+            <p>Variables declared with <code>let</code> or <code>const</code> inside a <strong>command block</strong> (any code between a pair of curly braces, such as an <code>if</code> statement or a loop) are <strong>block scoped</strong>: they exist only within that block and any code nested inside it.</p>
+
+            <p>Variables declared with <code>var</code> are not block scoped. Instead, they (along with <code>let</code> or <code>const</code> variables declared directly inside a function body, outside any inner block) have <strong>function scope</strong>: they exist anywhere within the enclosing function.</p>
+
+            <h3>Local Scope vs. Global Scope</h3>
+            <p><strong>Local scope</strong> is the collective term for block scope and function scope; a <strong>local variable</strong> can only be referenced within the block or function where it was declared. <strong>Global scope</strong> applies to a variable declared outside of any function or block; a <strong>global variable</strong> is accessible from anywhere in the program.</p>
+
+            <div class="scope-diagram">
+                <div class="scope-box global">
+                    <span class="scope-label">Global Scope</span>
+                    <div class="scope-box function">
+                        <span class="scope-label">Function Scope</span>
+                        <div class="scope-box block">
+                            <span class="scope-label">Block Scope</span>
+                            <p>A variable declared here with <code>let</code> or <code>const</code> is visible only inside this block.</p>
+                        </div>
+                        <p style="margin-top: 12px;">A variable declared here, or with <code>var</code> anywhere in the function, is visible throughout the entire function.</p>
+                    </div>
+                    <p style="margin-top: 15px;">A variable declared here, outside any function, is visible everywhere in the program.</p>
+                </div>
+            </div>
+
+            <pre><code><span class="keyword">const</span> <span class="var">storeName</span> = <span class="string">"Prairie Bakery"</span>; <span class="comment">// global scope</span>
+
+<span class="keyword">function</span> <span class="func">calculateTotal</span>(<span class="var">orderAmount</span>) {
+  <span class="keyword">let</span> <span class="var">discountRate</span> = <span class="num">0.1</span>; <span class="comment">// function scope</span>
+
+  <span class="keyword">if</span> (<span class="var">orderAmount</span> > <span class="num">50</span>) {
+    <span class="keyword">let</span> <span class="var">bonusDiscount</span> = <span class="num">0.05</span>; <span class="comment">// block scope, only inside this if-block</span>
+    <span class="var">discountRate</span> = <span class="var">discountRate</span> + <span class="var">bonusDiscount</span>;
+  }
+  <span class="comment">// bonusDiscount is not accessible out here</span>
+
+  <span class="keyword">return</span> <span class="var">orderAmount</span> * (<span class="num">1</span> - <span class="var">discountRate</span>);
+}</code></pre>
+
+            <div class="warning-box">
+                Referencing a block-scoped variable outside the block where it was declared produces an error. Referencing a global variable name inside a function is fine, but declaring a new variable with the same name inside the function creates a separate local variable that only exists within that function.
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ When to Use Local Variables</h4>
+                    <ul>
+                        <li>Temporary values used only within one function</li>
+                        <li>Loop counters and intermediate calculations</li>
+                        <li>Avoids naming conflicts across the program</li>
+                    </ul>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ When to Use Global Variables</h4>
+                    <ul>
+                        <li>Constants shared across the entire program (configuration values, fixed rates)</li>
+                        <li>Use sparingly: too many globals make programs harder to debug and maintain</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-data-types">🗂️ Working with Data Types</h2>
+
+            <p>A <strong>data type</strong> is the specific category of information a variable holds, which determines how much memory is set aside to store it. JavaScript recognizes five <strong>primitive types</strong>, each of which can hold only a single value at a time.</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">🔢</span>
+                    <h4>number</h4>
+                    <p>Any numeric value, including integers and decimals. JavaScript does not have separate types for integers versus floating-point numbers.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🔤</span>
+                    <h4>string</h4>
+                    <p>Text data enclosed in quotation marks or backticks.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">☑️</span>
+                    <h4>boolean</h4>
+                    <p>A logical value: either <code>true</code> or <code>false</code>.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">❓</span>
+                    <h4>undefined</h4>
+                    <p>The automatic value of a variable that has been declared but not yet assigned a value.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">⛔</span>
+                    <h4>null</h4>
+                    <p>A deliberate assignment indicating "no value." Unlike <code>undefined</code>, this is set intentionally by the programmer.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <code>undefined</code> means a value was never assigned. <code>null</code> means a value was intentionally cleared or left empty. The distinction matters when checking for missing data.
+            </div>
+
+            <h3>Strongly Typed vs. Loosely Typed Languages</h3>
+            <p>A <strong>strongly typed</strong> (also called <strong>statically typed</strong>) language requires you to explicitly declare the data type of every variable, and that type cannot change. JavaScript is a <strong>loosely typed</strong> language (also called <strong>dynamically typed</strong> or <strong>duck typed</strong>): you never declare a type, and the interpreter assigns one automatically based on the value stored at any given moment. The type of a single variable can change as the program runs.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">data</span> = <span class="num">42</span>;        <span class="comment">// data is currently a number</span>
+<span class="var">data</span> = <span class="string">"forty-two"</span>;  <span class="comment">// data is now a string; this is legal in JavaScript</span></code></pre>
+
+            <h3>Working with Numeric Values</h3>
+            <p>An <strong>integer</strong> is a positive or negative whole number with no decimal portion. A <strong>floating-point number</strong> includes a decimal portion, or is written using exponential notation.</p>
+
+            <p><strong>Exponential notation</strong> (also called <strong>scientific notation</strong>) is a compact way to represent very large or very small numbers. JavaScript writes it using the letter <code>e</code> to separate the base value from the power of ten.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">wholeNumber</span> = <span class="num">120</span>;
+<span class="keyword">let</span> <span class="var">decimalNumber</span> = <span class="num">19.95</span>;
+<span class="keyword">let</span> <span class="var">verySmall</span> = <span class="num">3.2e-4</span>;   <span class="comment">// equivalent to 0.00032</span>
+<span class="keyword">let</span> <span class="var">veryLarge</span> = <span class="num">6.1e8</span>;    <span class="comment">// equivalent to 610000000</span></code></pre>
+
+            <div class="warning-box">
+                JavaScript stores all numbers internally as binary floating-point values, which can introduce tiny rounding errors in decimal arithmetic (for example, <code>0.1 + 0.2</code> does not always equal exactly <code>0.3</code>). For monetary calculations, round results to a fixed number of decimal places or work in whole cents rather than dollars to avoid these discrepancies.
+            </div>
+
+            <h3>Working with Boolean Values</h3>
+            <p>A <strong>Boolean value</strong> is a logical value of <code>true</code> or <code>false</code>, written without quotation marks. A Boolean is not the same as the strings <code>"true"</code> or <code>"false"</code>.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">isMember</span> = <span class="keyword">true</span>;
+<span class="keyword">let</span> <span class="var">hasDiscount</span> = <span class="keyword">false</span>;</code></pre>
+
+            <h3>Working with Strings</h3>
+            <p>A text string can be an <strong>empty string</strong> (a zero-length value) or contain any number of characters. Strings can be enclosed in single quotes, double quotes, or, since the introduction of <strong>template literals</strong> in ES6, backtick characters.</p>
+
+            <p>JavaScript offers three approaches for working with multi-line text:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Technique</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Concatenate fragments with <code>+</code></td>
+                        <td><code>"Line one " + "line two"</code></td>
+                    </tr>
+                    <tr>
+                        <td>End each line with a backslash (<code>\</code>)</td>
+                        <td><code>"Line one \<br>line two"</code></td>
+                    </tr>
+                    <tr>
+                        <td>Use a template literal (backticks)</td>
+                        <td><code>`Line one<br>line two`</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Template literals also support embedded expressions using the <code>${ }</code> syntax, eliminating the need for string concatenation in many cases.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">itemName</span> = <span class="string">"sourdough loaf"</span>;
+<span class="keyword">let</span> <span class="var">price</span> = <span class="num">6.5</span>;
+
+<span class="comment">// Template literal with embedded expressions</span>
+<span class="keyword">let</span> <span class="var">receiptLine</span> = <span class="string">`Item: ${itemName}, Price: $${price}`</span>;
+<span class="comment">// Result: "Item: sourdough loaf, Price: $6.5"</span></code></pre>
+
+            <h3>Escape Characters and Sequences</h3>
+            <p>An <strong>escape character</strong> tells the interpreter that the character immediately following it has a special meaning rather than its literal one. In JavaScript, the escape character is the backslash (<code>\</code>). The combination of the escape character and the character that follows it is called an <strong>escape sequence</strong>.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Escape Sequence</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>\'</code></td>
+                        <td>Single quote</td>
+                    </tr>
+                    <tr>
+                        <td><code>\"</code></td>
+                        <td>Double quote</td>
+                    </tr>
+                    <tr>
+                        <td><code>\\</code></td>
+                        <td>Backslash</td>
+                    </tr>
+                    <tr>
+                        <td><code>\n</code></td>
+                        <td>New line</td>
+                    </tr>
+                    <tr>
+                        <td><code>\t</code></td>
+                        <td>Tab</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="comment">// Without escaping, this quote would end the string early:</span>
+<span class="keyword">let</span> <span class="var">quote</span> = <span class="string">"She said, \"Welcome to the bakery!\""</span>;
+
+<span class="comment">// Double backslash for a Windows-style file path:</span>
+<span class="keyword">let</span> <span class="var">imagePath</span> = <span class="string">"C:\\images\\loaf.jpg"</span>;</code></pre>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-operators">➕ Using Operators to Build Expressions</h2>
+
+            <h3>Binary vs. Unary Operators</h3>
+            <p>A <strong>binary operator</strong> requires one operand before it and one operand after it, such as the addition operator in <code>a + b</code>. A <strong>unary operator</strong> requires only a single operand, placed either before or after the operator.</p>
+
+            <h3>Arithmetic Operators</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>+</code></td><td>Addition</td><td><code>4 + 3</code></td><td><code>7</code></td></tr>
+                    <tr><td><code>-</code></td><td>Subtraction</td><td><code>10 - 6</code></td><td><code>4</code></td></tr>
+                    <tr><td><code>*</code></td><td>Multiplication</td><td><code>5 * 6</code></td><td><code>30</code></td></tr>
+                    <tr><td><code>/</code></td><td>Division</td><td><code>15 / 4</code></td><td><code>3.75</code></td></tr>
+                    <tr><td><code>%</code></td><td><strong>Modulus</strong> (remainder)</td><td><code>15 % 4</code></td><td><code>3</code></td></tr>
+                    <tr><td><code>**</code></td><td>Exponentiation</td><td><code>4 ** 3</code></td><td><code>64</code></td></tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                Division (<code>/</code>) gives a fractional result whenever the numbers do not divide evenly. The <strong>modulus</strong> operator (<code>%</code>) instead returns only the leftover remainder, which is useful for tasks such as determining whether a number is even or odd (<code>num % 2 === 0</code>).
+            </div>
+
+            <h3>Unary Operators: Prefix vs. Postfix</h3>
+            <p>The increment (<code>++</code>) and decrement (<code>--</code>) operators are unary operators that add or subtract 1 from a variable. Their placement changes the order of operations:</p>
+            <ul>
+                <li>A <strong>prefix operator</strong> (placed before the variable) updates the value first, then returns the new value.</li>
+                <li>A <strong>postfix operator</strong> (placed after the variable) returns the original value first, then updates the variable.</li>
+            </ul>
+
+            <pre><code><span class="keyword">let</span> <span class="var">stock</span> = <span class="num">5</span>;
+
+<span class="keyword">let</span> <span class="var">prefixResult</span> = ++<span class="var">stock</span>;   <span class="comment">// stock becomes 6, prefixResult is 6</span>
+
+<span class="keyword">let</span> <span class="var">count</span> = <span class="num">5</span>;
+<span class="keyword">let</span> <span class="var">postfixResult</span> = <span class="var">count</span>++; <span class="comment">// postfixResult is 5, count becomes 6 afterward</span></code></pre>
+
+            <h3>Assignment Operators</h3>
+            <p>The <strong>assignment operator</strong> (<code>=</code>) assigns the value on its right to the variable on its left. <strong>Compound assignment operators</strong> combine assignment with a calculation in a single step.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Equivalent To</th>
+                        <th>Example</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>+=</code></td><td><code>x = x + y</code></td><td><code>total += 10</code></td></tr>
+                    <tr><td><code>-=</code></td><td><code>x = x - y</code></td><td><code>total -= 5</code></td></tr>
+                    <tr><td><code>*=</code></td><td><code>x = x * y</code></td><td><code>total *= 2</code></td></tr>
+                    <tr><td><code>/=</code></td><td><code>x = x / y</code></td><td><code>total /= 4</code></td></tr>
+                    <tr><td><code>%=</code></td><td><code>x = x % y</code></td><td><code>total %= 3</code></td></tr>
+                    <tr><td><code>**=</code></td><td><code>x = x ** y</code></td><td><code>total **= 2</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">cartTotal</span> = <span class="num">25</span>;
+<span class="var">cartTotal</span> += <span class="num">10</span>; <span class="comment">// cartTotal is now 35</span>
+
+<span class="comment">// The += operator also concatenates strings</span>
+<span class="keyword">let</span> <span class="var">message</span> = <span class="string">"Order #"</span>;
+<span class="var">message</span> += <span class="num">1024</span>; <span class="comment">// message is now "Order #1024" (a string)</span></code></pre>
+
+            <div class="warning-box">
+                A mathematical operation that cannot produce a valid numeric result, such as subtracting a non-numeric string from a number, returns <code>NaN</code> (Not a Number). Any further arithmetic performed using a <code>NaN</code> value also returns <code>NaN</code>.
+            </div>
+
+            <h3>Comparison Operators</h3>
+            <p><strong>Comparison operators</strong> (also called <strong>relational operators</strong>) compare two operands and return a Boolean result.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Meaning</th>
+                        <th>Example</th>
+                        <th>Result</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>==</code></td><td>Equal to (loose, converts type)</td><td><code>5 == "5"</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>===</code></td><td>Strictly equal to (no type conversion)</td><td><code>5 === "5"</code></td><td><code>false</code></td></tr>
+                    <tr><td><code>!=</code></td><td>Not equal to (loose)</td><td><code>5 != "6"</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>!==</code></td><td>Strictly not equal to</td><td><code>5 !== "5"</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>&gt;</code></td><td>Greater than</td><td><code>9 > 4</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>&lt;</code></td><td>Less than</td><td><code>9 < 4</code></td><td><code>false</code></td></tr>
+                    <tr><td><code>&gt;=</code></td><td>Greater than or equal to</td><td><code>4 >= 4</code></td><td><code>true</code></td></tr>
+                    <tr><td><code>&lt;=</code></td><td>Less than or equal to</td><td><code>3 <= 4</code></td><td><code>true</code></td></tr>
+                </tbody>
+            </table>
+
+            <p>When comparing two strings, JavaScript uses <strong>lexicographical order</strong> (essentially alphabetical order based on character codes) rather than numeric order. Comparing a number directly with a string causes JavaScript to convert the string to a number first, when possible.</p>
+
+            <div class="success-box">
+                Use <code>===</code> and <code>!==</code> in new code rather than <code>==</code> and <code>!=</code>. The strict versions compare both value and type, avoiding surprising results from automatic type conversion.
+            </div>
+
+            <h3>Conditional (Ternary) Operator</h3>
+            <p>The <strong>conditional operator</strong> (also called the <strong>ternary operator</strong>, since it requires three operands) evaluates an expression and returns one of two possible values depending on whether the expression is <code>true</code> or <code>false</code>.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Conditional Operator</h4>
+                <pre><code><span class="var">condition</span> ? <span class="var">valueIfTrue</span> : <span class="var">valueIfFalse</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderTotal</span> = <span class="num">62</span>;
+
+<span class="keyword">let</span> <span class="var">shippingLabel</span> = <span class="var">orderTotal</span> >= <span class="num">50</span> ? <span class="string">"Free Shipping"</span> : <span class="string">"$4.99 Shipping"</span>;
+<span class="comment">// shippingLabel is "Free Shipping"</span></code></pre>
+
+            <h3>Falsy and Truthy Values</h3>
+            <p>JavaScript treats every value as either truthy or falsy when used in a context expecting a Boolean (such as an <code>if</code> condition). There are exactly six <strong>falsy values</strong>:</p>
+
+            <div class="keyword-grid">
+                <div class="keyword-chip">""</div>
+                <div class="keyword-chip">-0</div>
+                <div class="keyword-chip">0</div>
+                <div class="keyword-chip">NaN</div>
+                <div class="keyword-chip">null</div>
+                <div class="keyword-chip">undefined</div>
+            </div>
+
+            <p>Every other value, including non-empty strings, non-zero numbers, and all objects, counts as a <strong>truthy value</strong>. This allows for compact comparisons:</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">couponCode</span> = <span class="string">""</span>;
+
+<span class="comment">// Compact falsy check, equivalent to: if (couponCode !== "")</span>
+<span class="keyword">if</span> (<span class="var">couponCode</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Applying coupon..."</span>);
+} <span class="keyword">else</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"No coupon entered."</span>);
+}</code></pre>
+
+            <h3>Logical Operators</h3>
+            <p><strong>Logical operators</strong> combine multiple expressions into a single Boolean result, or negate an existing Boolean value.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Operator</th>
+                        <th>Name</th>
+                        <th>Returns <code>true</code> When</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&amp;&amp;</code></td>
+                        <td>Logical AND</td>
+                        <td>Both expressions are true</td>
+                    </tr>
+                    <tr>
+                        <td><code>||</code></td>
+                        <td>Logical OR</td>
+                        <td>At least one expression is true</td>
+                    </tr>
+                    <tr>
+                        <td><code>!</code></td>
+                        <td>Logical NOT</td>
+                        <td>Reverses a Boolean value (true becomes false)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">age</span> = <span class="num">20</span>;
+<span class="keyword">let</span> <span class="var">hasMembership</span> = <span class="keyword">true</span>;
+
+<span class="keyword">if</span> (<span class="var">age</span> >= <span class="num">18</span> &amp;&amp; <span class="var">hasMembership</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Eligible for the loyalty discount."</span>);
+}</code></pre>
+
+            <h3>Special Operators</h3>
+            <p>JavaScript includes several operators that do not fit the categories above. The most commonly used is <code>typeof</code>, a unary operator that returns a string identifying the data type of its operand.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Expression</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>typeof 42</code></td><td><code>"number"</code></td></tr>
+                    <tr><td><code>typeof "hello"</code></td><td><code>"string"</code></td></tr>
+                    <tr><td><code>typeof true</code></td><td><code>"boolean"</code></td></tr>
+                    <tr><td><code>typeof undefined</code></td><td><code>"undefined"</code></td></tr>
+                    <tr><td><code>typeof undeclaredVar</code></td><td><code>"undefined"</code></td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">quantity</span> = <span class="num">12</span>;
+<span class="var">document</span>.<span class="func">write</span>(<span class="keyword">typeof</span> <span class="var">quantity</span>); <span class="comment">// writes "number"</span></code></pre>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-precedence">🔢 Understanding Operator Precedence</h2>
+
+            <p><strong>Operator precedence</strong> is the set of rules that determine the order in which the operators within an expression are evaluated. Operators with higher precedence are evaluated before operators with lower precedence, regardless of their left-to-right position in the expression.</p>
+
+            <p><strong>Associativity</strong> determines the order of evaluation when two or more operators in the same expression share equal precedence. Most operators are <strong>left-to-right associative</strong> (evaluated from left to right), while a smaller set, including the assignment operators, are <strong>right-to-left associative</strong>.</p>
+
+            <div class="quick-ref">
+                <h3>Precedence Overview (Highest to Lowest)</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Precedence</th>
+                            <th>Operator Category</th>
+                            <th>Associativity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Highest</td><td>Parentheses <code>()</code></td><td>n/a</td></tr>
+                        <tr><td>&darr;</td><td>Unary <code>++</code> <code>--</code> <code>typeof</code> <code>!</code></td><td>Right-to-left</td></tr>
+                        <tr><td>&darr;</td><td>Exponentiation <code>**</code></td><td>Right-to-left</td></tr>
+                        <tr><td>&darr;</td><td>Multiplication, Division, Modulus <code>* / %</code></td><td>Left-to-right</td></tr>
+                        <tr><td>&darr;</td><td>Addition, Subtraction <code>+ -</code></td><td>Left-to-right</td></tr>
+                        <tr><td>&darr;</td><td>Comparison <code>&lt; &gt; &lt;= &gt;= == ===</code></td><td>Left-to-right</td></tr>
+                        <tr><td>&darr;</td><td>Logical AND <code>&amp;&amp;</code></td><td>Left-to-right</td></tr>
+                        <tr><td>&darr;</td><td>Logical OR <code>||</code></td><td>Left-to-right</td></tr>
+                        <tr><td>&darr;</td><td>Conditional <code>?:</code></td><td>Right-to-left</td></tr>
+                        <tr><td>Lowest</td><td>Assignment <code>= += -= *=</code> etc.</td><td>Right-to-left</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <pre><code><span class="comment">// Multiplication happens before addition, regardless of order written</span>
+<span class="keyword">let</span> <span class="var">total</span> = <span class="num">4</span> + <span class="num">3</span> * <span class="num">2</span>; <span class="comment">// total is 10, not 14</span>
+
+<span class="comment">// Parentheses override default precedence</span>
+<span class="keyword">let</span> <span class="var">adjustedTotal</span> = (<span class="num">4</span> + <span class="num">3</span>) * <span class="num">2</span>; <span class="comment">// adjustedTotal is 14</span></code></pre>
+
+            <pre><code><span class="comment">// Left-to-right associativity for equal-precedence subtraction:</span>
+<span class="keyword">let</span> <span class="var">resultA</span> = <span class="num">20</span> - <span class="num">5</span> - <span class="num">3</span>; <span class="comment">// evaluated as (20 - 5) - 3 = 12</span>
+
+<span class="comment">// Right-to-left associativity for chained assignment:</span>
+<span class="keyword">let</span> <span class="var">x</span>, <span class="var">y</span>, <span class="var">z</span>;
+<span class="var">x</span> = <span class="var">y</span> = <span class="var">z</span> = <span class="num">5</span>; <span class="comment">// evaluated as x = (y = (z = 5))</span></code></pre>
+
+            <div class="tip-box">
+                When in doubt about how an expression will be evaluated, add parentheses. Explicit parentheses make precedence and associativity unambiguous to both the interpreter and to anyone reading the code later.
+            </div>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-forms">📝 Using Expressions with Web Form Controls</h2>
+
+            <h3>Reading Input Control Values</h3>
+            <p>Every text-based form control stores its current content in a <code>value</code> property. A function can retrieve that value through <code>document.getElementById()</code> and assign it to a variable for further use, such as a calculation.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"number"</span> <span class="attr">id</span>=<span class="string">"loafQty"</span><span class="tag">&gt;</span>
+
+<span class="comment">// JavaScript: read the control's value and convert it to a number</span>
+<span class="keyword">let</span> <span class="var">quantity</span> = <span class="var">Number</span>(<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"loafQty"</span>).<span class="var">value</span>);</code></pre>
+
+            <p>Form input values are always retrieved as strings, even from a numeric input control, so it is important to convert them with <code>Number()</code>, <code>parseInt()</code>, or <code>parseFloat()</code> before using them in arithmetic.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">runningTotal</span> = <span class="num">0</span>; <span class="comment">// initialize before the calculation</span>
+<span class="var">runningTotal</span> += <span class="var">quantity</span> * <span class="num">6.5</span>; <span class="comment">// compound assignment updates the total</span></code></pre>
+
+            <h3>Working with Checkboxes</h3>
+            <p>A checkbox input stores its selected state in a Boolean <code>checked</code> property: <code>true</code> if selected, <code>false</code> if not. This Boolean value can drive a conditional operator to adjust another variable.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"checkbox"</span> <span class="attr">id</span>=<span class="string">"giftWrap"</span><span class="tag">&gt;</span> Add gift wrap (+$2.50)
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">let</span> <span class="var">wantsGiftWrap</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"giftWrap"</span>).<span class="var">checked</span>;
+<span class="keyword">let</span> <span class="var">wrapFee</span> = <span class="var">wantsGiftWrap</span> ? <span class="num">2.5</span> : <span class="num">0</span>;</code></pre>
+
+            <h3>Displaying Results with innerHTML</h3>
+            <p>To display a calculated value on the page, target a container element such as a <code>&lt;span&gt;</code> and assign the new content to its <code>innerHTML</code> property.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;p&gt;</span>Order total: $<span class="tag">&lt;span</span> <span class="attr">id</span>=<span class="string">"orderTotal"</span><span class="tag">&gt;</span>0.00<span class="tag">&lt;/span&gt;&lt;/p&gt;</span>
+
+<span class="comment">// JavaScript</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderTotal"</span>).<span class="var">innerHTML</span> = <span class="var">runningTotal</span>.<span class="func">toFixed</span>(<span class="num">2</span>);</code></pre>
+
+            <h3>Using the change Event with Form Controls</h3>
+            <p>The <code>change</code> event fires when the value of a form control is modified and the control then loses focus (or, for checkboxes and select lists, immediately when the selection changes). Attaching a recalculation function to this event keeps displayed totals current as the user interacts with the form.</p>
+
+            <pre><code><span class="comment">&lt;!-- Event handler attribute --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"number"</span> <span class="attr">id</span>=<span class="string">"loafQty"</span> <span class="attr">onchange</span>=<span class="string">"recalculateTotal()"</span><span class="tag">&gt;</span>
+
+<span class="comment">// Equivalent event listener version</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"loafQty"</span>).<span class="func">addEventListener</span>(<span class="string">"change"</span>, <span class="func">recalculateTotal</span>);</code></pre>
+
+            <div class="success-box">
+                A typical form setup function attaches <code>onchange</code> listeners to every relevant input when the page loads, so any field the user edits automatically triggers a fresh calculation.
+            </div>
+
+            <!-- ===================== SECTION 9 ===================== -->
+            <h2 id="section-console">🐞 Locating Errors with the Browser Console</h2>
+
+            <h3>Accessing the Browser Console</h3>
+            <p>The <strong>browser console</strong> is a pane built into every modern browser's developer tools that displays error messages whenever the browser encounters JavaScript it cannot interpret or execute successfully. It is typically opened with a keyboard shortcut (such as F12, or Ctrl+Shift+I on Windows and Cmd+Option+I on Mac) or through the browser's menu under Developer Tools.</p>
+
+            <div class="console-mock">
+                <div class="console-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="console-title">Console</span>
+                </div>
+                <div class="console-body">
+                    <div class="console-line console-error">Uncaught TypeError: Cannot read properties of null (reading 'value')</div>
+                    <div class="console-line" style="color:#A8A29E;">&nbsp;&nbsp;at recalculateTotal (bakery.js:14:32)</div>
+                    <div class="console-line"><span class="console-arrow">&gt;</span> typeof recalculateTotal</div>
+                    <div class="console-line">"function"</div>
+                </div>
+            </div>
+
+            <h3>Locating an Error in Your Program</h3>
+            <p>When the console reports an error, it typically lists three pieces of useful information: a description of the error type and cause, the file name where the problem occurred, and the line number within that file. Common error types include:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Error Type</th>
+                        <th>Typical Cause</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>SyntaxError</code></td>
+                        <td>Malformed code, such as a missing closing brace or parenthesis</td>
+                    </tr>
+                    <tr>
+                        <td><code>ReferenceError</code></td>
+                        <td>Using a variable or function name that has not been declared</td>
+                    </tr>
+                    <tr>
+                        <td><code>TypeError</code></td>
+                        <td>Attempting an operation that the data type does not support, such as calling <code>.value</code> on an element reference that does not exist</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                A <code>TypeError</code> mentioning a null or missing property often means <code>document.getElementById()</code> could not find an element with that <code>id</code>, frequently because the script ran before the element existed on the page, or because the <code>id</code> was misspelled.
+            </div>
+
+            <div class="success-box">
+                Open the console early and often during development. Reading an error's message and line number first, before guessing at the cause, saves significant debugging time.
+            </div>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 2 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Named function</td>
+                            <td><code>function name(params) { ... }</code></td>
+                        </tr>
+                        <tr>
+                            <td>Anonymous function</td>
+                            <td>No name; defined inline where it is needed</td>
+                        </tr>
+                        <tr>
+                            <td>Calling vs. defining</td>
+                            <td>Definition creates the function; a call with <code>()</code> executes it</td>
+                        </tr>
+                        <tr>
+                            <td>Event listener</td>
+                            <td><code>el.addEventListener("event", fn, useCapture)</code></td>
+                        </tr>
+                        <tr>
+                            <td>Event model phases</td>
+                            <td>Capture (down), then bubbling (back up)</td>
+                        </tr>
+                        <tr>
+                            <td>Block scope</td>
+                            <td><code>let</code> / <code>const</code> inside <code>{ }</code> are visible only there</td>
+                        </tr>
+                        <tr>
+                            <td>Function scope</td>
+                            <td><code>var</code>, or <code>let</code>/<code>const</code> outside an inner block, visible throughout the function</td>
+                        </tr>
+                        <tr>
+                            <td>Primitive types</td>
+                            <td>number, string, boolean, undefined, null</td>
+                        </tr>
+                        <tr>
+                            <td>Loosely typed</td>
+                            <td>JavaScript assigns and changes types automatically</td>
+                        </tr>
+                        <tr>
+                            <td>Template literal</td>
+                            <td>Backticks with <code>${expression}</code> interpolation</td>
+                        </tr>
+                        <tr>
+                            <td>Falsy values</td>
+                            <td><code>"" -0 0 NaN null undefined</code></td>
+                        </tr>
+                        <tr>
+                            <td>Strict equality</td>
+                            <td><code>===</code> and <code>!==</code> avoid unwanted type conversion</td>
+                        </tr>
+                        <tr>
+                            <td>Conditional operator</td>
+                            <td><code>condition ? valueIfTrue : valueIfFalse</code></td>
+                        </tr>
+                        <tr>
+                            <td>typeof</td>
+                            <td>Returns a string naming a value's data type</td>
+                        </tr>
+                        <tr>
+                            <td>Precedence vs. associativity</td>
+                            <td>Precedence orders different operators; associativity orders equal ones</td>
+                        </tr>
+                        <tr>
+                            <td>Browser console</td>
+                            <td>Reports error type, file, and line number for debugging</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 2: Working with Functions, Data Types, and Operators &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>

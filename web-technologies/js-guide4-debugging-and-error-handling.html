@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 4: Debugging and Error Handling</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+        .comparison-item.bad { border-left: 4px solid var(--danger); }
+
+        /* Error type cards (3-up) */
+        .error-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .error-type-card {
+            border-radius: 12px;
+            padding: 22px;
+            border: 2px solid var(--border);
+        }
+
+        .error-type-card.load-time { border-color: #FCA5A5; background: #FEF2F2; }
+        .error-type-card.runtime { border-color: #FDBA74; background: #FFF7ED; }
+        .error-type-card.logic { border-color: #93C5FD; background: #EFF6FF; }
+
+        .error-type-card h4 {
+            margin: 0 0 8px 0;
+            font-size: 1.05rem;
+        }
+
+        .error-type-card.load-time h4 { color: #B91C1C; }
+        .error-type-card.runtime h4 { color: #C2410C; }
+        .error-type-card.logic h4 { color: #1D4ED8; }
+
+        .error-type-card p {
+            margin-bottom: 0;
+            font-size: 0.92rem;
+            color: #57534E;
+        }
+
+        /* Console mockup */
+        .console-mock {
+            background: #1C1917;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 22px 0;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .console-mock .console-bar {
+            background: #292524;
+            padding: 10px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .console-mock .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+        }
+
+        .console-mock .dot.red { background: #EF4444; }
+        .console-mock .dot.yellow { background: #F59E0B; }
+        .console-mock .dot.green { background: #10B981; }
+
+        .console-mock .console-title {
+            color: #A8A29E;
+            font-size: 0.8rem;
+            margin-left: 8px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        .console-mock .console-body {
+            padding: 16px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+        }
+
+        .console-mock .console-line {
+            padding: 4px 0;
+            color: #D6D3D1;
+        }
+
+        .console-mock .console-error {
+            color: #FCA5A5;
+            border-left: 3px solid #EF4444;
+            padding-left: 10px;
+            background: rgba(239, 68, 68, 0.08);
+        }
+
+        .console-mock .console-warn {
+            color: #FCD34D;
+            border-left: 3px solid #F59E0B;
+            padding-left: 10px;
+            background: rgba(245, 158, 11, 0.08);
+        }
+
+        .console-mock .console-arrow {
+            color: #60A5FA;
+        }
+
+        /* Debugger toolbar mockup */
+        .debugger-mock {
+            background: #292524;
+            border-radius: 10px;
+            padding: 18px 22px;
+            margin: 22px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .debugger-btn {
+            background: #44403C;
+            color: #FDE68A;
+            border-radius: 6px;
+            padding: 8px 14px;
+            font-size: 0.82rem;
+            font-family: 'Fira Code', monospace;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .debugger-btn .btn-icon {
+            font-size: 1rem;
+        }
+
+        /* Breakpoint line visual */
+        .code-with-breakpoint {
+            background: var(--code-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .bp-line {
+            display: flex;
+            align-items: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.88rem;
+            padding: 3px 0;
+        }
+
+        .bp-line .bp-num {
+            width: 36px;
+            text-align: right;
+            padding-right: 12px;
+            color: #6B6863;
+            flex-shrink: 0;
+        }
+
+        .bp-line.active {
+            background: rgba(239, 68, 68, 0.18);
+        }
+
+        .bp-line.active .bp-num {
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+            margin-right: 8px;
+            padding: 0;
+        }
+
+        .bp-line .bp-code {
+            color: #D6D3D1;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 4: Debugging and Error Handling</h1>
+        <p>Error Types, Strict Mode, Tracing, Debugger Tools, try catch, and Custom Error Handling</p>
+        <nav class="nav-pills">
+            <a href="#section-error-types" class="nav-pill">Error Types</a>
+            <a href="#section-strict-mode" class="nav-pill">Strict Mode</a>
+            <a href="#section-tracing" class="nav-pill">Tracing</a>
+            <a href="#section-debugger-tools" class="nav-pill">Debugger Tools</a>
+            <a href="#section-trycatch" class="nav-pill">try catch</a>
+            <a href="#section-custom-handling" class="nav-pill">Custom Handling</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">!</div>
+                <div>
+                    <h2>Debugging and Error Handling</h2>
+                    <p><strong>Debugging</strong> is the act of tracing and resolving errors, or <strong>bugs</strong>, in a program. Every program eventually encounters one of three error categories: problems with syntax, problems while running, or problems with the underlying logic. Knowing how to recognize each type, trace it to its source, and handle it gracefully separates a working application from a fragile one.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-error-types">🐛 Introduction to Debugging</h2>
+
+            <h3>Syntax vs. Logic</h3>
+            <p><strong>Syntax</strong> refers to the rules for writing a program in a given language, such as where semicolons, parentheses, and curly braces belong. <strong>Logic</strong> refers to the arrangement of operations within a program needed to achieve its intended goal. A program can follow every syntax rule perfectly and still fail to produce the right result if its logic is flawed.</p>
+
+            <h3>The Three Major Error Types</h3>
+
+            <div class="error-type-grid">
+                <div class="error-type-card load-time">
+                    <h4>🚫 Load-Time (Syntax) Errors</h4>
+                    <p>Occur when the browser first loads the page and the interpreter checks the code for valid syntax. Caused by misspelled keywords, missing brackets, or unmatched quotation marks. The script never starts running at all.</p>
+                </div>
+                <div class="error-type-card runtime">
+                    <h4>⚙️ Runtime Errors</h4>
+                    <p>Occur after the program has loaded successfully, when the interpreter encounters a statement it cannot execute. Caused by referencing an undeclared variable, using an undefined value in an expression, or performing an illegal calculation.</p>
+                </div>
+                <div class="error-type-card logic">
+                    <h4>🧩 Logic Errors</h4>
+                    <p>The program runs without any reported error, but produces the wrong result. Caused by a design flaw rather than broken syntax. The browser console cannot detect these; only careful analysis of each statement reveals them.</p>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                Logic errors are the hardest to find precisely because nothing in the console flags them as a problem. The program appears to run normally while quietly producing an incorrect answer.
+            </div>
+
+            <h3>Common Causes by Error Type</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Error Type</th>
+                        <th>Typical Cause</th>
+                        <th>Example Mistake</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Load-time</td>
+                        <td>Malformed syntax</td>
+                        <td>Missing closing brace, misspelled keyword such as <code>fucntion</code></td>
+                    </tr>
+                    <tr>
+                        <td>Runtime</td>
+                        <td>Code that cannot execute as written</td>
+                        <td>Calling a function that was never defined; reading <code>.value</code> from a null element reference</td>
+                    </tr>
+                    <tr>
+                        <td>Logic</td>
+                        <td>Flawed design</td>
+                        <td>Using <code>+</code> instead of <code>*</code> in a price calculation</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <strong>Linting</strong> tools send your code through a third-party program that scans for likely mistakes and produces a detailed error report, often catching subtle issues before the code ever runs in a browser.
+            </div>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-strict-mode">📏 Running JavaScript in Strict Mode</h2>
+
+            <p>JavaScript interpreters are often described as "forgiving": many small mistakes, such as using an undeclared variable, are silently tolerated rather than rejected outright. This flexibility can make small errors harder to catch.</p>
+
+            <p><strong>Strict mode</strong> is an interpreter mode in which every departure from proper syntax is flagged as an error rather than silently allowed. It is enabled by adding the statement <code>"use strict";</code> to the very beginning of a script or function.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Enabling Strict Mode</h4>
+                <pre><code><span class="string">"use strict"</span>;
+
+<span class="comment">// All code below this line is now checked more strictly</span></code></pre>
+            </div>
+
+            <pre><code><span class="string">"use strict"</span>;
+
+<span class="keyword">function</span> <span class="func">calculateTotal</span>(<span class="var">price</span>, <span class="var">quantity</span>) {
+  <span class="var">subtotal</span> = <span class="var">price</span> * <span class="var">quantity</span>; <span class="comment">// missing "let" or "const"</span>
+  <span class="keyword">return</span> <span class="var">subtotal</span>;
+}</code></pre>
+
+            <p>Without strict mode, the assignment to <code>subtotal</code> above would silently create a new global variable. With strict mode enabled, the interpreter instead reports a <code>ReferenceError</code>, immediately flagging the missing variable declaration.</p>
+
+            <div class="success-box">
+                Adding <code>"use strict";</code> costs nothing and catches an entire class of silent mistakes early. It is considered good practice in nearly all modern JavaScript development.
+            </div>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-tracing">🔎 Tracing Errors to Their Source</h2>
+
+            <p><strong>Tracing</strong> is the examination of individual statements in an executing program, used to pinpoint exactly where a value goes wrong.</p>
+
+            <h3>Tracing with window.alert()</h3>
+            <p>Placing a <code>window.alert()</code> call at key points in a function displays the current value of a variable at that moment, pausing execution until the dialog is dismissed. This is a fast, no-setup way to check a suspect value.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">calculateLoafPrice</span>(<span class="var">basePrice</span>, <span class="var">discountPercent</span>) {
+  <span class="var">window</span>.<span class="func">alert</span>(<span class="string">"basePrice: "</span> + <span class="var">basePrice</span>); <span class="comment">// trace point</span>
+
+  <span class="keyword">let</span> <span class="var">discountAmount</span> = <span class="var">basePrice</span> * <span class="var">discountPercent</span>;
+  <span class="var">window</span>.<span class="func">alert</span>(<span class="string">"discountAmount: "</span> + <span class="var">discountAmount</span>); <span class="comment">// trace point</span>
+
+  <span class="keyword">return</span> <span class="var">basePrice</span> - <span class="var">discountAmount</span>;
+}</code></pre>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Strengths of window.alert()</h4>
+                    <ul>
+                        <li>No setup required; works immediately</li>
+                        <li>Pauses execution so you can read the value at your own pace</li>
+                    </ul>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ Limitations of window.alert()</h4>
+                    <ul>
+                        <li>Interrupts the page for every single call</li>
+                        <li>Must be manually removed once debugging is finished</li>
+                        <li>Cumbersome inside loops, where it could fire many times</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Tracing with console.log()</h3>
+            <p>The <code>console.log()</code> method writes a value to the browser's console without interrupting the page. This makes it far better suited than <code>window.alert()</code> for tracing values inside loops or across many points in a program at once, since all the logged values remain visible together afterward.</p>
+
+            <div class="console-mock">
+                <div class="console-bar">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                    <span class="console-title">Console</span>
+                </div>
+                <div class="console-body">
+                    <div class="console-line"><span class="console-arrow">&gt;</span> basePrice: 18</div>
+                    <div class="console-line"><span class="console-arrow">&gt;</span> discountAmount: 1.8</div>
+                    <div class="console-line"><span class="console-arrow">&gt;</span> finalPrice: 16.2</div>
+                </div>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">calculateLoafPrice</span>(<span class="var">basePrice</span>, <span class="var">discountPercent</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="string">"basePrice: "</span>, <span class="var">basePrice</span>);
+
+  <span class="keyword">let</span> <span class="var">discountAmount</span> = <span class="var">basePrice</span> * <span class="var">discountPercent</span>;
+  <span class="var">console</span>.<span class="func">log</span>(<span class="string">"discountAmount: "</span>, <span class="var">discountAmount</span>);
+
+  <span class="keyword">let</span> <span class="var">finalPrice</span> = <span class="var">basePrice</span> - <span class="var">discountAmount</span>;
+  <span class="var">console</span>.<span class="func">log</span>(<span class="string">"finalPrice: "</span>, <span class="var">finalPrice</span>);
+
+  <span class="keyword">return</span> <span class="var">finalPrice</span>;
+}</code></pre>
+
+            <h4>Using a Driver Program</h4>
+            <p>A <strong>driver program</strong> is a simplified, temporary script written solely to test one function or piece of code in isolation, without the surrounding complexity of the full application. Pairing a driver program with <code>console.log()</code> calls makes it easy to confirm a function behaves correctly before integrating it into a larger project.</p>
+
+            <pre><code><span class="comment">// Driver program: tests calculateLoafPrice() in isolation</span>
+<span class="var">console</span>.<span class="func">log</span>(<span class="func">calculateLoafPrice</span>(<span class="num">18</span>, <span class="num">0.1</span>));  <span class="comment">// expect 16.2</span>
+<span class="var">console</span>.<span class="func">log</span>(<span class="func">calculateLoafPrice</span>(<span class="num">25</span>, <span class="num">0</span>));    <span class="comment">// expect 25</span></code></pre>
+
+            <h3>Using Comments to Locate Bugs</h3>
+            <p><strong>Commenting out</strong> code means temporarily disabling one or more lines by converting them into comments, either with <code>//</code> at the start of each line or by enclosing a block in <code>/*</code> and <code>*/</code>. If a function returns the correct value once a suspect section is commented out, the bug lies within that section.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">applyMembershipDiscount</span>(<span class="var">total</span>) {
+  <span class="comment">// let total = total * 1.08; // commented out while isolating a bug</span>
+  <span class="keyword">return</span> <span class="var">total</span> * <span class="num">0.9</span>;
+}</code></pre>
+
+            <div class="warning-box">
+                Watch for <strong>dependencies</strong>: relationships in which some statements rely on earlier statements or function calls completing successfully. Commenting out one statement can produce new, unrelated errors elsewhere if later code depended on it. Always retest the entire program after fixing any single bug.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-debugger-tools">🛠️ Tracking Program Flow with Debugger Tools</h2>
+
+            <p>Every modern browser includes a built-in debugger with tools far more powerful than <code>console.log()</code> alone. These tools let a program pause mid-execution so its internal state can be examined directly.</p>
+
+            <h3>Break Mode and Breakpoints</h3>
+            <p>A <strong>breakpoint</strong> is a marker placed on a specific line number that tells the debugger to pause execution right before that line runs. Running a program with one or more active breakpoints is called running in <strong>break mode</strong>. While paused, the values of every variable currently in scope can be inspected.</p>
+
+            <div class="code-with-breakpoint">
+                <div class="bp-line"><span class="bp-num">10</span><span class="bp-code">function calculateLoafPrice(basePrice, discountPercent) {</span></div>
+                <div class="bp-line active"><span class="bp-num">11</span><span class="bp-code">  let discountAmount = basePrice * discountPercent;</span></div>
+                <div class="bp-line"><span class="bp-num">12</span><span class="bp-code">  return basePrice - discountAmount;</span></div>
+                <div class="bp-line"><span class="bp-num">13</span><span class="bp-code">}</span></div>
+            </div>
+
+            <p>An <strong>event listener breakpoint</strong> is a special breakpoint that activates only when a specific event, such as a click or a form submission, occurs on the page, which is useful for tracing interactive bugs that only appear after a user action.</p>
+
+            <h3>Stepping Options</h3>
+            <p>Once execution is paused at a breakpoint, the debugger offers several <strong>stepping options</strong> for continuing one controlled step at a time:</p>
+
+            <div class="debugger-mock">
+                <span class="debugger-btn"><span class="btn-icon">⤵️</span> Step Into</span>
+                <span class="debugger-btn"><span class="btn-icon">↪️</span> Step Over</span>
+                <span class="debugger-btn"><span class="btn-icon">⤴️</span> Step Out</span>
+                <span class="debugger-btn"><span class="btn-icon">▶️</span> Resume</span>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Option</th>
+                        <th>Behavior</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Step in</strong> (step into)</td>
+                        <td>If the current line calls a function, pause inside that function and trace it one statement at a time</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Step over</strong></td>
+                        <td>Run a called function to completion without pausing inside it, then pause again on the next line</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Step out</strong></td>
+                        <td>Run all remaining code in the current function without pausing, then pause at the point where that function was called</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Tracking Variables and Expressions</h3>
+            <p>Two debugger windows make it easy to monitor values while paused in break mode:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">🪟</span>
+                    <h4>Scope Window</h4>
+                    <p>Lists every local and global variable and object currently available to the program, along with each one's current value, updated automatically as execution proceeds.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">👁️</span>
+                    <h4>Watch Window</h4>
+                    <p>Displays only the specific variables or expressions you choose to monitor, letting you track just the values relevant to the bug you are investigating.</p>
+                </div>
+            </div>
+
+            <h3>Examining the Call Stack</h3>
+            <p>The <strong>call stack</strong> is a debugger feature that lists every function currently running, shown as a hierarchical list of function names. A function is added to the top of the call stack the moment it is called, and removed once it finishes executing. When several functions call one another, the call stack reveals the exact chain of calls that led to the current point of execution.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">processOrder</span>(<span class="var">order</span>) {
+  <span class="keyword">return</span> <span class="func">calculateLoafPrice</span>(<span class="var">order</span>.<span class="var">basePrice</span>, <span class="var">order</span>.<span class="var">discount</span>);
+}
+
+<span class="keyword">function</span> <span class="func">calculateLoafPrice</span>(<span class="var">basePrice</span>, <span class="var">discountPercent</span>) {
+  <span class="keyword">return</span> <span class="var">basePrice</span> * (<span class="num">1</span> - <span class="var">discountPercent</span>);
+}
+
+<span class="comment">// While paused inside calculateLoafPrice, the call stack would show:</span>
+<span class="comment">// calculateLoafPrice  -->  processOrder  -->  (global scope)</span></code></pre>
+
+            <div class="tip-box">
+                The call stack reads from most recent call at the top to the original starting point at the bottom. It is especially useful for tracing how a bad value entered a deeply nested function call.
+            </div>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-trycatch">🧯 Managing Errors</h2>
+
+            <h3>User Errors and Bulletproofing</h3>
+            <p>A <strong>user error</strong> occurs when a person using a program runs it in a way the developer did not intend, such as entering text into a field expecting a number. <strong>Bulletproofing</strong> is the practice of anticipating and handling these situations before they cause larger problems. <strong>Exception handling</strong> is the core technique used to bulletproof JavaScript code: rather than letting the interpreter halt the program on an error, the program itself catches and responds to the problem.</p>
+
+            <h3>The try catch Statement</h3>
+            <p>A <code>try catch</code> statement attempts to run a block of code inside the <code>try</code> section. If an error occurs anywhere in that block, execution immediately jumps to the <code>catch</code> section instead of stopping the program entirely.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: try catch</h4>
+                <pre><code><span class="keyword">try</span> {
+  <span class="comment">// statements that might cause an error</span>
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="comment">// statements that run if an error occurs above</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">try</span> {
+  <span class="keyword">let</span> <span class="var">quantity</span> = <span class="var">Number</span>(<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"loafQty"</span>).<span class="var">value</span>);
+  <span class="keyword">let</span> <span class="var">total</span> = <span class="num">6.5</span> / <span class="var">quantity</span>; <span class="comment">// fails if quantity is 0 or not a number</span>
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Price per loaf: $"</span> + <span class="var">total</span>.<span class="func">toFixed</span>(<span class="num">2</span>));
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Please enter a valid quantity."</span>);
+}</code></pre>
+
+            <h3>Throwing a Custom Exception</h3>
+            <p>An <strong>exception</strong> is a programmer-defined error created with the <code>throw</code> operator. Throwing an exception causes the program to respond as though a built-in error occurred, immediately jumping to the nearest <code>catch</code> block. This is useful for flagging conditions that JavaScript itself would not otherwise treat as an error, such as an out-of-range input value.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: throw</h4>
+                <pre><code><span class="keyword">throw</span> <span class="string">"description of the problem"</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">setLoafQuantity</span>(<span class="var">quantity</span>) {
+  <span class="keyword">try</span> {
+    <span class="keyword">if</span> (<span class="var">quantity</span> < <span class="num">1</span>) {
+      <span class="keyword">throw</span> <span class="string">"Quantity must be at least 1."</span>;
+    }
+    <span class="keyword">if</span> (<span class="var">quantity</span> > <span class="num">50</span>) {
+      <span class="keyword">throw</span> <span class="string">"Quantity cannot exceed 50 per order."</span>;
+    }
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Order quantity set to "</span> + <span class="var">quantity</span>);
+  } <span class="keyword">catch</span> (<span class="var">error</span>) {
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Order error: "</span> + <span class="var">error</span>);
+  }
+}</code></pre>
+
+            <h3>The try catch finally Statement</h3>
+            <p>An optional <code>finally</code> block can follow a <code>catch</code> block. Code inside <code>finally</code> always runs once the <code>try</code> block finishes, regardless of whether an error occurred. A <code>try</code> statement must be followed by a <code>catch</code>, a <code>finally</code>, or both.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: try catch finally</h4>
+                <pre><code><span class="keyword">try</span> {
+  <span class="comment">// statements that might cause an error</span>
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="comment">// statements that run if an error occurs above</span>
+} <span class="keyword">finally</span> {
+  <span class="comment">// statements that always run, error or not</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">try</span> {
+  <span class="keyword">let</span> <span class="var">quantity</span> = <span class="var">Number</span>(<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"loafQty"</span>).<span class="var">value</span>);
+  <span class="keyword">if</span> (<span class="var">isNaN</span>(<span class="var">quantity</span>)) {
+    <span class="keyword">throw</span> <span class="string">"Quantity must be a number."</span>;
+  }
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Quantity accepted."</span>);
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Error: "</span> + <span class="var">error</span>);
+} <span class="keyword">finally</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">" (validation complete)"</span>);
+}</code></pre>
+
+            <h3>The error Parameter</h3>
+            <p>When a built-in error (rather than a custom thrown string) is caught, the <code>error</code> parameter in the <code>catch</code> block is an object with two useful properties:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Contains</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>error.name</code></td>
+                        <td>The category of built-in error</td>
+                    </tr>
+                    <tr>
+                        <td><code>error.message</code></td>
+                        <td>A description of what went wrong</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>Common built-in error names include:</p>
+
+            <div class="keyword-grid">
+                <div class="keyword-chip">EvalError</div>
+                <div class="keyword-chip">RangeError</div>
+                <div class="keyword-chip">ReferenceError</div>
+                <div class="keyword-chip">SyntaxError</div>
+                <div class="keyword-chip">TypeError</div>
+                <div class="keyword-chip">URIError</div>
+            </div>
+
+            <pre><code><span class="keyword">try</span> {
+  <span class="keyword">let</span> <span class="var">result</span> = <span class="var">undefinedVariable</span> + <span class="num">1</span>; <span class="comment">// undefinedVariable was never declared</span>
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="var">error</span>.<span class="var">name</span>);    <span class="comment">// "ReferenceError"</span>
+  <span class="var">console</span>.<span class="func">log</span>(<span class="var">error</span>.<span class="var">message</span>); <span class="comment">// describes the missing reference</span>
+}</code></pre>
+
+            <p>For a custom exception created with <code>throw</code>, the text passed to <code>throw</code> becomes the content of the error message itself, rather than populating a <code>name</code> and <code>message</code> pair. As of ES10, the <code>error</code> parameter in a <code>catch</code> block is also optional, since a catch block does not always need to inspect the error to respond to it.</p>
+
+            <pre><code><span class="comment">// The catch parameter can be omitted entirely if not needed (ES10+)</span>
+<span class="keyword">try</span> {
+  <span class="func">riskyOperation</span>();
+} <span class="keyword">catch</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Something went wrong. Please try again."</span>);
+}</code></pre>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-custom-handling">⚡ Customizing Your Error Handling</h2>
+
+            <h3>Catching Errors with the error Event</h3>
+            <p>JavaScript fires an <code>error</code> event automatically whenever an uncaught error occurs on the page. An event handler or event listener can be attached to this event to respond to errors globally, beyond what individual <code>try catch</code> statements cover.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Error Event Handler / Listener</h4>
+                <pre><code><span class="comment">// As an object property</span>
+<span class="var">window</span>.<span class="var">onerror</span> = <span class="var">errorHandlerFunction</span>;
+
+<span class="comment">// As an event listener</span>
+<span class="var">window</span>.<span class="func">addEventListener</span>(<span class="string">"error"</span>, <span class="var">errorHandlerFunction</span>);</code></pre>
+            </div>
+
+            <h3>Error Handling Functions</h3>
+            <p>An error handling function attached to the <code>error</code> event can receive several optional parameters describing the error, such as the error message, the source file, the line number, and the error object itself.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Error Handling Function</h4>
+                <pre><code><span class="keyword">function</span> <span class="func">errorHandlerFunction</span>(<span class="var">message</span>, <span class="var">source</span>, <span class="var">lineNumber</span>, <span class="var">columnNumber</span>, <span class="var">errorObject</span>) {
+  <span class="comment">// custom error response goes here</span>
+  <span class="keyword">return</span> <span class="keyword">true</span>; <span class="comment">// or false</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="var">window</span>.<span class="var">onerror</span> = <span class="keyword">function</span>(<span class="var">message</span>, <span class="var">source</span>, <span class="var">lineNumber</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="string">"Error on line "</span> + <span class="var">lineNumber</span> + <span class="string">": "</span> + <span class="var">message</span>);
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Sorry, something went wrong loading this page."</span>);
+  <span class="keyword">return</span> <span class="keyword">true</span>;
+};</code></pre>
+
+            <div class="highlight-box">
+                <h4>The Return Value Matters</h4>
+                <p>The Boolean value returned by an error handling function controls what happens next: returning <code>true</code> tells the browser the error has been fully handled, replacing its default error reporting. Returning <code>false</code> (or omitting a <code>return</code> statement entirely) tells the browser to supplement its own default error handling with your function's response rather than replace it.</p>
+            </div>
+
+            <h3>Best Practices for Minimizing Bugs</h3>
+            <ul>
+                <li>Enable strict mode at the start of every script to catch silent mistakes early</li>
+                <li>Test functions individually with a driver program before integrating them into a larger page</li>
+                <li>Wrap any code that depends on user input inside a <code>try catch</code> statement</li>
+                <li>Use <code>console.log()</code> rather than <code>window.alert()</code> for routine tracing, reserving alerts for quick one-off checks</li>
+                <li>Re-test the entire program after fixing any bug, since statements often depend on one another</li>
+                <li>Remove temporary tracing code (alerts, console logs, commented-out lines) once debugging is complete</li>
+            </ul>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 4 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Load-time (syntax) error</td>
+                            <td>Detected when the page first loads; code never runs</td>
+                        </tr>
+                        <tr>
+                            <td>Runtime error</td>
+                            <td>Occurs while the program executes a statement it cannot complete</td>
+                        </tr>
+                        <tr>
+                            <td>Logic error</td>
+                            <td>Wrong result with no reported error; found by careful analysis</td>
+                        </tr>
+                        <tr>
+                            <td>Strict mode</td>
+                            <td><code>"use strict";</code> flags silent mistakes as errors</td>
+                        </tr>
+                        <tr>
+                            <td>Tracing</td>
+                            <td>Checking variable values at points in a running program</td>
+                        </tr>
+                        <tr>
+                            <td>console.log() vs. window.alert()</td>
+                            <td>Console logging does not interrupt the page; better for loops</td>
+                        </tr>
+                        <tr>
+                            <td>Breakpoint</td>
+                            <td>Marks a line where the debugger pauses execution</td>
+                        </tr>
+                        <tr>
+                            <td>Step in / over / out</td>
+                            <td>Controls how deeply the debugger traces called functions</td>
+                        </tr>
+                        <tr>
+                            <td>Scope window</td>
+                            <td>Lists all available variables and their current values</td>
+                        </tr>
+                        <tr>
+                            <td>Watch window</td>
+                            <td>Tracks only the specific variables or expressions you choose</td>
+                        </tr>
+                        <tr>
+                            <td>Call stack</td>
+                            <td>Hierarchical list of currently running functions</td>
+                        </tr>
+                        <tr>
+                            <td>try catch</td>
+                            <td>Runs code that might fail, with a fallback if it does</td>
+                        </tr>
+                        <tr>
+                            <td>throw</td>
+                            <td>Creates a custom, programmer-defined exception</td>
+                        </tr>
+                        <tr>
+                            <td>finally</td>
+                            <td>Always runs after try/catch, error or not</td>
+                        </tr>
+                        <tr>
+                            <td>error event</td>
+                            <td>Fires automatically on any uncaught page error</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 4: Debugging and Error Handling &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>

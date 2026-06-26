@@ -4,12 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" href="assets/favicon.png">
-    <title>Responsive Web Design Quick Guides</title>
+    <title>Web Development Quick Guides</title>
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #E34F26;
             --primary-dark: #B8371A;
+            --js-primary: #F59E0B;
+            --js-primary-dark: #B45309;
             --accent: #00D8FF;
             --bg-dark: #1E1E1E;
             --text-dark: #252525;
@@ -27,7 +29,7 @@
             font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
             line-height: 1.6;
             color: var(--text-dark);
-            background: linear-gradient(135deg, #E34F26 0%, #B8371A 100%);
+            background: linear-gradient(135deg, #1C1917 0%, #292524 100%);
             min-height: 100vh;
             padding: 30px 20px;
         }
@@ -64,12 +66,53 @@
             border-radius: 0 0 15px 15px;
         }
 
+        /* Section Labels */
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin: 35px 0 18px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--border);
+        }
+
+        .section-label:first-child {
+            margin-top: 0;
+        }
+
+        .section-label h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #555;
+        }
+
+        .section-label .label-badge {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .label-badge.html-css {
+            background: #FEE2E2;
+            color: var(--primary-dark);
+        }
+
+        .label-badge.javascript {
+            background: #FEF3C7;
+            color: var(--js-primary-dark);
+        }
+
         /* Guide Cards Grid */
         .guides-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 10px;
         }
 
         .guide-card {
@@ -85,10 +128,19 @@
             transition: all 0.3s ease;
         }
 
-        .guide-card:hover {
+        /* HTML/CSS Guide Cards */
+        .guide-card.html-css:hover {
             border-color: var(--primary);
             background: white;
             box-shadow: 0 8px 25px rgba(227, 79, 38, 0.15);
+            transform: translateY(-3px);
+        }
+
+        /* JavaScript Guide Cards */
+        .guide-card.javascript:hover {
+            border-color: var(--js-primary);
+            background: white;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.15);
             transform: translateY(-3px);
         }
 
@@ -100,8 +152,15 @@
         .guide-card .content h3 {
             font-size: 1.05rem;
             font-weight: 700;
-            color: var(--primary-dark);
             margin-bottom: 5px;
+        }
+
+        .guide-card.html-css .content h3 {
+            color: var(--primary-dark);
+        }
+
+        .guide-card.javascript .content h3 {
+            color: var(--js-primary-dark);
         }
 
         .guide-card .content p {
@@ -123,14 +182,14 @@
 
         /* Resources Section */
         .resources-section {
-            margin-top: 25px;
+            margin-top: 30px;
             padding-top: 25px;
             border-top: 2px solid var(--border);
         }
 
         .resources-section h2 {
             font-size: 1.3rem;
-            color: var(--primary-dark);
+            color: #333;
             margin-bottom: 15px;
         }
 
@@ -178,7 +237,7 @@
         footer {
             text-align: center;
             padding: 20px;
-            color: rgba(255, 255, 255, 0.9);
+            color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
 
@@ -201,14 +260,20 @@
 <body>
     <div class="container">
         <header>
-            <h1>Responsive Web Design Quick Guides</h1>
-            <p>Quick Reference for HTML5, CSS, and Modern Web Design</p>
+            <h1>Web Development Quick Guides</h1>
+            <p>Quick Reference for HTML5, CSS, JavaScript, and Modern Web Development</p>
         </header>
 
         <main>
-            <!-- Guide Cards -->
+
+            <!-- ===== HTML / CSS SECTION ===== -->
+            <div class="section-label">
+                <h2>HTML &amp; CSS</h2>
+                <span class="label-badge html-css">Responsive Web Design</span>
+            </div>
+
             <div class="guides-grid">
-                <a href="guide1-intro-internet-web-design.html" target="_blank" class="guide-card">
+                <a href="guide1-intro-internet-web-design.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🌐</span>
                     <div class="content">
                         <h3>Guide 1: Introduction to the Internet and Web Design</h3>
@@ -216,7 +281,7 @@
                     </div>
                 </a>
 
-                <a href="guide2-webpage-template-html5.html" target="_blank" class="guide-card">
+                <a href="guide2-webpage-template-html5.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🧱</span>
                     <div class="content">
                         <h3>Guide 2: Building a Webpage Template with HTML 5</h3>
@@ -224,7 +289,7 @@
                     </div>
                 </a>
 
-                <a href="guide3-images-and-links.html" target="_blank" class="guide-card">
+                <a href="guide3-images-and-links.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🔗</span>
                     <div class="content">
                         <h3>Guide 3: Enhancing a Website with Images and Links</h3>
@@ -232,7 +297,7 @@
                     </div>
                 </a>
 
-                <a href="guide4-designing-with-css.html" target="_blank" class="guide-card">
+                <a href="guide4-designing-with-css.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🎨</span>
                     <div class="content">
                         <h3>Guide 4: Designing Webpages with CSS</h3>
@@ -240,7 +305,7 @@
                     </div>
                 </a>
 
-                <a href="guide5-mobile-devices.html" target="_blank" class="guide-card">
+                <a href="guide5-mobile-devices.html" target="_blank" class="guide-card html-css">
                     <span class="icon">📱</span>
                     <div class="content">
                         <h3>Guide 5: Designing for Mobile Devices</h3>
@@ -248,7 +313,7 @@
                     </div>
                 </a>
 
-                <a href="guide6-tablet-desktop-design.html" target="_blank" class="guide-card">
+                <a href="guide6-tablet-desktop-design.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🖥️</span>
                     <div class="content">
                         <h3>Guide 6: Designing for Tablet and Desktop Devices</h3>
@@ -256,7 +321,7 @@
                     </div>
                 </a>
 
-                <a href="guide7-page-layouts.html" target="_blank" class="guide-card">
+                <a href="guide7-page-layouts.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🎛️</span>
                     <div class="content">
                         <h3>Guide 7: Improving Web Design with New Page Layouts</h3>
@@ -264,7 +329,7 @@
                     </div>
                 </a>
 
-                <a href="guide8-tables-and-forms.html" target="_blank" class="guide-card">
+                <a href="guide8-tables-and-forms.html" target="_blank" class="guide-card html-css">
                     <span class="icon">📋</span>
                     <div class="content">
                         <h3>Guide 8: Creating Tables and Forms</h3>
@@ -272,15 +337,14 @@
                     </div>
                 </a>
 
-                <a href="guide9-audio-and-video.html" target="_blank" class="guide-card">
+                <a href="guide9-audio-and-video.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🎬</span>
                     <div class="content">
                         <h3>Guide 9: Integrating Audio and Video</h3>
                         <p>Multimedia, codecs, audio and video elements, source elements, format compatibility, captions, WebVTT, and accessibility</p>
                     </div>
                 </a>
-
-                <a href="guide10-interactivity-css-js.html" target="_blank" class="guide-card">
+				 <a href="guide10-interactivity-css-js.html" target="_blank" class="guide-card html-css">
                     <span class="icon">⚡</span>
                     <div class="content">
                         <h3>Guide 10: Creating Interactivity with CSS and JavaScript</h3>
@@ -288,11 +352,51 @@
                     </div>
                 </a>
 
-                <a href="guide12-bootstrap.html" target="_blank" class="guide-card">
+                <a href="guide12-bootstrap.html" target="_blank" class="guide-card html-css">
                     <span class="icon">🅱️</span>
                     <div class="content">
                         <h3>Guide 12: Getting Started with Bootstrap</h3>
                         <p>Web frameworks, CDN, starter template, navbar, hamburger menu, grid system, utilities, jQuery, and content management systems</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- ===== JAVASCRIPT SECTION ===== -->
+            <div class="section-label">
+                <h2>JavaScript</h2>
+                <span class="label-badge javascript">Interactive Web Development</span>
+            </div>
+
+            <div class="guides-grid">
+                <a href="js-guide1-intro-to-javascript.html" target="_blank" class="guide-card javascript">
+                    <span class="icon">⚡</span>
+                    <div class="content">
+                        <h3>Guide 1: Introduction to JavaScript</h3>
+                        <p>Scripting languages, ECMAScript, the DOM and BOM, client/server architecture, variables, expressions, events, external scripts, and validation</p>
+                    </div>
+                </a>
+
+                <a href="js-guide2-functions-data-types-operators.html" target="_blank" class="guide-card javascript">
+                    <span class="icon">🧩</span>
+                    <div class="content">
+                        <h3>Guide 2: Working with Functions, Data Types, and Operators</h3>
+                        <p>Named and anonymous functions, event listeners, variable scope, primitive types, operators, precedence, form controls, and the browser console</p>
+                    </div>
+                </a>
+
+                <a href="js-guide3-arrays-and-controlling-flow.html" target="_blank" class="guide-card javascript">
+                    <span class="icon">🔁</span>
+                    <div class="content">
+                        <h3>Guide 3: Building Arrays and Controlling Flow</h3>
+                        <p>Arrays, HTML collections, browser console viewing, while/do while/for loops, array methods, decision structures, switch statements, break and continue</p>
+                    </div>
+                </a>
+
+                <a href="js-guide4-debugging-and-error-handling.html" target="_blank" class="guide-card javascript">
+                    <span class="icon">🐛</span>
+                    <div class="content">
+                        <h3>Guide 4: Debugging and Error Handling</h3>
+                        <p>Load-time, runtime, and logic errors, strict mode, tracing with console.log, breakpoints and stepping, the call stack, try catch finally, and custom error handling</p>
                     </div>
                 </a>
             </div>
@@ -322,6 +426,13 @@
                             <p>Complete JavaScript documentation</p>
                         </div>
                     </a>
+                    <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-262/" target="_blank" class="resource-item">
+                        <span class="icon">📋</span>
+                        <div class="text">
+                            <h4>ECMAScript Standard</h4>
+                            <p>Official ECMA-262 specification</p>
+                        </div>
+                    </a>
                     <a href="https://www.w3.org/WAI/WCAG22/quickref/" target="_blank" class="resource-item">
                         <span class="icon">♿</span>
                         <div class="text">
@@ -336,19 +447,12 @@
                             <p>Check your HTML for errors</p>
                         </div>
                     </a>
-                    <a href="https://getbootstrap.com/docs/" target="_blank" class="resource-item">
-                        <span class="icon">🅱️</span>
-                        <div class="text">
-                            <h4>Bootstrap Docs</h4>
-                            <p>Official Bootstrap documentation</p>
-                        </div>
-                    </a>
                 </div>
             </section>
         </main>
 
         <footer>
-            <p>Responsive Web Design Quick Guides • Learning Resource</p>
+            <p>Web Development Quick Guides &bull; Learning Resource</p>
         </footer>
     </div>
 </body>

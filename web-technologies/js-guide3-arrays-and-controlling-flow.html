@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 3: Building Arrays and Controlling Flow</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* Array visual */
+        .array-visual {
+            display: flex;
+            gap: 0;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .array-cell {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            min-width: 90px;
+            padding: 0;
+            text-align: center;
+        }
+
+        .array-cell:first-child { border-radius: 10px 0 0 10px; }
+        .array-cell:last-child { border-radius: 0 10px 10px 0; }
+
+        .array-cell .cell-value {
+            padding: 16px 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--border);
+            background: white;
+        }
+
+        .array-cell .cell-index {
+            padding: 6px 10px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.78rem;
+            color: #78716C;
+            background: #F5F5F4;
+        }
+
+        /* Flow diagram */
+        .flow-diagram {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .flow-step {
+            display: inline-block;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 5px;
+        }
+
+        .flow-diamond {
+            display: inline-block;
+            background: #FEF3C7;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 12px 20px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin: 5px;
+            position: relative;
+        }
+
+        .flow-arrow-down {
+            color: var(--primary);
+            font-size: 1.5rem;
+            display: block;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 3: Building Arrays and Controlling Flow</h1>
+        <p>Arrays, HTML Collections, Loops, Array Methods, Decision Structures, and Flow Control</p>
+        <nav class="nav-pills">
+            <a href="#section-arrays" class="nav-pill">Arrays</a>
+            <a href="#section-collections" class="nav-pill">HTML Collections</a>
+            <a href="#section-console" class="nav-pill">Console Viewing</a>
+            <a href="#section-loops" class="nav-pill">Loops</a>
+            <a href="#section-array-methods" class="nav-pill">Array Methods</a>
+            <a href="#section-decisions" class="nav-pill">Decisions</a>
+            <a href="#section-switch" class="nav-pill">Switch</a>
+            <a href="#section-flow-control" class="nav-pill">Break / Continue</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">[ ]</div>
+                <div>
+                    <h2>Arrays and Controlling Flow</h2>
+                    <p><strong>Controlling flow</strong> means changing the order in which JavaScript code executes. Arrays give you a way to store many related values under a single name, loops let you repeat code automatically, and decision structures let your program choose between different paths. Together, these tools let a script react intelligently to data instead of running the same fixed sequence every time.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-arrays">📦 Storing Data in Arrays</h2>
+
+            <h3>Declaring and Initializing Arrays</h3>
+            <p>An <strong>array</strong> is a set of data represented by a single variable name. Rather than creating a separate variable for every value, an array groups related values together so they can be managed as one unit.</p>
+
+            <p>The most common way to create an array is with an <strong>array literal</strong>: a single statement that declares the variable and lists its starting values inside square brackets.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Array Literal</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">arrayName</span> = [<span class="var">value1</span>, <span class="var">value2</span>, <span class="var">value3</span>];</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Sourdough Loaf"</span>, <span class="string">"Cinnamon Roll"</span>, <span class="string">"Baguette"</span>];
+<span class="keyword">let</span> <span class="var">dailyOrders</span> = [<span class="num">12</span>, <span class="num">8</span>, <span class="num">19</span>, <span class="num">5</span>];</code></pre>
+
+            <p>An array can also be created using the <code>Array()</code> constructor with the <code>new</code> keyword, although the array literal syntax above is far more common in modern code.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">flavors</span> = <span class="keyword">new</span> <span class="func">Array</span>(<span class="string">"Vanilla"</span>, <span class="string">"Chocolate"</span>, <span class="string">"Lemon"</span>);</code></pre>
+
+            <h3>Elements and Indexes</h3>
+            <p>Each individual value stored in an array is called an <strong>element</strong>. Every element has a numeric position called its <strong>index</strong>. Indexes always begin at <code>0</code>, so the first element has an index of <code>0</code>, the second has an index of <code>1</code>, and so on.</p>
+
+            <div class="array-visual">
+                <div class="array-cell">
+                    <div class="cell-value">"Loaf"</div>
+                    <div class="cell-index">index 0</div>
+                </div>
+                <div class="array-cell">
+                    <div class="cell-value">"Roll"</div>
+                    <div class="cell-index">index 1</div>
+                </div>
+                <div class="array-cell">
+                    <div class="cell-value">"Bagel"</div>
+                    <div class="cell-index">index 2</div>
+                </div>
+                <div class="array-cell">
+                    <div class="cell-value">"Muffin"</div>
+                    <div class="cell-index">index 3</div>
+                </div>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">bakedGoods</span> = [<span class="string">"Loaf"</span>, <span class="string">"Roll"</span>, <span class="string">"Bagel"</span>, <span class="string">"Muffin"</span>];
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">bakedGoods</span>[<span class="num">0</span>]); <span class="comment">// writes "Loaf"</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">bakedGoods</span>[<span class="num">2</span>]); <span class="comment">// writes "Bagel"</span>
+
+<span class="comment">// Reassign an existing element's value</span>
+<span class="var">bakedGoods</span>[<span class="num">1</span>] = <span class="string">"Croissant"</span>;</code></pre>
+
+            <h3>Sparse Arrays and the length Property</h3>
+            <p>A <strong>sparse array</strong> is an array in which some elements are left undefined, making the array's length greater than the number of values actually assigned. The <code>length</code> property returns the total number of elements (including any undefined gaps), not just the elements with assigned values.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">ticketNumbers</span> = [];
+<span class="var">ticketNumbers</span>[<span class="num">0</span>] = <span class="num">101</span>;
+<span class="var">ticketNumbers</span>[<span class="num">5</span>] = <span class="num">106</span>; <span class="comment">// indexes 1 through 4 are left undefined</span>
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">ticketNumbers</span>.<span class="var">length</span>); <span class="comment">// writes 6, not 2</span></code></pre>
+
+            <div class="tip-box">
+                Unlike many other programming languages, JavaScript does not require every element in an array to share the same data type. A single array can mix strings, numbers, and Booleans freely.
+            </div>
+
+            <h3>Multidimensional Arrays</h3>
+            <p>A <strong>matrix</strong> is a rectangular grid of values arranged in rows and columns. JavaScript has no built-in matrix type, but a <strong>multidimensional array</strong> achieves the same result by nesting one or more arrays inside another array. Each nested array acts as a row of the matrix.</p>
+
+            <pre><code><span class="comment">// A multidimensional array representing a 3-shelf bakery display,</span>
+<span class="comment">// where each inner array is one shelf of item names</span>
+<span class="keyword">let</span> <span class="var">displayCase</span> = [
+  [<span class="string">"Croissant"</span>, <span class="string">"Danish"</span>],
+  [<span class="string">"Baguette"</span>, <span class="string">"Sourdough"</span>, <span class="string">"Rye"</span>],
+  [<span class="string">"Cupcake"</span>, <span class="string">"Brownie"</span>]
+];
+
+<span class="comment">// Reference row 1, column 2 (the third item on the second shelf)</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">displayCase</span>[<span class="num">1</span>][<span class="num">2</span>]); <span class="comment">// writes "Rye"</span>
+
+<span class="comment">// Number of rows (shelves)</span>
+<span class="keyword">let</span> <span class="var">shelfCount</span> = <span class="var">displayCase</span>.<span class="var">length</span>; <span class="comment">// 3</span>
+
+<span class="comment">// Number of columns (items) in the second shelf</span>
+<span class="keyword">let</span> <span class="var">secondShelfCount</span> = <span class="var">displayCase</span>[<span class="num">1</span>].<span class="var">length</span>; <span class="comment">// 3</span></code></pre>
+
+            <div class="highlight-box">
+                <h4>When to Use Multidimensional Arrays</h4>
+                <p>Multidimensional arrays work well for grid-like data such as a calendar, a seating chart, or a spreadsheet of rows and columns. For simple lists of related values, a single-dimension array is usually clearer and easier to maintain.</p>
+            </div>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-collections">🗂️ Exploring HTML Collections</h2>
+
+            <p>The Document Object Model organizes groups of HTML elements of the same type into an <strong>HTML Collection Object</strong>. An HTML collection shares many features with an array: elements are accessed by numeric index, and a <code>length</code> property reports how many elements the collection contains. Unlike an array, an HTML collection updates automatically whenever matching elements are added to or removed from the page.</p>
+
+            <h3>Referencing an Element within a Collection</h3>
+            <p>Elements in a collection can be referenced either by their index number or by the value of their <code>id</code> attribute.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="string">"intro"</span><span class="tag">&gt;</span>Welcome<span class="tag">&lt;/p&gt;</span>
+<span class="tag">&lt;p</span> <span class="attr">id</span>=<span class="string">"hours"</span><span class="tag">&gt;</span>Open daily<span class="tag">&lt;/p&gt;</span>
+
+<span class="comment">// JavaScript: collection of every &lt;p&gt; element on the page</span>
+<span class="keyword">let</span> <span class="var">paragraphs</span> = <span class="var">document</span>.<span class="func">getElementsByTagName</span>(<span class="string">"p"</span>);
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">paragraphs</span>[<span class="num">0</span>].<span class="var">innerHTML</span>);          <span class="comment">// by index</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">paragraphs</span>.<span class="var">hours</span>.<span class="var">innerHTML</span>);          <span class="comment">// by id</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">paragraphs</span>.<span class="var">length</span>);                  <span class="comment">// total count</span></code></pre>
+
+            <h3>Searching through the DOM</h3>
+            <p>JavaScript provides several methods for retrieving HTML collections based on different criteria:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Returns Elements Matching</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>getElementsByTagName()</code></td>
+                        <td>A specific tag name, such as <code>"li"</code> or <code>"img"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByClassName()</code></td>
+                        <td>A specific class attribute value</td>
+                    </tr>
+                    <tr>
+                        <td><code>getElementsByName()</code></td>
+                        <td>A specific name attribute value (commonly used with form controls)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>These methods can also be called on a specific element reference rather than the whole document, narrowing the search to elements nested within that one branch of the page.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="string">"menu"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="string">"bread-item"</span><span class="tag">&gt;</span>Sourdough<span class="tag">&lt;/li&gt;</span>
+  <span class="tag">&lt;li</span> <span class="attr">class</span>=<span class="string">"bread-item"</span><span class="tag">&gt;</span>Rye<span class="tag">&lt;/li&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="comment">// Nest object references to search only within #menu</span>
+<span class="keyword">let</span> <span class="var">menuSection</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"menu"</span>);
+<span class="keyword">let</span> <span class="var">breadItems</span> = <span class="var">menuSection</span>.<span class="func">getElementsByClassName</span>(<span class="string">"bread-item"</span>);</code></pre>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-console">🔍 Viewing Arrays and Collections in the Console</h2>
+
+            <p>The browser console is a useful tool for inspecting the current contents of an array or HTML collection while a script runs. Logging a value to the console displays an expandable view of its contents, including its length and every element's index and value, without writing anything to the visible page.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">weekDays</span> = [<span class="string">"Sun"</span>, <span class="string">"Mon"</span>, <span class="string">"Tue"</span>, <span class="string">"Wed"</span>, <span class="string">"Thu"</span>, <span class="string">"Fri"</span>, <span class="string">"Sat"</span>];
+
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">weekDays</span>);        <span class="comment">// displays the full array in the console</span>
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">weekDays</span>.<span class="var">length</span>); <span class="comment">// displays 7</span></code></pre>
+
+            <div class="success-box">
+                Logging an array or collection to the console is one of the fastest ways to confirm that data was loaded or built correctly, especially before adding the more complex logic that will process it.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-loops">🔁 Working with Program Loops</h2>
+
+            <p>A <strong>program loop</strong> is a command block that executes repeatedly until a stopping condition is met. Each repetition of the loop's command block is called an <strong>iteration</strong>.</p>
+
+            <h3>The while Loop</h3>
+            <p>A <code>while</code> loop is a <strong>pretest loop</strong>: its condition is checked before each iteration runs. If the condition evaluates to a falsy value the very first time, the command block never executes at all.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: while Loop</h4>
+                <pre><code><span class="keyword">while</span> (<span class="var">condition</span>) {
+  <span class="comment">// statements to repeat</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">trayCount</span> = <span class="num">0</span>; <span class="comment">// counter</span>
+
+<span class="keyword">while</span> (<span class="var">trayCount</span> < <span class="num">5</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Baking tray #"</span> + <span class="var">trayCount</span> + <span class="string">"&lt;br&gt;"</span>);
+  <span class="var">trayCount</span>++; <span class="comment">// without this, the loop never ends</span>
+}</code></pre>
+
+            <p>A <strong>counter</strong> is a variable inside the loop's command block whose value changes with each iteration, typically by incrementing or decrementing. An <strong>infinite loop</strong> occurs when the stopping condition never becomes false, often because the counter is missing or updated incorrectly.</p>
+
+            <div class="warning-box">
+                Always confirm that a <code>while</code> loop's command block contains a statement that eventually makes the condition false. Forgetting to update the counter is the single most common cause of an infinite loop.
+            </div>
+
+            <h3>The do while Loop</h3>
+            <p>A <code>do while</code> loop is a <strong>posttest loop</strong>: the command block executes first, and the condition is checked afterward. This guarantees the command block runs at least once, even if the condition would have been false from the very start.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: do while Loop</h4>
+                <pre><code><span class="keyword">do</span> {
+  <span class="comment">// statements to repeat</span>
+} <span class="keyword">while</span> (<span class="var">condition</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderNumber</span> = <span class="num">1</span>;
+
+<span class="keyword">do</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Processing order #"</span> + <span class="var">orderNumber</span> + <span class="string">"&lt;br&gt;"</span>);
+  <span class="var">orderNumber</span>++;
+} <span class="keyword">while</span> (<span class="var">orderNumber</span> <= <span class="num">3</span>);</code></pre>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Pretest (while / for)</h4>
+                    <p>Condition checked first. Command block may run zero times. Best when the loop should only run if the condition already holds.</p>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ Posttest (do while)</h4>
+                    <p>Command block runs first. Always executes at least once. Best when an action must happen before its result can even be checked.</p>
+                </div>
+            </div>
+
+            <h3>The for Loop</h3>
+            <p>A <code>for</code> loop combines a counter's initialization, its stopping condition, and its update step into a single line, making it the most compact and most commonly used loop for counting through a known range of values.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: for Loop</h4>
+                <pre><code><span class="keyword">for</span> (<span class="var">initialization</span>; <span class="var">condition</span>; <span class="var">update</span>) {
+  <span class="comment">// statements to repeat</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="num">5</span>; <span class="var">i</span>++) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Baking tray #"</span> + <span class="var">i</span> + <span class="string">"&lt;br&gt;"</span>);
+}</code></pre>
+
+            <p>Compared with a <code>while</code> loop, a <code>for</code> loop keeps the counter's setup, test, and update together in one place, which makes the loop's behavior easier to read at a glance and harder to accidentally write as an infinite loop.</p>
+
+            <h4>Nested for Loops</h4>
+            <p>A <code>for</code> loop can be nested inside another <code>for</code> loop to iterate through two separate counters at once, which is useful for working through multidimensional arrays or generating grid-based output.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">displayCase</span> = [
+  [<span class="string">"Croissant"</span>, <span class="string">"Danish"</span>],
+  [<span class="string">"Baguette"</span>, <span class="string">"Sourdough"</span>]
+];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">shelf</span> = <span class="num">0</span>; <span class="var">shelf</span> < <span class="var">displayCase</span>.<span class="var">length</span>; <span class="var">shelf</span>++) {
+  <span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">item</span> = <span class="num">0</span>; <span class="var">item</span> < <span class="var">displayCase</span>[<span class="var">shelf</span>].<span class="var">length</span>; <span class="var">item</span>++) {
+    <span class="var">document</span>.<span class="func">write</span>(<span class="var">displayCase</span>[<span class="var">shelf</span>][<span class="var">item</span>] + <span class="string">"&lt;br&gt;"</span>);
+  }
+}</code></pre>
+
+            <h3>Iterating Through Arrays and HTML Collections</h3>
+            <p>A <code>for</code> loop is a common way to step through every element of an array or HTML collection, since both expose a <code>length</code> property that can serve as the loop's stopping condition.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Sourdough"</span>, <span class="string">"Baguette"</span>, <span class="string">"Rye"</span>];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">menuItems</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="var">menuItems</span>[<span class="var">i</span>] + <span class="string">"&lt;br&gt;"</span>);
+}</code></pre>
+
+            <h4>The insertAdjacentHTML() Method</h4>
+            <p>The <code>insertAdjacentHTML()</code> method adds new HTML content next to an existing element without replacing that element's current content, which is useful inside a loop that is building up a list or table one item at a time.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: insertAdjacentHTML()</h4>
+                <pre><code><span class="var">element</span>.<span class="func">insertAdjacentHTML</span>(<span class="string">"position"</span>, <span class="string">"htmlString"</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;ul</span> <span class="attr">id</span>=<span class="string">"menuList"</span><span class="tag">&gt;&lt;/ul&gt;</span>
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Sourdough"</span>, <span class="string">"Baguette"</span>, <span class="string">"Rye"</span>];
+<span class="keyword">let</span> <span class="var">menuList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"menuList"</span>);
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">menuItems</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="var">menuList</span>.<span class="func">insertAdjacentHTML</span>(<span class="string">"beforeend"</span>, <span class="string">"&lt;li&gt;"</span> + <span class="var">menuItems</span>[<span class="var">i</span>] + <span class="string">"&lt;/li&gt;"</span>);
+}</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Position Value</th>
+                        <th>Inserts New Content</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>"beforebegin"</code></td><td>Just before the target element</td></tr>
+                    <tr><td><code>"afterbegin"</code></td><td>Just inside the target element, before its first child</td></tr>
+                    <tr><td><code>"beforeend"</code></td><td>Just inside the target element, after its last child</td></tr>
+                    <tr><td><code>"afterend"</code></td><td>Just after the target element</td></tr>
+                </tbody>
+            </table>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-array-methods">⚡ Exploring Array Methods for Generating Loops</h2>
+
+            <p>JavaScript provides built-in array methods that perform many common looping tasks more concisely than a manually written loop. These methods accept a <strong>callback function</strong>, a function passed as a parameter to another function or method, which is automatically called once for every element in the array.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: General Array Method Pattern</h4>
+                <pre><code><span class="var">arrayName</span>.<span class="func">methodName</span>(<span class="keyword">function</span>(<span class="var">element</span>) {
+  <span class="comment">// runs once for every element in arrayName</span>
+});</code></pre>
+            </div>
+
+            <h3>The forEach() Method</h3>
+            <p>The <code>forEach()</code> method applies a callback function to every element in an array, in order. It does not return a new array; it simply runs the callback once per element, much like a <code>for</code> loop, but without needing to manage a counter or stopping condition manually.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Sourdough"</span>, <span class="string">"Baguette"</span>, <span class="string">"Rye"</span>];
+
+<span class="var">menuItems</span>.<span class="func">forEach</span>(<span class="keyword">function</span>(<span class="var">item</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="var">item</span> + <span class="string">"&lt;br&gt;"</span>);
+});</code></pre>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Array Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>forEach()</code></td>
+                        <td>Runs a callback once for every element; does not build a new array</td>
+                    </tr>
+                    <tr>
+                        <td><code>map()</code></td>
+                        <td>Builds and returns a new array containing the callback's return value for each element</td>
+                    </tr>
+                    <tr>
+                        <td><code>filter()</code></td>
+                        <td>Builds and returns a new array containing only elements where the callback returns true</td>
+                    </tr>
+                    <tr>
+                        <td><code>find()</code></td>
+                        <td>Returns the first element where the callback returns true, or <code>undefined</code> if none match</td>
+                    </tr>
+                    <tr>
+                        <td><code>reduce()</code></td>
+                        <td>Combines every element into a single accumulated result, such as a sum or total</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">dailySales</span> = [<span class="num">42</span>, <span class="num">58</span>, <span class="num">31</span>, <span class="num">67</span>];
+
+<span class="comment">// map(): build a new array with each value doubled</span>
+<span class="keyword">let</span> <span class="var">projected</span> = <span class="var">dailySales</span>.<span class="func">map</span>(<span class="keyword">function</span>(<span class="var">amount</span>) {
+  <span class="keyword">return</span> <span class="var">amount</span> * <span class="num">2</span>;
+});
+
+<span class="comment">// filter(): keep only days with sales above 50</span>
+<span class="keyword">let</span> <span class="var">strongDays</span> = <span class="var">dailySales</span>.<span class="func">filter</span>(<span class="keyword">function</span>(<span class="var">amount</span>) {
+  <span class="keyword">return</span> <span class="var">amount</span> > <span class="num">50</span>;
+});</code></pre>
+
+            <div class="tip-box">
+                Array methods that take a callback function are generally easier to read than the equivalent manual loop, since the method name itself (<code>filter</code>, <code>map</code>, <code>find</code>) describes the intent of the operation. For very large arrays processed many times, a traditional loop can sometimes run faster, so consider performance needs for large-scale or repeated operations.
+            </div>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-decisions">🔀 Adding Decision Making to Your Code</h2>
+
+            <p><strong>Decision making</strong> is the process of choosing which code to execute in response to a circumstance. A <strong>decision-making statement</strong> (also called a <strong>decision-making structure</strong> or <strong>conditional statement</strong>) is the special category of JavaScript statement used to make these choices. The most common is the <code>if</code> statement.</p>
+
+            <h3>The if Statement</h3>
+            <p>An <code>if</code> statement executes its command block only when its condition evaluates to a truthy value. If the condition is falsy, the block is skipped entirely.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: if Statement</h4>
+                <pre><code><span class="keyword">if</span> (<span class="var">condition</span>) {
+  <span class="comment">// runs only if condition is truthy</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">loafCount</span> = <span class="num">3</span>;
+
+<span class="keyword">if</span> (<span class="var">loafCount</span> > <span class="num">0</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Loaves available: "</span> + <span class="var">loafCount</span>);
+}</code></pre>
+
+            <h3>The if else Statement</h3>
+            <p>An <code>if else</code> statement adds a second command block that runs whenever the condition is falsy, providing a defined alternative path instead of simply skipping the original block.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: if else Statement</h4>
+                <pre><code><span class="keyword">if</span> (<span class="var">condition</span>) {
+  <span class="comment">// runs if condition is truthy</span>
+} <span class="keyword">else</span> {
+  <span class="comment">// runs if condition is falsy</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">loafCount</span> = <span class="num">0</span>;
+
+<span class="keyword">if</span> (<span class="var">loafCount</span> > <span class="num">0</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Loaves available: "</span> + <span class="var">loafCount</span>);
+} <span class="keyword">else</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Sold out for today."</span>);
+}</code></pre>
+
+            <h3>The else if Statement</h3>
+            <p>When a decision involves more than two possible outcomes, one or more <code>else if</code> clauses can be chained between the initial <code>if</code> and a final <code>else</code>. Each condition is tested in order, and only the command block belonging to the first true condition runs.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: else if Chain</h4>
+                <pre><code><span class="keyword">if</span> (<span class="var">condition1</span>) {
+  <span class="comment">// runs if condition1 is truthy</span>
+} <span class="keyword">else if</span> (<span class="var">condition2</span>) {
+  <span class="comment">// runs if condition1 is falsy and condition2 is truthy</span>
+} <span class="keyword">else</span> {
+  <span class="comment">// runs if all conditions above are falsy</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">loafCount</span> = <span class="num">3</span>;
+
+<span class="keyword">if</span> (<span class="var">loafCount</span> === <span class="num">0</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Sold out."</span>);
+} <span class="keyword">else if</span> (<span class="var">loafCount</span> < <span class="num">5</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Low stock: only "</span> + <span class="var">loafCount</span> + <span class="string">" left."</span>);
+} <span class="keyword">else</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Fully stocked."</span>);
+}</code></pre>
+
+            <h3>Nested if and if else Statements</h3>
+            <p>A <strong>nested decision-making structure</strong> places one decision-making statement inside the command block of another, creating a series of conditions that must all be true before the innermost code runs.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">isMember</span> = <span class="keyword">true</span>;
+<span class="keyword">let</span> <span class="var">orderTotal</span> = <span class="num">42</span>;
+
+<span class="keyword">if</span> (<span class="var">isMember</span>) {
+  <span class="keyword">if</span> (<span class="var">orderTotal</span> >= <span class="num">25</span>) {
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Member discount applied."</span>);
+  } <span class="keyword">else</span> {
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Spend $25 more for a member discount."</span>);
+  }
+} <span class="keyword">else</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Join our loyalty program to save."</span>);
+}</code></pre>
+
+            <h3>Browser Testing with Conditional Statements</h3>
+            <p>A <strong>browser test</strong> is an <code>if else</code> structure that checks whether a specific JavaScript object, property, or method is supported by the user's current browser, then runs the appropriate code path for that situation.</p>
+
+            <pre><code><span class="keyword">if</span> (<span class="var">navigator</span>.<span class="var">geolocation</span>) {
+  <span class="comment">// the browser supports geolocation; use it</span>
+  <span class="var">navigator</span>.<span class="var">geolocation</span>.<span class="func">getCurrentPosition</span>(<span class="func">showStoreDistance</span>);
+} <span class="keyword">else</span> {
+  <span class="comment">// fallback for browsers without geolocation support</span>
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Location services are not available in this browser."</span>);
+}</code></pre>
+
+            <div class="tip-box">
+                Browser tests are most valuable when a feature's support varies across browsers. As a feature becomes universally supported over time, its associated browser test can usually be safely removed from the code.
+            </div>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-switch">🎛️ The switch Statement</h2>
+
+            <p>A <code>switch</code> statement compares a single expression against a series of possible <strong>case</strong> labels, running the statements that follow whichever label matches. It is often a cleaner alternative to a long chain of <code>else if</code> statements when checking one value against many specific possibilities.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: switch Statement</h4>
+                <pre><code><span class="keyword">switch</span> (<span class="var">expression</span>) {
+  <span class="keyword">case</span> <span class="var">value1</span>:
+    <span class="comment">// runs if expression === value1</span>
+    <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="var">value2</span>:
+    <span class="comment">// runs if expression === value2</span>
+    <span class="keyword">break</span>;
+  <span class="keyword">default</span>:
+    <span class="comment">// runs if no case label matches</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderStatus</span> = <span class="string">"baking"</span>;
+
+<span class="keyword">switch</span> (<span class="var">orderStatus</span>) {
+  <span class="keyword">case</span> <span class="string">"received"</span>:
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Order received."</span>);
+    <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="string">"baking"</span>:
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Your order is in the oven."</span>);
+    <span class="keyword">break</span>;
+  <span class="keyword">case</span> <span class="string">"ready"</span>:
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Ready for pickup!"</span>);
+    <span class="keyword">break</span>;
+  <span class="keyword">default</span>:
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Status unknown."</span>);
+}</code></pre>
+
+            <h3>Fallthrough</h3>
+            <p><strong>Fallthrough</strong> occurs when a <code>break</code> statement is intentionally left out of a case, allowing execution to continue moving through the remaining case labels until a <code>break</code> is reached or the switch ends. This is useful when more than one label should trigger the same result.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">dayAbbreviation</span> = <span class="string">"Sat"</span>;
+
+<span class="keyword">switch</span> (<span class="var">dayAbbreviation</span>) {
+  <span class="keyword">case</span> <span class="string">"Sat"</span>:
+  <span class="keyword">case</span> <span class="string">"Sun"</span>:
+    <span class="comment">// no break above: both labels fall through to this line</span>
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Weekend hours: 8am to 2pm."</span>);
+    <span class="keyword">break</span>;
+  <span class="keyword">default</span>:
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Weekday hours: 6am to 6pm."</span>);
+}</code></pre>
+
+            <div class="warning-box">
+                Omitting a <code>break</code> statement by accident, rather than intentionally for fallthrough, is a common source of bugs. Always include a comment when fallthrough is deliberate, so future readers know it was not a mistake.
+            </div>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-flow-control">⏭️ Managing Loops and Conditional Statements</h2>
+
+            <h3>The break Statement</h3>
+            <p>A <code>break</code> statement immediately ends the loop or switch statement it appears in, skipping any remaining iterations or case labels. Inside a loop, using <code>break</code> as soon as a search target is found avoids unnecessary iterations through the rest of the array, which improves performance for large data sets.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Bagel"</span>, <span class="string">"Croissant"</span>, <span class="string">"Sourdough"</span>, <span class="string">"Rye"</span>];
+<span class="keyword">let</span> <span class="var">found</span> = <span class="keyword">false</span>;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">menuItems</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">if</span> (<span class="var">menuItems</span>[<span class="var">i</span>] === <span class="string">"Sourdough"</span>) {
+    <span class="var">found</span> = <span class="keyword">true</span>;
+    <span class="keyword">break</span>; <span class="comment">// stop checking once the match is found</span>
+  }
+}</code></pre>
+
+            <h3>The continue Statement</h3>
+            <p>A <code>continue</code> statement skips the rest of the current iteration and moves directly to the loop's next iteration, without ending the loop entirely. This differs from <code>break</code>, which exits the loop completely.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderQuantities</span> = [<span class="num">3</span>, <span class="keyword">undefined</span>, <span class="num">7</span>, <span class="keyword">undefined</span>, <span class="num">2</span>];
+<span class="keyword">let</span> <span class="var">total</span> = <span class="num">0</span>;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">orderQuantities</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">if</span> (<span class="var">orderQuantities</span>[<span class="var">i</span>] === <span class="keyword">undefined</span>) {
+    <span class="keyword">continue</span>; <span class="comment">// skip this undefined slot and move on</span>
+  }
+  <span class="var">total</span> += <span class="var">orderQuantities</span>[<span class="var">i</span>];
+}</code></pre>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ break</h4>
+                    <p>Exits the entire loop or switch immediately. No further iterations or case checks occur.</p>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ continue</h4>
+                    <p>Skips only the current iteration. The loop's condition is checked again and continues as normal.</p>
+                </div>
+            </div>
+
+            <h3>Statement Labels</h3>
+            <p>A <strong>statement label</strong> is an identifier attached to a statement (often a loop), allowing that statement to be referenced elsewhere in the program, typically by a <code>break</code> or <code>continue</code> command targeting an outer loop from within a nested inner loop.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Labeled Statement</h4>
+                <pre><code><span class="var">labelName</span>: <span class="keyword">for</span> (<span class="var">initialization</span>; <span class="var">condition</span>; <span class="var">update</span>) {
+  <span class="comment">// break labelName; or continue labelName; can appear here,</span>
+  <span class="comment">// even from within a nested loop</span>
+}</code></pre>
+            </div>
+
+            <pre><code><span class="var">shelfSearch</span>: <span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">shelf</span> = <span class="num">0</span>; <span class="var">shelf</span> < <span class="var">displayCase</span>.<span class="var">length</span>; <span class="var">shelf</span>++) {
+  <span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">item</span> = <span class="num">0</span>; <span class="var">item</span> < <span class="var">displayCase</span>[<span class="var">shelf</span>].<span class="var">length</span>; <span class="var">item</span>++) {
+    <span class="keyword">if</span> (<span class="var">displayCase</span>[<span class="var">shelf</span>][<span class="var">item</span>] === <span class="string">"Rye"</span>) {
+      <span class="keyword">break</span> <span class="var">shelfSearch</span>; <span class="comment">// exits both loops at once</span>
+    }
+  }
+}</code></pre>
+
+            <div class="warning-box">
+                Statement labels are powerful but easy to overuse. Code that jumps frequently between labeled sections becomes <strong>spaghetti code</strong>: convoluted logic that is difficult to trace line by line. Reach for labels only when a nested loop genuinely needs to exit multiple levels at once, and prefer restructuring the code (such as moving logic into a function with a <code>return</code> statement) when possible.
+            </div>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 3 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Array literal</td>
+                            <td><code>let arr = [val1, val2, val3];</code></td>
+                        </tr>
+                        <tr>
+                            <td>Index</td>
+                            <td>Numeric position of an element; always starts at 0</td>
+                        </tr>
+                        <tr>
+                            <td>length property</td>
+                            <td>Total number of elements, including undefined gaps</td>
+                        </tr>
+                        <tr>
+                            <td>Multidimensional array</td>
+                            <td>An array of arrays; used for grid-like data</td>
+                        </tr>
+                        <tr>
+                            <td>HTML Collection</td>
+                            <td>Array-like group of same-type elements; updates live with the page</td>
+                        </tr>
+                        <tr>
+                            <td>while loop</td>
+                            <td>Pretest loop; condition checked before each iteration</td>
+                        </tr>
+                        <tr>
+                            <td>do while loop</td>
+                            <td>Posttest loop; command block runs at least once</td>
+                        </tr>
+                        <tr>
+                            <td>for loop</td>
+                            <td>Combines initialization, condition, and update in one line</td>
+                        </tr>
+                        <tr>
+                            <td>forEach() and friends</td>
+                            <td>Array methods using callback functions to replace manual loops</td>
+                        </tr>
+                        <tr>
+                            <td>if / if else / else if</td>
+                            <td>Core decision-making structures for branching logic</td>
+                        </tr>
+                        <tr>
+                            <td>switch statement</td>
+                            <td>Compares one expression against multiple case labels</td>
+                        </tr>
+                        <tr>
+                            <td>Fallthrough</td>
+                            <td>Omitting break intentionally to share code across case labels</td>
+                        </tr>
+                        <tr>
+                            <td>break</td>
+                            <td>Exits a loop or switch statement immediately</td>
+                        </tr>
+                        <tr>
+                            <td>continue</td>
+                            <td>Skips to the next iteration without ending the loop</td>
+                        </tr>
+                        <tr>
+                            <td>Statement label</td>
+                            <td>Names a loop so break/continue can target it from a nested loop</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 3: Building Arrays and Controlling Flow &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>

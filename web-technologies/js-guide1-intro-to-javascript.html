@@ -1,0 +1,1380 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 1: Introduction to JavaScript</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* Architecture diagram */
+        .arch-diagram {
+            display: flex;
+            gap: 0;
+            margin: 25px 0;
+            align-items: stretch;
+        }
+
+        .arch-tier {
+            flex: 1;
+            background: #F5F5F4;
+            border: 2px solid var(--border);
+            border-radius: 0;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .arch-tier:first-child { border-radius: 12px 0 0 12px; }
+        .arch-tier:last-child  { border-radius: 0 12px 12px 0; }
+
+        .arch-tier.highlight {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-color: var(--primary);
+        }
+
+        .arch-tier .tier-icon  { font-size: 2rem; margin-bottom: 8px; }
+        .arch-tier .tier-name  { font-weight: 700; font-size: 0.9rem; color: var(--primary-dark); margin-bottom: 5px; }
+        .arch-tier .tier-desc  { font-size: 0.82rem; color: #78716C; }
+
+        .arch-arrow {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            font-size: 1.8rem;
+            padding: 0 4px;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            .arch-diagram { flex-direction: column; }
+            .arch-tier:first-child { border-radius: 12px 12px 0 0; }
+            .arch-tier:last-child  { border-radius: 0 0 12px 12px; }
+            .arch-arrow { transform: rotate(90deg); align-self: center; }
+            h2 { font-size: 1.45rem; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 1: Introduction to JavaScript</h1>
+        <p>Scripting Languages, ECMAScript, the DOM, Variables, Events, and External Scripts</p>
+        <nav class="nav-pills">
+            <a href="#section-js-language" class="nav-pill">JS Language</a>
+            <a href="#section-ecmascript" class="nav-pill">ECMAScript</a>
+            <a href="#section-dom-bom" class="nav-pill">DOM &amp; BOM</a>
+            <a href="#section-client-server" class="nav-pill">Client/Server</a>
+            <a href="#section-writing-js" class="nav-pill">Writing JS</a>
+            <a href="#section-variables" class="nav-pill">Variables</a>
+            <a href="#section-expressions" class="nav-pill">Expressions</a>
+            <a href="#section-events" class="nav-pill">Events</a>
+            <a href="#section-external" class="nav-pill">External Files</a>
+            <a href="#section-validation" class="nav-pill">Validation</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">JS</div>
+                <div>
+                    <h2>What Is JavaScript?</h2>
+                    <p>JavaScript is the scripting language of the web. It runs directly in any modern browser, requires no compilation step, and lets you add interactivity, dynamic content, and real-time behavior to HTML pages. Combined with HTML for structure and CSS for presentation, JavaScript forms the third pillar of front-end web development.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-js-language">🌐 The JavaScript Language</h2>
+
+            <h3>Programming Languages vs. Scripting Languages</h3>
+            <p>A <strong>programming language</strong> is a set of instructions that directs the actions of a computer. Traditional programming languages such as C++ or Java must be <strong>compiled</strong> before they run. A <strong>compiler</strong> transforms the source code into <strong>machine code</strong> that the processor can execute directly.</p>
+
+            <p>A <strong>scripting language</strong> is a subcategory of programming language that skips compilation entirely. Instead, an <strong>interpreter</strong> reads the code line-by-line as the program runs, scanning for errors in real time. Because a JavaScript interpreter is built into every modern browser, you only need a text editor and a browser to write and run JavaScript.</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">⚙️</span>
+                    <h4>Compiled Languages</h4>
+                    <p>Source code is transformed into machine code before running. Examples: C, C++, Java (bytecode). Requires a separate compilation step.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">📜</span>
+                    <h4>Scripting Languages</h4>
+                    <p>Code is read and executed line-by-line by an interpreter at runtime. No separate compilation step needed. Examples: JavaScript, Python, PHP, Ruby.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🏷️</span>
+                    <h4>Markup Languages</h4>
+                    <p>Define the content, structure, and appearance of a document. Not compiled or interpreted as programs. Examples: HTML and CSS.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                HTML defines <em>what</em> is on a page. CSS defines <em>how it looks</em>. JavaScript defines <em>what it does</em>. All three work together inside the browser.
+            </div>
+
+            <h3>The Role of Markup Languages</h3>
+            <p><strong>HTML (Hypertext Markup Language)</strong> defines the content and structure of a web page. <strong>CSS (Cascading Style Sheets)</strong> defines how that content appears on a given device. Neither HTML nor CSS is a scripting language; they are markup languages that describe a document rather than performing computations. JavaScript bridges the gap by adding behavior and interactivity on top of that structure and style.</p>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-ecmascript">📋 JavaScript History and ECMAScript</h2>
+
+            <h3>A Brief History</h3>
+            <p>JavaScript was created in 1995 by Brendan Eich at Netscape and was initially designed for the Netscape Navigator browser. Shortly after, Microsoft shipped a slightly modified version called <strong>JScript</strong> in Internet Explorer. Having two similar-but-different implementations created compatibility headaches for developers.</p>
+
+            <p>In 1997, the <strong>European Computer Manufacturers Association (ECMA)</strong> convened a technical committee of representatives from the major browser vendors to create a single standard. The result was <strong>ECMAScript</strong> (also known as <strong>ECMA-262</strong>). JavaScript is the most important and most widely-used implementation of that ECMAScript standard.</p>
+
+            <div class="highlight-box">
+                <h4>ECMAScript Releases</h4>
+                <p>ECMA publishes a new edition of ECMAScript roughly every year. Most browsers adopt new features within a year or two of each release. You may see version labels like <strong>ES6</strong> (2015), <strong>ES2020</strong>, or <strong>ES2022</strong> in documentation. These all refer to ECMAScript editions.</p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Language</th>
+                        <th>Type</th>
+                        <th>Role in the Browser</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>HTML</strong></td>
+                        <td>Markup</td>
+                        <td>Content and structure of the page</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CSS</strong></td>
+                        <td>Markup / Style</td>
+                        <td>Presentation and visual design</td>
+                    </tr>
+                    <tr>
+                        <td><strong>JavaScript</strong></td>
+                        <td>Scripting</td>
+                        <td>Behavior, interactivity, and dynamic content</td>
+                    </tr>
+                    <tr>
+                        <td><strong>PHP, Python, Ruby</strong></td>
+                        <td>Server-side Scripting</td>
+                        <td>Back-end processing, database access</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-dom-bom">🔧 The DOM, BOM, and APIs</h2>
+
+            <p>The full implementation of JavaScript in a browser rests on three foundations:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">📄</span>
+                    <h4>ECMAScript</h4>
+                    <p>The core scripting language specification. Covers syntax, data types, operators, statements, functions, and objects. Managed by ECMA International.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🌲</span>
+                    <h4>Document Object Model (DOM)</h4>
+                    <p>Describes how to access the <em>contents</em> of a web page and respond to user actions within the page. Specifications managed by the W3C.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🪟</span>
+                    <h4>Browser Object Model (BOM)</h4>
+                    <p>Describes how to access the <em>browser itself</em>: the window, history, location, and screen. No formal standard; largely consistent across browsers.</p>
+                </div>
+            </div>
+
+            <h3>Application Programming Interfaces (APIs)</h3>
+            <p>Both the DOM and the BOM are examples of an <strong>Application Programming Interface (API)</strong>. An API is a defined set of procedures that allows one piece of software to access the functionality of another. The DOM API lets your JavaScript code query and modify any element on the page. The BOM API lets your code interact with the browser window itself.</p>
+
+            <div class="tip-box">
+                Think of the DOM as a live map of your entire HTML document. Every element is a node on that map, and JavaScript can read, add, change, or remove any node at any time.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-client-server">🖥️ Client/Server Architecture and Scripting</h2>
+
+            <h3>The Two-Tier Web Model</h3>
+            <p>The web operates on a <strong>client/server</strong> model. A <strong>client</strong> (usually a browser, also called the <em>front end</em>) requests information. A <strong>server</strong> (the <em>back end</em>) stores, processes, and serves that information back. Communication between the two uses <strong>HTTP (Hypertext Transfer Protocol)</strong>, the main data-exchange protocol of the web.</p>
+
+            <div class="arch-diagram">
+                <div class="arch-tier highlight">
+                    <div class="tier-icon">💻</div>
+                    <div class="tier-name">Client Tier</div>
+                    <div class="tier-desc">Web browser. Presents UI, runs JavaScript, sends requests.</div>
+                </div>
+                <div class="arch-arrow">&#8596;</div>
+                <div class="arch-tier" style="background:#F0F9FF; border-color:#93C5FD;">
+                    <div class="tier-icon">⚡</div>
+                    <div class="tier-name">Processing Tier</div>
+                    <div class="tier-desc">Server-side scripts (PHP, Python, Ruby). Handles app logic and data access.</div>
+                </div>
+                <div class="arch-arrow">&#8596;</div>
+                <div class="arch-tier" style="background:#F0FDF4; border-color:#86EFAC;">
+                    <div class="tier-icon">🗄️</div>
+                    <div class="tier-name">Data Storage Tier</div>
+                    <div class="tier-desc">Databases. Stores and retrieves persistent information.</div>
+                </div>
+            </div>
+
+            <h3>Two-Tier vs. Three-Tier Systems</h3>
+            <p>A <strong>two-tier system</strong> consists of a client and a server on two separate physical computers. A <strong>three-tier system</strong> splits the server side into a <strong>processing tier</strong> (the middle tier, which handles application logic) and a <strong>data storage tier</strong> (the database). The three-tier model is conceptual rather than purely physical; both the processing and data tiers can run on the same hardware.</p>
+
+            <h3>Client-Side Scripting</h3>
+            <p><strong>Client-side scripting</strong> means the script runs in the browser on the user's machine instead of on a server. JavaScript is the primary client-side scripting language. It allows web pages to move from <strong>static</strong> (unchanging once loaded) to dynamic and interactive.</p>
+
+            <p>Security rules restrict what JavaScript can do. Scripts cannot freely access the local file system, cannot communicate with unrelated servers without permission, and cannot bypass browser security boundaries. These restrictions protect users from malicious web pages.</p>
+
+            <h3>Server-Side Scripting</h3>
+            <p><strong>Server-side scripting</strong> runs on the web server, not in the browser. When a client requests a server-side script, the web server's scripting engine interprets and runs it, then returns the result to the client as HTML. Server-side languages include PHP, Python, Ruby, and ASP.NET. JavaScript itself cannot directly access a back-end database from the browser; that access requires a server-side component.</p>
+
+            <h3>Choosing Client-Side vs. Server-Side</h3>
+            <p>A useful rule of thumb: let the <strong>client handle the user interface and light processing</strong> (input validation, showing/hiding elements, formatting output), and let the <strong>server handle intensive calculations and data storage</strong>. Processing work on the client reduces server load, lowers infrastructure costs, and makes applications feel faster because fewer round-trips to the server are needed.</p>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Best on the Client</h4>
+                    <ul>
+                        <li>Form input validation</li>
+                        <li>Dynamic UI updates (show/hide elements)</li>
+                        <li>Animations and visual feedback</li>
+                        <li>Managing cookies on the browser side</li>
+                    </ul>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ Best on the Server</h4>
+                    <ul>
+                        <li>Database reads and writes</li>
+                        <li>Complex calculations</li>
+                        <li>Secure authentication logic</li>
+                        <li>File storage and retrieval</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-writing-js">✏️ Writing JavaScript Programs</h2>
+
+            <h3>Development Tools</h3>
+            <p>Two categories of tool are commonly used to write JavaScript:</p>
+            <ul>
+                <li><strong>Integrated Development Environment (IDE):</strong> A full-featured application that manages all aspects of web development, including writing, running, debugging, and testing JavaScript. IDEs often include project management, version control integration, and live preview features.</li>
+                <li><strong>Code Editor:</strong> A lightweight tool focused on writing code. It offers key features like syntax highlighting (color-coding keywords, strings, and variables) and line numbering, without the overhead of a full IDE. Visual Studio Code is a popular free example that blurs the line between editor and IDE.</li>
+            </ul>
+
+            <h3>The <code>&lt;script&gt;</code> Element</h3>
+            <p>JavaScript is embedded in an HTML file using the <code>&lt;script&gt;</code> element. Place statements between the opening and closing tags.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Embedded Script</h4>
+                <pre><code><span class="tag">&lt;script&gt;</span>
+  <span class="comment">// JavaScript statements go here</span>
+<span class="tag">&lt;/script&gt;</span></code></pre>
+            </div>
+
+            <h3>JavaScript Statements</h3>
+            <p>A <strong>statement</strong> is a single instruction in a JavaScript program. Statements are not technically required to end with a semicolon, but it is widely considered best practice to include one. Semicolons are strictly necessary only when two statements appear on the same line.</p>
+
+            <div class="success-box">
+                Always end every JavaScript statement with a semicolon. It signals a clear boundary between instructions and prevents subtle bugs caused by JavaScript's automatic semicolon insertion.
+            </div>
+
+            <h3>JavaScript Objects, Properties, and Methods</h3>
+            <p>JavaScript is an object-based language. An <strong>object</strong> is a combination of programming code and data treated as a single unit. Objects have:</p>
+            <ul>
+                <li><strong>Properties</strong>: pieces of data associated with the object (such as a color, a name, or a size)</li>
+                <li><strong>Methods</strong>: procedures (functions) that the object can perform</li>
+            </ul>
+
+            <div class="syntax-box">
+                <h4>Syntax: Accessing Properties and Methods</h4>
+                <pre><code><span class="comment">// Accessing a property</span>
+<span class="var">objectName</span>.<span class="var">propertyName</span>;
+
+<span class="comment">// Calling a method (with an argument)</span>
+<span class="var">objectName</span>.<span class="func">methodName</span>(<span class="var">argument</span>);
+
+<span class="comment">// Assigning a value to a property</span>
+<span class="var">objectName</span>.<span class="var">propertyName</span> = <span class="string">"value"</span>;</code></pre>
+            </div>
+
+            <p>An <strong>argument</strong> is a specific piece of information passed to a method inside the parentheses. Some methods require arguments; others do not. When you supply arguments to a method, you are <strong>passing arguments</strong>.</p>
+
+            <h3>The <code>document.write()</code> Method</h3>
+            <p>The <code>document</code> object represents the current web page. Its <code>write()</code> method adds new text content to a page while the browser is loading it. The argument must be a text string (contained in quotation marks).</p>
+
+            <pre><code><span class="tag">&lt;script&gt;</span>
+  <span class="comment">// Writes a paragraph of text into the page as it loads</span>
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"&lt;p&gt;Welcome to our store!&lt;/p&gt;"</span>);
+<span class="tag">&lt;/script&gt;</span></code></pre>
+
+            <div class="warning-box">
+                Use <code>document.write()</code> only for small snippets of dynamic content added during the initial page load. For updating page content after the page has already loaded, use <code>document.getElementById()</code> and manipulate element properties directly.
+            </div>
+
+            <h3>Case Sensitivity</h3>
+            <p>JavaScript is a <strong>case-sensitive</strong> language. The interpreter treats <code>document</code> and <code>Document</code> as two entirely different identifiers. JavaScript built-in object names must be all lowercase: <code>document</code>, <code>window</code>, <code>console</code>. A common beginner error is capitalizing these object names incorrectly.</p>
+
+            <h3>Adding Comments</h3>
+            <p>Comments are lines (or portions of lines) that the JavaScript interpreter ignores. They are notes for you and other developers who read the code.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Comment Type</th>
+                        <th>Syntax</th>
+                        <th>Use Case</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Line comment</strong></td>
+                        <td><code>// comment text</code></td>
+                        <td>Short notes; explains a single line or concept</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Block comment</strong></td>
+                        <td><code>/* comment text */</code></td>
+                        <td>Multi-line explanations; temporarily disabling blocks of code</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="tag">&lt;script&gt;</span>
+  <span class="comment">// This is a single-line comment</span>
+
+  <span class="comment">/*
+    This is a block comment.
+    It spans multiple lines.
+    Everything here is ignored by the interpreter.
+  */</span>
+
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Hello!"</span>); <span class="comment">// inline comment at end of a statement</span>
+<span class="tag">&lt;/script&gt;</span></code></pre>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-variables">📦 Variables and Constants</h2>
+
+            <h3>What Is a Variable?</h3>
+            <p>A <strong>variable</strong> is a named storage location in the computer's memory. Programs store values in variables, read them back, and change them as the program runs. Before a variable can be used, it must be <strong>declared</strong>, which reserves a location in memory. Optionally, it can be <strong>initialized</strong> at the same time by assigning it a starting value.</p>
+
+            <h3>Naming Variables (Identifiers)</h3>
+            <p>The name you give to a variable is called its <strong>identifier</strong>. Identifiers must follow these rules:</p>
+            <ul>
+                <li>Must begin with an uppercase or lowercase ASCII letter, a dollar sign (<code>$</code>), or an underscore (<code>_</code>)</li>
+                <li>Can contain letters, digits, <code>$</code>, or <code>_</code> after the first character</li>
+                <li>Cannot contain spaces</li>
+                <li>Cannot use JavaScript <strong>reserved words</strong> (keywords)</li>
+                <li>Are case-sensitive: <code>price</code> and <code>Price</code> are two different variables</li>
+            </ul>
+
+            <div class="highlight-box">
+                <h4>Best Practice: camelCase</h4>
+                <p>By convention, JavaScript variable names use <strong>camelCase</strong>: the first word is all lowercase, and each additional word starts with a capital letter. Examples: <code>totalPrice</code>, <code>studentFirstName</code>, <code>itemCount</code>. This makes multi-word names readable without spaces.</p>
+            </div>
+
+            <h3>Reserved Keywords</h3>
+            <p>The following words are reserved by JavaScript and cannot be used as variable or function names. Attempting to use them as identifiers will cause an error.</p>
+
+            <div class="keyword-grid">
+                <div class="keyword-chip">await</div>
+                <div class="keyword-chip">break</div>
+                <div class="keyword-chip">case</div>
+                <div class="keyword-chip">catch</div>
+                <div class="keyword-chip">class</div>
+                <div class="keyword-chip">const</div>
+                <div class="keyword-chip">continue</div>
+                <div class="keyword-chip">debugger</div>
+                <div class="keyword-chip">default</div>
+                <div class="keyword-chip">delete</div>
+                <div class="keyword-chip">do</div>
+                <div class="keyword-chip">else</div>
+                <div class="keyword-chip">enum</div>
+                <div class="keyword-chip">export</div>
+                <div class="keyword-chip">extends</div>
+                <div class="keyword-chip">false</div>
+                <div class="keyword-chip">finally</div>
+                <div class="keyword-chip">for</div>
+                <div class="keyword-chip">function</div>
+                <div class="keyword-chip">goto</div>
+                <div class="keyword-chip">if</div>
+                <div class="keyword-chip">implements</div>
+                <div class="keyword-chip">import</div>
+                <div class="keyword-chip">in</div>
+                <div class="keyword-chip">interface</div>
+                <div class="keyword-chip">instanceof</div>
+                <div class="keyword-chip">let</div>
+                <div class="keyword-chip">new</div>
+                <div class="keyword-chip">null</div>
+                <div class="keyword-chip">package</div>
+                <div class="keyword-chip">private</div>
+                <div class="keyword-chip">protected</div>
+                <div class="keyword-chip">public</div>
+                <div class="keyword-chip">return</div>
+                <div class="keyword-chip">static</div>
+                <div class="keyword-chip">super</div>
+                <div class="keyword-chip">switch</div>
+                <div class="keyword-chip">this</div>
+                <div class="keyword-chip">throw</div>
+                <div class="keyword-chip">true</div>
+                <div class="keyword-chip">try</div>
+                <div class="keyword-chip">typeof</div>
+                <div class="keyword-chip">var</div>
+                <div class="keyword-chip">void</div>
+                <div class="keyword-chip">while</div>
+                <div class="keyword-chip">with</div>
+                <div class="keyword-chip">yield</div>
+            </div>
+
+            <h3>Declaring Variables: <code>let</code>, <code>var</code>, and <code>const</code></h3>
+
+            <div class="syntax-box">
+                <h4>Syntax: Variable Declaration</h4>
+                <pre><code><span class="comment">// Declare only (no initial value)</span>
+<span class="keyword">let</span> <span class="var">productName</span>;
+
+<span class="comment">// Declare and initialize</span>
+<span class="keyword">let</span> <span class="var">productName</span> = <span class="string">"Laptop"</span>;
+
+<span class="comment">// Declare multiple variables in one statement</span>
+<span class="keyword">let</span> <span class="var">price</span> = <span class="num">799.99</span>, <span class="var">quantity</span> = <span class="num">3</span>, <span class="var">inStock</span> = <span class="keyword">true</span>;
+
+<span class="comment">// Using var (older style, different scoping rules)</span>
+<span class="keyword">var</span> <span class="var">legacyVar</span> = <span class="string">"older approach"</span>;
+
+<span class="comment">// Constant: value cannot be reassigned after declaration</span>
+<span class="keyword">const</span> <span class="var">TAX_RATE</span> = <span class="num">0.0725</span>;</code></pre>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Keyword</th>
+                        <th>Reassignable?</th>
+                        <th>Scope</th>
+                        <th>When to Use</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>let</code></td>
+                        <td>Yes</td>
+                        <td>Block scope</td>
+                        <td>Most variables that may change value</td>
+                    </tr>
+                    <tr>
+                        <td><code>const</code></td>
+                        <td>No</td>
+                        <td>Block scope</td>
+                        <td>Values that should never change (tax rates, fixed URLs, etc.)</td>
+                    </tr>
+                    <tr>
+                        <td><code>var</code></td>
+                        <td>Yes</td>
+                        <td>Function / global scope</td>
+                        <td>Legacy code; prefer <code>let</code> in new code</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                Prefer <code>const</code> by default. Use <code>let</code> when you know the value will be reassigned. Reserve <code>var</code> only for situations where you are maintaining older code.
+            </div>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-expressions">🧮 Building Expressions with Variables</h2>
+
+            <h3>Expressions, Operators, and Operands</h3>
+            <p>An <strong>expression</strong> is any combination of literal values, variables, operators, and other expressions that the interpreter can evaluate to produce a single result. Expressions are the building blocks of calculations and logic in JavaScript.</p>
+            <ul>
+                <li><strong>Literal:</strong> a fixed value written directly in code, such as <code>42</code> or <code>"Hello"</code></li>
+                <li><strong>Variable:</strong> a named storage location whose value can change</li>
+                <li><strong>Operand:</strong> any literal or variable appearing in an expression</li>
+                <li><strong>Operator:</strong> a symbol (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>=</code>) that performs an operation on operands</li>
+            </ul>
+
+            <p>The <strong>assignment operator</strong> (<code>=</code>) assigns the value on its right side to the variable on its left side. It does <em>not</em> mean "equal to" in a mathematical sense.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">basePrice</span> = <span class="num">49.99</span>;
+<span class="keyword">let</span> <span class="var">shippingCost</span> = <span class="num">5.95</span>;
+<span class="keyword">const</span> <span class="var">TAX_RATE</span> = <span class="num">0.08</span>;
+
+<span class="comment">// Arithmetic expression assigned to a new variable</span>
+<span class="keyword">let</span> <span class="var">subtotal</span> = <span class="var">basePrice</span> + <span class="var">shippingCost</span>;
+<span class="keyword">let</span> <span class="var">taxAmount</span> = <span class="var">basePrice</span> * <span class="var">TAX_RATE</span>;
+<span class="keyword">let</span> <span class="var">total</span> = <span class="var">subtotal</span> + <span class="var">taxAmount</span>;</code></pre>
+
+            <h3>String Concatenation with <code>+</code></h3>
+            <p>The <code>+</code> operator serves two roles. When used with two numbers it adds them. When either operand is a text string, it <strong>concatenates</strong> (joins) both values as strings.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">firstName</span> = <span class="string">"Maria"</span>;
+<span class="keyword">let</span> <span class="var">greeting</span> = <span class="string">"Hello, "</span> + <span class="var">firstName</span> + <span class="string">"!"</span>;
+<span class="comment">// Result: "Hello, Maria!"</span>
+
+<span class="comment">// Mixing a number and a string produces a string:</span>
+<span class="keyword">let</span> <span class="var">score</span> = <span class="num">10</span>;
+<span class="keyword">let</span> <span class="var">message</span> = <span class="string">"Your score: "</span> + <span class="var">score</span>;
+<span class="comment">// Result: "Your score: 10"  (score is converted to a string)</span></code></pre>
+
+            <div class="warning-box">
+                Mixing a number and a string with <code>+</code> always produces a string, not a number. <code>10 + "10"</code> evaluates to <code>"1010"</code>, not <code>20</code>. Keep data types consistent when performing arithmetic.
+            </div>
+
+            <h3>Modifying a Variable's Value</h3>
+            <p>You can reassign a variable at any point after its declaration. Simply use the assignment operator with the variable's existing name; no keyword is needed again.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">itemCount</span> = <span class="num">5</span>;
+
+<span class="comment">// Later in the program, update the value:</span>
+<span class="var">itemCount</span> = <span class="num">8</span>;
+
+<span class="comment">// Or update using the variable's current value:</span>
+<span class="var">itemCount</span> = <span class="var">itemCount</span> + <span class="num">1</span>; <span class="comment">// now 9</span></code></pre>
+
+            <div class="quick-ref">
+                <h3>Common Arithmetic Operators</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Operator</th>
+                            <th>Name</th>
+                            <th>Example</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>+</code></td>
+                            <td>Addition / Concatenation</td>
+                            <td><code>5 + 3</code></td>
+                            <td><code>8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>-</code></td>
+                            <td>Subtraction</td>
+                            <td><code>10 - 4</code></td>
+                            <td><code>6</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>*</code></td>
+                            <td>Multiplication</td>
+                            <td><code>3 * 7</code></td>
+                            <td><code>21</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>/</code></td>
+                            <td>Division</td>
+                            <td><code>20 / 4</code></td>
+                            <td><code>5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>%</code></td>
+                            <td>Modulus (remainder)</td>
+                            <td><code>17 % 5</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>**</code></td>
+                            <td>Exponentiation</td>
+                            <td><code>2 ** 8</code></td>
+                            <td><code>256</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>=</code></td>
+                            <td>Assignment</td>
+                            <td><code>x = 10</code></td>
+                            <td>Assigns 10 to x</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-events">🖱️ Understanding Events and Event Handlers</h2>
+
+            <h3>What Is an Event?</h3>
+            <p>An <strong>event</strong> is a specific circumstance monitored by JavaScript that your script can respond to. Events can originate from user actions (clicking, typing, scrolling), from the browser itself (a page finishing its load, an image failing to load), or from the device (a touch gesture on a mobile screen).</p>
+
+            <div class="highlight-box">
+                <h4>Not All Events Work on All Devices</h4>
+                <p>Events such as <code>keydown</code> and <code>keyup</code> are triggered only by a physical keyboard. Events like <code>touchstart</code> and <code>touchend</code> occur only on touchscreen devices. Choosing events that work across devices (such as <code>click</code>, which fires from both mouse clicks and screen taps) is important for building accessible, cross-platform applications.</p>
+            </div>
+
+            <h3>Event Handlers as HTML Attributes</h3>
+            <p>One way to respond to an event is by adding an <strong>event handler attribute</strong> directly to an HTML element. The attribute name combines the prefix <code>on</code> with the event name: <code>onclick</code>, <code>onmouseover</code>, <code>onblur</code>, etc. The attribute value contains the JavaScript code to run when the event fires.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Event Handler Attribute</h4>
+                <pre><code><span class="tag">&lt;element</span> <span class="attr">on</span><span class="attr">event</span>=<span class="string">"JavaScript code here"</span><span class="tag">&gt;</span></code></pre>
+            </div>
+
+            <pre><code><span class="comment">&lt;!-- Single quotes inside the attribute value wrap the string argument --&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="string">"window.alert('Button clicked!')"</span><span class="tag">&gt;</span>Click Me<span class="tag">&lt;/button&gt;</span>
+
+<span class="comment">&lt;!-- A more practical example: change a heading color on hover --&gt;</span>
+<span class="tag">&lt;h2</span> <span class="attr">onmouseover</span>=<span class="string">"this.style.color='#B45309'"</span>
+     <span class="attr">onmouseout</span>=<span class="string">"this.style.color=''"</span><span class="tag">&gt;</span>Hover Over Me<span class="tag">&lt;/h2&gt;</span></code></pre>
+
+            <div class="tip-box">
+                When a JavaScript string is inside an HTML attribute wrapped in double quotes, use single quotes around any literal strings in the JavaScript code. This avoids quote conflicts.
+            </div>
+
+            <h3>The <code>window.alert()</code> Method</h3>
+            <p>The <code>window</code> object represents the browser window. Its <code>alert()</code> method displays a dialog box containing a message and an OK button. When the dialog appears, the page is paused until the user clicks OK.</p>
+
+            <pre><code><span class="comment">// Basic alert with a text message</span>
+<span class="var">window</span>.<span class="func">alert</span>(<span class="string">"Your form has been submitted."</span>);
+
+<span class="comment">// Alert combining a literal and a variable</span>
+<span class="keyword">let</span> <span class="var">userName</span> = <span class="string">"Alex"</span>;
+<span class="var">window</span>.<span class="func">alert</span>(<span class="string">"Welcome back, "</span> + <span class="var">userName</span> + <span class="string">"!"</span>);</code></pre>
+
+            <h3>Accessing Page Elements: <code>document.getElementById()</code></h3>
+            <p>The DOM method <code>document.getElementById()</code> locates any HTML element by the value of its <code>id</code> attribute. Once you have a reference to an element, you can read or change any of its properties.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: getElementById</h4>
+                <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"elementId"</span>).<span class="var">property</span> = <span class="var">newValue</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">id</span>=<span class="string">"productPhoto"</span> <span class="attr">src</span>=<span class="string">"default.jpg"</span> <span class="attr">alt</span>=<span class="string">"Product"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;button</span> <span class="attr">onclick</span>=<span class="string">"document.getElementById('productPhoto').src = 'red-version.jpg'"</span><span class="tag">&gt;</span>
+  Show Red
+<span class="tag">&lt;/button&gt;</span></code></pre>
+
+            <div class="quick-ref">
+                <h3>Common Events Reference</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Event</th>
+                            <th>Handler Attribute</th>
+                            <th>Triggered By</th>
+                            <th>Device</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>click</code></td>
+                            <td><code>onclick</code></td>
+                            <td>Mouse click or screen tap</td>
+                            <td>All</td>
+                        </tr>
+                        <tr>
+                            <td><code>mouseover</code></td>
+                            <td><code>onmouseover</code></td>
+                            <td>Cursor enters an element</td>
+                            <td>Desktop</td>
+                        </tr>
+                        <tr>
+                            <td><code>mouseout</code></td>
+                            <td><code>onmouseout</code></td>
+                            <td>Cursor leaves an element</td>
+                            <td>Desktop</td>
+                        </tr>
+                        <tr>
+                            <td><code>keydown</code></td>
+                            <td><code>onkeydown</code></td>
+                            <td>A key is pressed</td>
+                            <td>Keyboard</td>
+                        </tr>
+                        <tr>
+                            <td><code>keyup</code></td>
+                            <td><code>onkeyup</code></td>
+                            <td>A key is released</td>
+                            <td>Keyboard</td>
+                        </tr>
+                        <tr>
+                            <td><code>change</code></td>
+                            <td><code>onchange</code></td>
+                            <td>Form field value changes</td>
+                            <td>All</td>
+                        </tr>
+                        <tr>
+                            <td><code>load</code></td>
+                            <td><code>onload</code></td>
+                            <td>Page or resource finishes loading</td>
+                            <td>All</td>
+                        </tr>
+                        <tr>
+                            <td><code>blur</code></td>
+                            <td><code>onblur</code></td>
+                            <td>Element loses focus</td>
+                            <td>All</td>
+                        </tr>
+                        <tr>
+                            <td><code>focus</code></td>
+                            <td><code>onfocus</code></td>
+                            <td>Element gains focus</td>
+                            <td>All</td>
+                        </tr>
+                        <tr>
+                            <td><code>touchstart</code></td>
+                            <td><code>ontouchstart</code></td>
+                            <td>Finger touches screen</td>
+                            <td>Touchscreen</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- ===================== SECTION 9 ===================== -->
+            <h2 id="section-external">📁 Structuring and Externalizing Scripts</h2>
+
+            <h3>Where to Place Script Elements</h3>
+            <p>A script element can be placed anywhere in an HTML document: in the <code>&lt;head&gt;</code> or inside the <code>&lt;body&gt;</code>. However, placement matters for reliability. If a script references a page element that has not yet been created when the script runs, an error occurs.</p>
+
+            <p>Many developers place scripts at the very end of the <code>&lt;body&gt;</code>, just before the closing <code>&lt;/body&gt;</code> tag, so the entire DOM is built before any script runs. Alternatively, external scripts can be loaded with the <code>defer</code> attribute to achieve the same effect.</p>
+
+            <h3>Multiple Script Sections</h3>
+            <p>An HTML file can contain multiple <code>&lt;script&gt;</code> elements. Variables declared in an earlier script are accessible in all scripts that follow, even if they are separated by blocks of HTML. Think of them as one connected program split across multiple sections.</p>
+
+            <h3>External JavaScript Files</h3>
+            <p>JavaScript code can be stored in a separate file with a <code>.js</code> extension and linked to an HTML page using the <code>src</code> attribute of the <code>&lt;script&gt;</code> element. This approach promotes code reuse, keeps files organized, and allows the same script to be shared across many pages.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Linking an External Script</h4>
+                <pre><code><span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"scripts/app.js"</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+            </div>
+
+            <p>Once the link is created, future changes are made only in the <code>.js</code> file; the HTML does not need to be updated for those changes to take effect.</p>
+
+            <h3>The <code>defer</code> and <code>async</code> Attributes</h3>
+            <p>Both attributes modify when an externally linked script is loaded and executed. Neither attribute has any effect on embedded (inline) scripts.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attribute</th>
+                        <th>Behavior</th>
+                        <th>Best Used For</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>defer</code></td>
+                        <td>HTML is fully parsed first, then the script is executed.</td>
+                        <td>Scripts that interact with the DOM. Equivalent to placing the script at the bottom of the body.</td>
+                    </tr>
+                    <tr>
+                        <td><code>async</code></td>
+                        <td>HTML and the script file download together. When the script finishes downloading, HTML parsing pauses, the script executes, then HTML parsing resumes.</td>
+                        <td>Independent scripts (analytics, ads) that do not depend on the DOM or other scripts.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="comment">&lt;!-- Defer: wait for the full page to load, then run --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"main.js"</span> <span class="attr">defer</span><span class="tag">&gt;&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- Async: download and run as soon as ready (independent scripts) --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="string">"analytics.js"</span> <span class="attr">async</span><span class="tag">&gt;&lt;/script&gt;</span></code></pre>
+
+            <h3>JavaScript Libraries</h3>
+            <p>A <strong>library</strong> is a JavaScript source file containing pre-written, reusable code for common tasks. You incorporate a library just like any other external script: link to the <code>.js</code> file in a <code>&lt;script&gt;</code> element. Well-known libraries include:</p>
+            <ul>
+                <li><strong>jQuery</strong>: Simplified DOM manipulation and event handling</li>
+                <li><strong>Node.js</strong>: A runtime that lets JavaScript run on the server, outside a browser</li>
+                <li><strong>Modernizr</strong>: Feature detection for determining what HTML5/CSS3 features a browser supports</li>
+            </ul>
+
+            <!-- ===================== SECTION 10 ===================== -->
+            <h2 id="section-validation">✅ Validating Web Pages</h2>
+
+            <h3>Well-Formed vs. Valid Documents</h3>
+            <p>A web browser will attempt to render any HTML it receives, silently working around errors rather than refusing to display the page. This means a page can look fine in a browser and still contain markup errors. Two terms describe the correctness of an HTML document:</p>
+            <ul>
+                <li>A <strong>well-formed</strong> document conforms to the rules and requirements of the HTML language (proper nesting, correct structure, required attributes).</li>
+                <li>A <strong>valid</strong> document is well-formed and also uses only elements and attributes that are defined in the HTML specification.</li>
+            </ul>
+
+            <h3>Validating Parsers</h3>
+            <p>A <strong>validating parser</strong> is a program that checks whether an HTML document is well-formed and valid. Unlike a browser, it does not guess at your intent; it reports every error precisely. The W3C provides a free online validator at <a href="https://validator.w3.org" target="_blank">validator.w3.org</a>.</p>
+
+            <div class="success-box">
+                Validate your HTML regularly during development. Catching markup errors early prevents hard-to-trace bugs when JavaScript later tries to access elements that the browser created incorrectly to compensate for bad markup.
+            </div>
+
+            <h3>CDATA and PCDATA</h3>
+            <p>In HTML, the content inside a <code>&lt;script&gt;</code> element is treated as <strong>character data (CDATA)</strong>: a section of a document that is <em>not</em> interpreted as markup. Validators ignore this section when checking HTML.</p>
+
+            <p>In XHTML (an older, stricter XML-based variant of HTML), the same content is treated as <strong>parsed character data (PCDATA)</strong>: the validator attempts to interpret it as markup. This causes JavaScript code containing special characters like <code>&lt;</code> or <code>&amp;</code> to break validation. The fix is to wrap the script in a CDATA section so the validator ignores it.</p>
+
+            <pre><code><span class="comment">&lt;!-- XHTML CDATA workaround (not needed in standard HTML5) --&gt;</span>
+<span class="tag">&lt;script</span> <span class="attr">type</span>=<span class="string">"text/javascript"</span><span class="tag">&gt;</span>
+<span class="comment">// &lt;![CDATA[</span>
+  <span class="comment">// JavaScript code here is hidden from the XML parser</span>
+<span class="comment">// ]]&gt;</span>
+<span class="tag">&lt;/script&gt;</span></code></pre>
+
+            <div class="tip-box">
+                If you are writing standard HTML5 (with <code>&lt;!DOCTYPE html&gt;</code>), you do not need CDATA sections around scripts. The CDATA technique is relevant only when working with XHTML documents.
+            </div>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 1 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Scripting language</td>
+                            <td>Interpreted line-by-line; no compilation step required</td>
+                        </tr>
+                        <tr>
+                            <td>ECMAScript</td>
+                            <td>The standard; JavaScript is its most important implementation</td>
+                        </tr>
+                        <tr>
+                            <td>DOM</td>
+                            <td>API for accessing and modifying page content; managed by W3C</td>
+                        </tr>
+                        <tr>
+                            <td>BOM</td>
+                            <td>API for accessing browser features; no formal standard</td>
+                        </tr>
+                        <tr>
+                            <td>Client-side scripting</td>
+                            <td>Script runs in the browser; handles UI and light processing</td>
+                        </tr>
+                        <tr>
+                            <td>Server-side scripting</td>
+                            <td>Script runs on the server; accesses databases and heavy logic</td>
+                        </tr>
+                        <tr>
+                            <td>Embedding JS</td>
+                            <td><code>&lt;script&gt; ... &lt;/script&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td>Variable declaration</td>
+                            <td><code>let</code> (changeable), <code>const</code> (fixed), <code>var</code> (legacy)</td>
+                        </tr>
+                        <tr>
+                            <td>Camel case</td>
+                            <td>Convention for multi-word identifiers: <code>totalPrice</code></td>
+                        </tr>
+                        <tr>
+                            <td>Event handler (inline)</td>
+                            <td><code>&lt;button onclick="..."&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td>Alert dialog</td>
+                            <td><code>window.alert("message");</code></td>
+                        </tr>
+                        <tr>
+                            <td>DOM element access</td>
+                            <td><code>document.getElementById("id")</code></td>
+                        </tr>
+                        <tr>
+                            <td>External script</td>
+                            <td><code>&lt;script src="file.js"&gt;&lt;/script&gt;</code></td>
+                        </tr>
+                        <tr>
+                            <td>defer</td>
+                            <td>Script executes after the full HTML is parsed</td>
+                        </tr>
+                        <tr>
+                            <td>async</td>
+                            <td>Script downloads alongside HTML; runs immediately when ready</td>
+                        </tr>
+                        <tr>
+                            <td>Well-formed HTML</td>
+                            <td>Follows all language rules; verified by a validating parser</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 1: Introduction to JavaScript &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>
