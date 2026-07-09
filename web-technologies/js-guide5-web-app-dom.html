@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 5: Creating a Web App Using the Document Object Model</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.45rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* Node tree diagram */
+        .node-tree {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 30px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .tree-level {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 28px;
+            position: relative;
+        }
+
+        .tree-node {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .tree-node.root {
+            background: var(--bg-dark);
+            color: #FDE68A;
+            border-color: var(--bg-dark);
+        }
+
+        .tree-node.dim {
+            opacity: 0.55;
+            font-weight: 400;
+        }
+
+        .tree-connector {
+            color: #A8A29E;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+        }
+
+        /* Architecture / foundation grid */
+        .foundation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0;
+            margin: 25px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .foundation-cell {
+            padding: 22px 18px;
+            text-align: center;
+            color: white;
+        }
+
+        .foundation-cell .f-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+        .foundation-cell .f-name { font-weight: 700; margin-bottom: 5px; }
+        .foundation-cell .f-desc { font-size: 0.82rem; opacity: 0.9; }
+
+        .foundation-cell.html { background: #E34F26; }
+        .foundation-cell.css { background: #2563EB; }
+        .foundation-cell.js { background: var(--primary-dark); }
+        .foundation-cell.data { background: #047857; }
+
+        /* Dialog mockups */
+        .dialog-mock {
+            background: #F5F5F4;
+            border: 2px solid #D6D3D1;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+            max-width: 320px;
+            margin: 20px auto;
+            overflow: hidden;
+        }
+
+        .dialog-mock .dialog-titlebar {
+            background: #E7E5E4;
+            padding: 8px 12px;
+            font-size: 0.78rem;
+            color: #57534E;
+            font-weight: 600;
+            border-bottom: 1px solid #D6D3D1;
+        }
+
+        .dialog-mock .dialog-body {
+            padding: 18px;
+            font-size: 0.92rem;
+            color: var(--text-dark);
+        }
+
+        .dialog-mock .dialog-input {
+            margin-top: 10px;
+            padding: 6px 10px;
+            border: 1px solid #D6D3D1;
+            border-radius: 4px;
+            background: white;
+            font-size: 0.85rem;
+            color: #78716C;
+        }
+
+        .dialog-mock .dialog-buttons {
+            margin-top: 14px;
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+        }
+
+        .dialog-mock .dialog-btn {
+            padding: 5px 16px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            background: #E7E5E4;
+            color: var(--text-dark);
+        }
+
+        .dialog-mock .dialog-btn.primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Overlay mockup */
+        .overlay-mock {
+            position: relative;
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            height: 180px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .overlay-mock .page-behind {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #A8A29E;
+            font-size: 0.85rem;
+        }
+
+        .overlay-mock .overlay-layer {
+            position: absolute;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .overlay-mock .overlay-content {
+            background: white;
+            border-radius: 8px;
+            padding: 16px 24px;
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* BOM diagram */
+        .bom-diagram {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+
+        .bom-window {
+            background: var(--bg-dark);
+            color: #FDE68A;
+            border-radius: 10px;
+            padding: 14px 18px;
+            font-weight: 700;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .bom-children {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .bom-child {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+            .tree-level { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 5: Creating a Web App Using the Document Object Model</h1>
+        <p>Nodes, Node Trees, Document Fragments, Timed Commands, Popups, Overlays, and the BOM</p>
+        <nav class="nav-pills">
+            <a href="#section-web-apps" class="nav-pill">Web Apps</a>
+            <a href="#section-nodes" class="nav-pill">Nodes</a>
+            <a href="#section-creating-nodes" class="nav-pill">Creating Nodes</a>
+            <a href="#section-restructuring" class="nav-pill">Restructuring</a>
+            <a href="#section-timed" class="nav-pill">Timed Commands</a>
+            <a href="#section-popups" class="nav-pill">Popups</a>
+            <a href="#section-overlay" class="nav-pill">Overlays</a>
+            <a href="#section-bom" class="nav-pill">BOM</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">{ }</div>
+                <div>
+                    <h2>Building a Web App</h2>
+                    <p>A <strong>web app</strong> is an interactive page built from HTML, CSS, JavaScript, and data, working together to do more than simply display static content. This guide covers the DOM skills needed to build one from scratch: creating and arranging nodes, restructuring a page on the fly, running code on a timer, opening dialogs and popups, layering overlays on top of a page, and tapping into the Browser Object Model itself.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-web-apps">🧱 Designing a Web App</h2>
+
+            <p>A web app's behavior typically rests on four foundations working together:</p>
+
+            <div class="foundation-grid">
+                <div class="foundation-cell html">
+                    <span class="f-icon">📄</span>
+                    <div class="f-name">HTML</div>
+                    <div class="f-desc">The app's container and structure</div>
+                </div>
+                <div class="foundation-cell css">
+                    <span class="f-icon">🎨</span>
+                    <div class="f-name">CSS</div>
+                    <div class="f-desc">The app's appearance</div>
+                </div>
+                <div class="foundation-cell js">
+                    <span class="f-icon">⚡</span>
+                    <div class="f-name">JavaScript</div>
+                    <div class="f-desc">The app's operation and output</div>
+                </div>
+                <div class="foundation-cell data">
+                    <span class="f-icon">🗄️</span>
+                    <div class="f-name">Data</div>
+                    <div class="f-desc">Often loaded from an external file or server</div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                A web app is rarely self-contained. Beyond its own HTML, CSS, and JavaScript files, it commonly depends on outside data, whether a small JSON file, an image library, or a live database connection.
+            </div>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-nodes">🌳 Introducing Nodes</h2>
+
+            <h3>Nodes and the Node Tree</h3>
+            <p>A <strong>node</strong> is a distinct entity representing an element, attribute, comment, processing instruction, or text string within a web document. Every node in a document is organized into a hierarchical structure called a <strong>node tree</strong>. The <strong>root node</strong> sits at the very top of that tree.</p>
+
+            <p>Nodes relate to one another the way members of a family do:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">👴</span>
+                    <h4>Parent</h4>
+                    <p>The node directly above another node in the tree.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">👶</span>
+                    <h4>Child</h4>
+                    <p>A node directly nested within another node.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">👬</span>
+                    <h4>Sibling</h4>
+                    <p>A node that shares the same parent as another node.</p>
+                </div>
+            </div>
+
+            <div class="node-tree">
+                <div class="tree-level">
+                    <div class="tree-node root">document</div>
+                </div>
+                <div class="tree-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="tree-level">
+                    <div class="tree-node">&lt;section id="catalog"&gt;</div>
+                </div>
+                <div class="tree-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="tree-level">
+                    <div class="tree-node">&lt;article&gt; (sibling)</div>
+                    <div class="tree-node dim">&lt;article&gt; (sibling)</div>
+                    <div class="tree-node dim">&lt;article&gt; (sibling)</div>
+                </div>
+            </div>
+
+            <h3>Referencing Nodes by Relationship or Index</h3>
+            <p>Nodes can be referenced through properties describing their family relationships, or through their position in a <strong>node list</strong>: a collection of nodes indexed starting at <code>0</code>, with a <code>length</code> property reporting the total count, much like an array or HTML collection.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>node.parentNode</code></td>
+                        <td>The single parent of the node</td>
+                    </tr>
+                    <tr>
+                        <td><code>node.childNodes</code></td>
+                        <td>A node list of every child node, including text and comment nodes</td>
+                    </tr>
+                    <tr>
+                        <td><code>node.children</code></td>
+                        <td>A node list of only the element-type child nodes</td>
+                    </tr>
+                    <tr>
+                        <td><code>node.firstElementChild</code></td>
+                        <td>The first element child of the node</td>
+                    </tr>
+                    <tr>
+                        <td><code>node.nextElementSibling</code></td>
+                        <td>The next sibling element after the node</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;section</span> <span class="attr">id</span>=<span class="string">"catalog"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;article</span> <span class="attr">id</span>=<span class="string">"item1"</span><span class="tag">&gt;</span>Sourdough Loaf<span class="tag">&lt;/article&gt;</span>
+  <span class="tag">&lt;article</span> <span class="attr">id</span>=<span class="string">"item2"</span><span class="tag">&gt;</span>Baguette<span class="tag">&lt;/article&gt;</span>
+<span class="tag">&lt;/section&gt;</span>
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">let</span> <span class="var">catalog</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"catalog"</span>);
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">catalog</span>.<span class="var">children</span>.<span class="var">length</span>);              <span class="comment">// 2</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">catalog</span>.<span class="var">firstElementChild</span>.<span class="var">id</span>);      <span class="comment">// "item1"</span></code></pre>
+
+            <h3>Selecting Nodes with querySelectorAll()</h3>
+            <p>The <code>querySelectorAll()</code> method builds a node list of every element matching a given CSS-style selector, anywhere within the document or a specific element.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: querySelectorAll()</h4>
+                <pre><code><span class="var">parentNode</span>.<span class="func">querySelectorAll</span>(<span class="string">"cssSelector"</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// Selects every element with the class "product-card"</span>
+<span class="keyword">let</span> <span class="var">products</span> = <span class="var">document</span>.<span class="func">querySelectorAll</span>(<span class="string">".product-card"</span>);</code></pre>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Node List (querySelectorAll)</h4>
+                    <p>A static snapshot taken at the moment it is created. Adding new matching elements to the page afterward does not change the list.</p>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ HTML Collection (getElementsByTagName, etc.)</h4>
+                    <p>A live view of the document. Automatically updates whenever matching elements are added to or removed from the page.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-creating-nodes">🛠️ Creating and Connecting Nodes</h2>
+
+            <h3>Document Fragments</h3>
+            <p>A <strong>document fragment</strong> is a combination of nodes that has not yet been attached anywhere in the document's node tree. It exists only in computer memory until it is appended to an existing node, at which point it becomes a visible part of the page.</p>
+
+            <h3>Creating Element Nodes</h3>
+            <p>The <code>createElement()</code> method builds a brand-new element node of a specified type. The new node is not yet part of the page; it must be appended to an existing node with <code>appendChild()</code> before it appears.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Creating and Appending a Node</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">newNode</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"tagName"</span>);
+<span class="var">parentNode</span>.<span class="func">appendChild</span>(<span class="var">newNode</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// Create a new paragraph node and add it to the catalog section</span>
+<span class="keyword">let</span> <span class="var">newItem</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"p"</span>);
+<span class="keyword">let</span> <span class="var">catalog</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"catalog"</span>);
+<span class="var">catalog</span>.<span class="func">appendChild</span>(<span class="var">newItem</span>);</code></pre>
+
+            <h3>Element Nodes and HTML Attributes</h3>
+            <p>Every HTML attribute corresponds to a node property of the same name (or a similarly named one). Setting that property directly adds or changes the attribute on the element.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">newItem</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"p"</span>);
+<span class="var">newItem</span>.<span class="var">id</span> = <span class="string">"item3"</span>;
+<span class="var">newItem</span>.<span class="var">className</span> = <span class="string">"product-card"</span>; <span class="comment">// sets the class attribute</span></code></pre>
+
+            <p>The <code>classList</code> property offers a more flexible alternative to <code>className</code> for managing multiple classes, since it can add, remove, or toggle individual classes without disturbing the others already present.</p>
+
+            <pre><code><span class="var">newItem</span>.<span class="var">classList</span>.<span class="func">add</span>(<span class="string">"featured"</span>);    <span class="comment">// adds a class without removing existing ones</span>
+<span class="var">newItem</span>.<span class="var">classList</span>.<span class="func">remove</span>(<span class="string">"featured"</span>); <span class="comment">// removes just that one class</span>
+<span class="var">newItem</span>.<span class="var">classList</span>.<span class="func">toggle</span>(<span class="string">"featured"</span>); <span class="comment">// adds it if missing, removes it if present</span></code></pre>
+
+            <h3>Nodes and Inline Styles</h3>
+            <p>An inline style can be added either through the HTML <code>style</code> attribute or, in JavaScript, through the <code>style</code> property. CSS property names that contain a hyphen become camelCase when accessed as a JavaScript property.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Inline Style Property</h4>
+                <pre><code><span class="var">node</span>.<span class="var">style</span>.<span class="var">propertyName</span> = <span class="string">"value"</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="var">newItem</span>.<span class="var">style</span>.<span class="var">color</span> = <span class="string">"#B45309"</span>;
+<span class="var">newItem</span>.<span class="var">style</span>.<span class="var">backgroundColor</span> = <span class="string">"#FDE68A"</span>; <span class="comment">// background-color becomes backgroundColor</span></code></pre>
+
+            <h3>Adding Content with textContent and innerHTML</h3>
+            <p>The <code>textContent</code> property inserts plain text into a node, treating any HTML-like characters as literal text rather than markup. The <code>innerHTML</code> property inserts a string that is interpreted as HTML, allowing nested tags and symbol entities to render as actual markup.</p>
+
+            <pre><code><span class="var">newItem</span>.<span class="var">textContent</span> = <span class="string">"Fresh sourdough, baked daily."</span>;
+
+<span class="comment">// innerHTML interprets markup and entities, such as the copyright symbol</span>
+<span class="var">newItem</span>.<span class="var">innerHTML</span> = <span class="string">"Fresh sourdough &amp;copy; Prairie Bakery"</span>;</code></pre>
+
+            <div class="warning-box">
+                Use <code>textContent</code> whenever the value being inserted might come from outside data, such as user input, since <code>innerHTML</code> will render any embedded markup, which can introduce unwanted formatting or security risks.
+            </div>
+
+            <h3>Building a Document Fragment with a Loop</h3>
+            <p>A common pattern combines a <code>for</code> loop with <code>createElement()</code> and <code>appendChild()</code> to generate one new node per item in an array, building out a repeated structure such as a list or gallery.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Sourdough"</span>, <span class="string">"Baguette"</span>, <span class="string">"Rye"</span>];
+<span class="keyword">let</span> <span class="var">menuList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"menuList"</span>);
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">menuItems</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">let</span> <span class="var">listItem</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"li"</span>);
+  <span class="var">listItem</span>.<span class="var">textContent</span> = <span class="var">menuItems</span>[<span class="var">i</span>];
+  <span class="var">menuList</span>.<span class="func">appendChild</span>(<span class="var">listItem</span>);
+}</code></pre>
+
+            <div class="tip-box">
+                Use the browser's built-in debugger to inspect the live node tree of a page as it changes, confirming that new nodes were created and attached exactly where intended.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-restructuring">🔀 Restructuring a Node Tree</h2>
+
+            <h3>Moving Nodes with appendChild()</h3>
+            <p>The <code>appendChild()</code> method does double duty: in addition to attaching a brand-new node, calling it on a node that already exists somewhere else in the document moves that node to the end of its new parent's child list, removing it from its original position automatically.</p>
+
+            <pre><code><span class="comment">// Move the first image in a gallery to the end of the list,</span>
+<span class="comment">// producing a left-shifting slideshow effect</span>
+<span class="keyword">let</span> <span class="var">gallery</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"gallery"</span>);
+<span class="keyword">let</span> <span class="var">firstImage</span> = <span class="var">gallery</span>.<span class="var">firstElementChild</span>;
+<span class="var">gallery</span>.<span class="func">appendChild</span>(<span class="var">firstImage</span>);</code></pre>
+
+            <h3>Moving Nodes with insertBefore()</h3>
+            <p>The <code>insertBefore()</code> method places a node at any position within a child list, not only the end. It requires two arguments: the node being moved (or created) and the existing sibling node it should be placed in front of.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: insertBefore()</h4>
+                <pre><code><span class="var">parentNode</span>.<span class="func">insertBefore</span>(<span class="var">newNode</span>, <span class="var">referenceNode</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// Move the last image in a gallery to the front of the list,</span>
+<span class="comment">// producing a right-shifting slideshow effect</span>
+<span class="keyword">let</span> <span class="var">gallery</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"gallery"</span>);
+<span class="keyword">let</span> <span class="var">lastImage</span> = <span class="var">gallery</span>.<span class="var">lastElementChild</span>;
+<span class="var">gallery</span>.<span class="func">insertBefore</span>(<span class="var">lastImage</span>, <span class="var">gallery</span>.<span class="var">firstElementChild</span>);</code></pre>
+
+            <h3>Cloning a Node</h3>
+            <p>The <code>cloneNode()</code> method copies a node's DOM content. Any JavaScript properties separately attached to the original node (such as a custom event listener set up in code) are not copied along with it.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: cloneNode()</h4>
+                <pre><code><span class="var">node</span>.<span class="func">cloneNode</span>(<span class="var">deepCopy</span>);</code></pre>
+            </div>
+
+            <p>Passing <code>true</code> creates a <strong>deep copy</strong>: the node and every one of its descendants. Passing <code>false</code> copies only the node itself, leaving any children behind.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">originalCard</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"item1"</span>);
+
+<span class="keyword">let</span> <span class="var">shallowCopy</span> = <span class="var">originalCard</span>.<span class="func">cloneNode</span>(<span class="keyword">false</span>); <span class="comment">// node only, no children</span>
+<span class="keyword">let</span> <span class="var">deepCopy</span> = <span class="var">originalCard</span>.<span class="func">cloneNode</span>(<span class="keyword">true</span>);   <span class="comment">// node and all its descendants</span></code></pre>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-timed">⏱️ Running Timed Commands</h2>
+
+            <p>A <strong>timed command</strong> runs a function or command block at a specified time or repeated at set intervals.</p>
+
+            <h3>Repeating Commands with setInterval()</h3>
+            <div class="syntax-box">
+                <h4>Syntax: setInterval()</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">timerId</span> = <span class="var">setInterval</span>(<span class="var">functionName</span>, <span class="var">milliseconds</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">advanceSlide</span>() {
+  <span class="keyword">let</span> <span class="var">gallery</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"gallery"</span>);
+  <span class="var">gallery</span>.<span class="func">appendChild</span>(<span class="var">gallery</span>.<span class="var">firstElementChild</span>);
+}
+
+<span class="comment">// Advance the slideshow automatically every 3 seconds</span>
+<span class="keyword">let</span> <span class="var">slideTimer</span> = <span class="var">setInterval</span>(<span class="func">advanceSlide</span>, <span class="num">3000</span>);</code></pre>
+
+            <h3>Stopping a Timed Command</h3>
+            <p>The <code>clearInterval()</code> method stops a repeating timed command, using the identifier value returned when <code>setInterval()</code> was originally called.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"pauseButton"</span>).<span class="func">addEventListener</span>(<span class="string">"click"</span>, <span class="keyword">function</span>() {
+  <span class="func">clearInterval</span>(<span class="var">slideTimer</span>);
+});</code></pre>
+
+            <h3>Time-Delayed Commands with setTimeout()</h3>
+            <p>The <code>setTimeout()</code> method runs a function exactly once, after a specified delay, rather than repeating. The <code>clearTimeout()</code> method cancels a pending delayed command before it has a chance to run.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: setTimeout() and clearTimeout()</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">timeoutId</span> = <span class="var">setTimeout</span>(<span class="var">functionName</span>, <span class="var">milliseconds</span>);
+<span class="func">clearTimeout</span>(<span class="var">timeoutId</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// Show a "fresh out of the oven" banner once, 5 seconds after page load</span>
+<span class="keyword">let</span> <span class="var">bannerTimer</span> = <span class="var">setTimeout</span>(<span class="func">showFreshBanner</span>, <span class="num">5000</span>);</code></pre>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ setInterval()</h4>
+                    <p>Repeats a function over and over at a fixed delay until stopped with <code>clearInterval()</code>.</p>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ setTimeout()</h4>
+                    <p>Runs a function exactly one time after a delay; can be cancelled beforehand with <code>clearTimeout()</code>.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-popups">💬 Working with Popup Windows</h2>
+
+            <p>A <strong>popup window</strong> is an external window displayed on top of or alongside the application content. System dialog boxes and popup browser windows are both examples.</p>
+
+            <h3>System Dialog Boxes</h3>
+
+            <div class="dialog-mock">
+                <div class="dialog-titlebar">This page says</div>
+                <div class="dialog-body">
+                    Your order has been submitted.
+                    <div class="dialog-buttons">
+                        <div class="dialog-btn primary">OK</div>
+                    </div>
+                </div>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dialog Type</th>
+                        <th>Method</th>
+                        <th>Return Value</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Alert window</td>
+                        <td><code>window.alert(message)</code></td>
+                        <td>None</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Confirmation window</strong></td>
+                        <td><code>window.confirm(message)</code></td>
+                        <td><code>true</code> (OK) or <code>false</code> (Cancel)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prompt window</strong></td>
+                        <td><code>window.prompt(message, defaultValue)</code></td>
+                        <td>The entered text string, or <code>null</code> if cancelled</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">confirmed</span> = <span class="var">window</span>.<span class="func">confirm</span>(<span class="string">"Cancel this order?"</span>);
+
+<span class="keyword">if</span> (<span class="var">confirmed</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Order cancelled."</span>);
+} <span class="keyword">else</span> {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Order kept active."</span>);
+}
+
+<span class="keyword">let</span> <span class="var">customerName</span> = <span class="var">window</span>.<span class="func">prompt</span>(<span class="string">"What name should we put on the order?"</span>, <span class="string">""</span>);</code></pre>
+
+            <h3>Opening Popup Browser Windows</h3>
+            <p>The <code>window.open()</code> method opens a new browser window or tab, with its appearance and behavior controlled by an optional argument string.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: window.open()</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">popupReference</span> = <span class="var">window</span>.<span class="func">open</span>(<span class="string">"url"</span>, <span class="string">"windowName"</span>, <span class="string">"featureString"</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">receiptWindow</span> = <span class="var">window</span>.<span class="func">open</span>(
+  <span class="string">"receipt.html"</span>,
+  <span class="string">"receiptPopup"</span>,
+  <span class="string">"width=400,height=500,resizable=yes"</span>
+);</code></pre>
+
+            <p>Once saved to a variable, a popup window's own properties and methods can be used in later statements, and its <code>opener</code> property refers back to the window that opened it.</p>
+
+            <h3>Writing Content to a Popup Window</h3>
+            <p>Document properties and methods can be applied to a popup window by referencing its <code>document</code> property.</p>
+
+            <pre><code><span class="var">receiptWindow</span>.<span class="var">document</span>.<span class="func">write</span>(<span class="string">"&lt;h1&gt;Thank you for your order!&lt;/h1&gt;"</span>);</code></pre>
+
+            <h3>Limitations of Popup Browser Windows</h3>
+            <ul>
+                <li>Browsers commonly block popups that open without a direct user action, such as a click</li>
+                <li>Popups do not scale well to small mobile screens</li>
+                <li>A popup window cannot display files stored only on the local computer</li>
+                <li>Exact appearance and support for popup features vary across browsers</li>
+            </ul>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-overlay">🪟 Creating an Overlay</h2>
+
+            <p>An <strong>overlay</strong> is an element that lays on top of the rest of the page content, partially obscuring it. An overlay is a type of <strong>modal</strong> (also called a <strong>modal window</strong>): a window that takes control of the application and must be closed before the user can continue.</p>
+
+            <div class="overlay-mock">
+                <div class="page-behind">Page content (dimmed underneath)</div>
+                <div class="overlay-layer">
+                    <div class="overlay-content">Enlarged image &bull; click to close</div>
+                </div>
+            </div>
+
+            <h3>Building an Overlay</h3>
+            <p>A typical overlay is a <code>div</code> element with a semi-transparent background that covers the full window, created dynamically and appended to the page when needed.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">showOverlay</span>(<span class="var">imageSource</span>) {
+  <span class="keyword">let</span> <span class="var">overlay</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"div"</span>);
+  <span class="var">overlay</span>.<span class="var">className</span> = <span class="string">"page-overlay"</span>;
+
+  <span class="keyword">let</span> <span class="var">enlargedImage</span> = <span class="var">document</span>.<span class="func">createElement</span>(<span class="string">"img"</span>);
+  <span class="var">enlargedImage</span>.<span class="var">src</span> = <span class="var">imageSource</span>;
+  <span class="var">overlay</span>.<span class="func">appendChild</span>(<span class="var">enlargedImage</span>);
+
+  <span class="var">document</span>.<span class="var">body</span>.<span class="func">appendChild</span>(<span class="var">overlay</span>);
+}</code></pre>
+
+            <h3>Introducing the this Object</h3>
+            <p>Inside an event handler or event listener, the <code>this</code> object references the object that initiated the event, often the specific element the user interacted with. This makes it possible to write one shared function that responds correctly regardless of which element triggered it.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;img</span> <span class="attr">src</span>=<span class="string">"loaf-thumb.jpg"</span> <span class="attr">alt</span>=<span class="string">"Sourdough Loaf"</span> <span class="attr">class</span>=<span class="string">"thumbnail"</span><span class="tag">&gt;</span>
+
+<span class="comment">// JavaScript: "this" refers to whichever thumbnail was clicked</span>
+<span class="var">document</span>.<span class="func">querySelectorAll</span>(<span class="string">".thumbnail"</span>).<span class="func">forEach</span>(<span class="keyword">function</span>(<span class="var">thumbnail</span>) {
+  <span class="var">thumbnail</span>.<span class="func">addEventListener</span>(<span class="string">"click"</span>, <span class="keyword">function</span>() {
+    <span class="keyword">let</span> <span class="var">clonedImage</span> = <span class="keyword">this</span>.<span class="func">cloneNode</span>(<span class="keyword">true</span>);
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Enlarging: "</span> + <span class="keyword">this</span>.<span class="var">alt</span>);
+  });
+});</code></pre>
+
+            <h3>Removing a Node</h3>
+            <p>The <code>removeChild()</code> method deletes a node from the document, taking the node to be removed and calling the method on its parent.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: removeChild()</h4>
+                <pre><code><span class="var">parentNode</span>.<span class="func">removeChild</span>(<span class="var">childNode</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">closeOverlay</span>() {
+  <span class="keyword">let</span> <span class="var">overlay</span> = <span class="var">document</span>.<span class="func">querySelector</span>(<span class="string">".page-overlay"</span>);
+  <span class="var">document</span>.<span class="var">body</span>.<span class="func">removeChild</span>(<span class="var">overlay</span>);
+}</code></pre>
+
+            <div class="success-box">
+                Design web apps so that adding new content, removing it, or restructuring the page can be handled by small, reusable functions like this one. A modular structure is far easier to update later as needs change.
+            </div>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-bom">🪐 Exploring the Browser Object Model</h2>
+
+            <p>The <strong>Browser Object Model (BOM)</strong> describes the browser window itself and the objects nested within it. The <code>window</code> object sits at the top of this structure and is called the <strong>global object</strong>, since every other BOM object is contained within it.</p>
+
+            <div class="bom-diagram">
+                <div class="bom-window">window (global object)</div>
+                <div class="bom-children">
+                    <div class="bom-child">document</div>
+                    <div class="bom-child">history</div>
+                    <div class="bom-child">location</div>
+                    <div class="bom-child">navigator</div>
+                    <div class="bom-child">screen</div>
+                </div>
+            </div>
+
+            <h3>The history Object</h3>
+            <p>The <code>history</code> object stores the <strong>history list</strong>: the pages opened during the current browsing session. For privacy and security, it does not expose the actual page contents or addresses; it only allows navigation.</p>
+
+            <pre><code><span class="var">history</span>.<span class="func">back</span>();    <span class="comment">// equivalent to clicking the browser's Back button</span>
+<span class="var">history</span>.<span class="func">forward</span>(); <span class="comment">// equivalent to clicking the browser's Forward button</span></code></pre>
+
+            <h3>The location Object</h3>
+            <p>The <code>location</code> object stores information about the page currently open in the browser. It is available as a property of both the <code>window</code> object and the <code>document</code> object.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">write</span>(<span class="var">location</span>.<span class="var">href</span>);     <span class="comment">// the full current URL</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">location</span>.<span class="var">hostname</span>); <span class="comment">// just the domain name</span>
+
+<span class="comment">// Redirect the browser to a new page</span>
+<span class="var">location</span>.<span class="var">href</span> = <span class="string">"checkout.html"</span>;</code></pre>
+
+            <h3>The navigator Object</h3>
+            <p>The <code>navigator</code> object provides information about the user's browser, mainly useful for debugging or confirming browser compatibility.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">write</span>(<span class="var">navigator</span>.<span class="var">userAgent</span>); <span class="comment">// browser and OS details</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">navigator</span>.<span class="var">language</span>);  <span class="comment">// the browser's language setting</span></code></pre>
+
+            <div class="tip-box">
+                Rather than relying solely on the <code>navigator</code> object to guess at browser support, a <code>try catch</code> statement that attempts to use a feature directly, and gracefully handles an error if it is unsupported, is generally a more reliable approach.
+            </div>
+
+            <h3>The screen Object</h3>
+            <p>The <code>screen</code> object stores information about the user's display, including its resolution. This is commonly used to center a new popup window on screen.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">openCenteredPopup</span>(<span class="var">url</span>, <span class="var">width</span>, <span class="var">height</span>) {
+  <span class="keyword">let</span> <span class="var">leftPosition</span> = (<span class="var">screen</span>.<span class="var">width</span> - <span class="var">width</span>) / <span class="num">2</span>;
+  <span class="keyword">let</span> <span class="var">topPosition</span> = (<span class="var">screen</span>.<span class="var">height</span> - <span class="var">height</span>) / <span class="num">2</span>;
+  <span class="keyword">let</span> <span class="var">features</span> = <span class="string">`width=${width},height=${height},left=${leftPosition},top=${topPosition}`</span>;
+  <span class="var">window</span>.<span class="func">open</span>(<span class="var">url</span>, <span class="string">"popup"</span>, <span class="var">features</span>);
+}</code></pre>
+
+            <h3>Designing Successful Web Apps</h3>
+            <ul>
+                <li>Know your users and how they are likely to use the app</li>
+                <li>Provide constant, clear feedback so users always know the app's current state</li>
+                <li>Anticipate and gracefully handle user errors rather than letting the app fail silently</li>
+                <li>Keep the interface focused and simple, avoiding unnecessary complexity</li>
+            </ul>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 5 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Web app foundations</td>
+                            <td>HTML, CSS, JavaScript, and data working together</td>
+                        </tr>
+                        <tr>
+                            <td>Node tree</td>
+                            <td>Hierarchical structure of nodes; root node sits at the top</td>
+                        </tr>
+                        <tr>
+                            <td>querySelectorAll()</td>
+                            <td>Builds a static node list using a CSS-style selector</td>
+                        </tr>
+                        <tr>
+                            <td>Document fragment</td>
+                            <td>Nodes combined in memory, not yet attached to the page</td>
+                        </tr>
+                        <tr>
+                            <td>createElement() / appendChild()</td>
+                            <td>Creates a new node, then attaches it to an existing node</td>
+                        </tr>
+                        <tr>
+                            <td>textContent vs. innerHTML</td>
+                            <td>Plain text only, versus interpreted HTML markup</td>
+                        </tr>
+                        <tr>
+                            <td>insertBefore()</td>
+                            <td>Places a node at a specific position, not just the end</td>
+                        </tr>
+                        <tr>
+                            <td>cloneNode(true/false)</td>
+                            <td>Deep copy (with descendants) or shallow copy (node only)</td>
+                        </tr>
+                        <tr>
+                            <td>setInterval() / clearInterval()</td>
+                            <td>Repeats a function on a timer; stops the repetition</td>
+                        </tr>
+                        <tr>
+                            <td>setTimeout() / clearTimeout()</td>
+                            <td>Runs a function once after a delay; cancels it beforehand</td>
+                        </tr>
+                        <tr>
+                            <td>window.confirm() / window.prompt()</td>
+                            <td>Return true/false, or the entered text string</td>
+                        </tr>
+                        <tr>
+                            <td>window.open()</td>
+                            <td>Opens a new popup browser window or tab</td>
+                        </tr>
+                        <tr>
+                            <td>Overlay / modal</td>
+                            <td>Layer on top of the page that must be closed to continue</td>
+                        </tr>
+                        <tr>
+                            <td>this object</td>
+                            <td>References whichever object triggered the current event</td>
+                        </tr>
+                        <tr>
+                            <td>removeChild()</td>
+                            <td>Deletes a node, called on its parent</td>
+                        </tr>
+                        <tr>
+                            <td>BOM objects</td>
+                            <td>window (global), document, history, location, navigator, screen</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 5: Creating a Web App Using the Document Object Model &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 7: Manipulating Data in Strings, Arrays, and Other Objects</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+        pre .regex   { color: #D16969; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* String index visual */
+        .string-index-visual {
+            display: flex;
+            gap: 0;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .char-cell {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            min-width: 42px;
+            text-align: center;
+        }
+
+        .char-cell:first-child { border-radius: 8px 0 0 8px; }
+        .char-cell:last-child { border-radius: 0 8px 8px 0; }
+
+        .char-cell .char-value {
+            padding: 10px 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            border-bottom: 2px solid var(--border);
+            background: white;
+        }
+
+        .char-cell .char-index {
+            padding: 4px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            color: #78716C;
+            background: #F5F5F4;
+        }
+
+        /* Stack/Queue visual */
+        .structure-visual {
+            display: flex;
+            gap: 30px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+        }
+
+        .structure-col {
+            flex: 1;
+            min-width: 220px;
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .structure-col h4 {
+            margin-top: 0;
+            font-size: 0.95rem;
+        }
+
+        .structure-items {
+            display: flex;
+            flex-direction: column-reverse;
+            gap: 4px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .structure-item {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 6px;
+            padding: 6px 20px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--primary-dark);
+            width: 80%;
+        }
+
+        .structure-label {
+            font-size: 0.72rem;
+            color: #78716C;
+            margin-top: 6px;
+        }
+
+        /* Regex breakdown */
+        .regex-breakdown {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 20px 0;
+            justify-content: center;
+        }
+
+        .regex-part {
+            background: var(--code-bg);
+            border-radius: 6px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        .regex-part .rp-symbol {
+            font-family: 'Fira Code', monospace;
+            color: #FCD34D;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .regex-part .rp-desc {
+            font-size: 0.68rem;
+            color: #A8A29E;
+            margin-top: 3px;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+            .structure-visual { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 7: Manipulating Data in Strings, Arrays, and Other Objects</h1>
+        <p>Reading Files, String Methods, Regular Expressions, Array Methods, Math, Date, and Template Literals</p>
+        <nav class="nav-pills">
+            <a href="#section-files" class="nav-pill">Reading Files</a>
+            <a href="#section-strings" class="nav-pill">Strings</a>
+            <a href="#section-regex-basics" class="nav-pill">Regex Basics</a>
+            <a href="#section-regex-programming" class="nav-pill">Using Regex</a>
+            <a href="#section-arrays" class="nav-pill">Array Methods</a>
+            <a href="#section-math" class="nav-pill">Math Object</a>
+            <a href="#section-date" class="nav-pill">Date Object</a>
+            <a href="#section-templates" class="nav-pill">Template Literals</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">"..."</div>
+                <div>
+                    <h2>Manipulating Data</h2>
+                    <p>Beyond storing values, JavaScript provides an extensive toolkit for transforming them. This guide covers reading data from local files, searching and reshaping text strings, matching patterns with regular expressions, reordering and slicing arrays, performing calculations with the Math object, working with dates and times, and building readable output with template literals.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-files">📂 Retrieving Content from a Text File</h2>
+
+            <h3>The file Object and the files Collection</h3>
+            <p>The <strong>File API</strong>, introduced with HTML5, allows a script to work with files a user selects through an <code>&lt;input type="file"&gt;</code> control. Every file chosen this way becomes a <strong>file object</strong> stored inside the input element's <strong>files collection</strong>, exposing properties such as its name, size, and MIME type.</p>
+
+            <p>A <strong>MIME type</strong> identifies the general category and format of a file, such as <code>"text/plain"</code> or <code>"text/html"</code>. Checking this property is a common way to confirm a user selected an appropriate file type before attempting to read it.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"file"</span> <span class="attr">id</span>=<span class="string">"fileInput"</span><span class="tag">&gt;</span>
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">let</span> <span class="var">selectedFile</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"fileInput"</span>).<span class="var">files</span>[<span class="num">0</span>];
+
+<span class="keyword">try</span> {
+  <span class="keyword">if</span> (<span class="var">selectedFile</span>.<span class="var">type</span> !== <span class="string">"text/plain"</span>) {
+    <span class="keyword">throw</span> <span class="string">"Please choose a plain text file."</span>;
+  }
+} <span class="keyword">catch</span> (<span class="var">error</span>) {
+  <span class="var">document</span>.<span class="func">write</span>(<span class="var">error</span>);
+}</code></pre>
+
+            <h3>Reading a File with the File Reader API</h3>
+            <p>The <strong>File Reader API</strong> allows JavaScript to read the actual contents of a selected file using a <code>FileReader</code> object. Because reading a file takes time, the reader fires a sequence of events as it works, rather than returning the content immediately.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Fires When</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>loadstart</code></td><td>Reading begins</td></tr>
+                    <tr><td><code>progress</code></td><td>Data is being read (may fire repeatedly)</td></tr>
+                    <tr><td><code>load</code></td><td>Reading finishes successfully</td></tr>
+                    <tr><td><code>error</code></td><td>Reading fails</td></tr>
+                    <tr><td><code>abort</code></td><td>Reading is cancelled</td></tr>
+                    <tr><td><code>loadend</code></td><td>Reading is complete, whether it succeeded or failed</td></tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>Syntax: Reading a Text File</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">reader</span> = <span class="keyword">new</span> <span class="func">FileReader</span>();
+
+<span class="var">reader</span>.<span class="var">onload</span> = <span class="keyword">function</span>() {
+  <span class="comment">// reader.result now contains the file's text content</span>
+};
+
+<span class="var">reader</span>.<span class="func">readAsText</span>(<span class="var">fileObject</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">selectedFile</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"fileInput"</span>).<span class="var">files</span>[<span class="num">0</span>];
+<span class="keyword">let</span> <span class="var">reader</span> = <span class="keyword">new</span> <span class="func">FileReader</span>();
+
+<span class="var">reader</span>.<span class="var">onload</span> = <span class="keyword">function</span>() {
+  <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"output"</span>).<span class="var">textContent</span> = <span class="var">reader</span>.<span class="var">result</span>;
+};
+
+<span class="var">reader</span>.<span class="func">readAsText</span>(<span class="var">selectedFile</span>);</code></pre>
+
+            <div class="tip-box">
+                A <strong>Blob (Binary Large Object)</strong> stores data as a raw chunk of bytes, with its own <code>size</code> and <code>type</code> properties. Blobs are useful for handling larger files efficiently, whether stored on disk or held temporarily in memory.
+            </div>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-strings">✂️ Working with Text Strings</h2>
+
+            <h3>Strings as Objects</h3>
+            <p>Every JavaScript string can be treated as an instance of the built-in <code>String</code> object, giving it access to a full set of properties and methods, most importantly <code>length</code>, which reports the number of characters it contains.</p>
+
+            <div class="string-index-visual">
+                <div class="char-cell"><div class="char-value">B</div><div class="char-index">0</div></div>
+                <div class="char-cell"><div class="char-value">a</div><div class="char-index">1</div></div>
+                <div class="char-cell"><div class="char-value">k</div><div class="char-index">2</div></div>
+                <div class="char-cell"><div class="char-value">e</div><div class="char-index">3</div></div>
+                <div class="char-cell"><div class="char-value">r</div><div class="char-index">4</div></div>
+                <div class="char-cell"><div class="char-value">y</div><div class="char-index">5</div></div>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">storeName</span> = <span class="string">"Bakery"</span>;
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">storeName</span>.<span class="var">length</span>); <span class="comment">// 6</span></code></pre>
+
+            <h3>Searching for Substrings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>indexOf(substring)</code></td>
+                        <td>The index of the first occurrence, or <code>-1</code> if not found</td>
+                    </tr>
+                    <tr>
+                        <td><code>lastIndexOf(substring)</code></td>
+                        <td>The index of the last occurrence, or <code>-1</code> if not found</td>
+                    </tr>
+                    <tr>
+                        <td><code>includes(substring)</code></td>
+                        <td>A Boolean indicating whether the substring appears anywhere</td>
+                    </tr>
+                    <tr>
+                        <td><code>startsWith(substring)</code></td>
+                        <td>A Boolean indicating whether the string begins with the substring</td>
+                    </tr>
+                    <tr>
+                        <td><code>endsWith(substring)</code></td>
+                        <td>A Boolean indicating whether the string ends with the substring</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">description</span> = <span class="string">"Fresh sourdough loaf baked daily"</span>;
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">description</span>.<span class="func">indexOf</span>(<span class="string">"loaf"</span>));      <span class="comment">// 17</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">description</span>.<span class="func">includes</span>(<span class="string">"daily"</span>));    <span class="comment">// true</span></code></pre>
+
+            <div class="tip-box">
+                <strong>Whitespace characters</strong>, such as spaces, separate printable characters and matter when searching. Searching for <code>"loaf"</code> could accidentally match part of a longer word if surrounding whitespace is not accounted for.
+            </div>
+
+            <h3>Modifying Text Strings</h3>
+            <p>Text strings in JavaScript are <strong>immutable</strong>: none of the built-in methods change the original string in place. Every string method instead returns a brand new string, which must be captured in a variable (often the original one, reassigned).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>toUpperCase()</code></td><td>Returns a new string with every letter capitalized</td></tr>
+                    <tr><td><code>toLowerCase()</code></td><td>Returns a new string with every letter lowercase</td></tr>
+                    <tr><td><code>trim()</code></td><td>Removes leading and trailing whitespace</td></tr>
+                    <tr><td><code>trimStart()</code></td><td>Removes only leading whitespace</td></tr>
+                    <tr><td><code>trimEnd()</code></td><td>Removes only trailing whitespace</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">userInput</span> = <span class="string">"  Sourdough Loaf  "</span>;
+<span class="keyword">let</span> <span class="var">cleaned</span> = <span class="var">userInput</span>.<span class="func">trim</span>().<span class="func">toLowerCase</span>();
+<span class="comment">// cleaned is "sourdough loaf" (original userInput is unchanged)</span></code></pre>
+
+            <h3>Extracting Characters and Substrings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Parameters</th>
+                        <th>Behavior</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>slice(start, end)</code></td>
+                        <td>Start and end index</td>
+                        <td>Extracts characters up to (not including) the end index; accepts negative indexes counted from the end</td>
+                    </tr>
+                    <tr>
+                        <td><code>substring(start, end)</code></td>
+                        <td>Start and end index</td>
+                        <td>Similar to slice(), but treats negative or reversed arguments differently, swapping them instead of counting from the end</td>
+                    </tr>
+                    <tr>
+                        <td><code>substr(start, length)</code></td>
+                        <td>Start index and a length</td>
+                        <td>Extracts a specific number of characters beginning at start; considered a legacy method</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">itemCode</span> = <span class="string">"BREAD-2024-0561"</span>;
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">itemCode</span>.<span class="func">slice</span>(<span class="num">0</span>, <span class="num">5</span>));   <span class="comment">// "BREAD"</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">itemCode</span>.<span class="func">slice</span>(-<span class="num">4</span>));      <span class="comment">// "0561" (negative index counts from the end)</span></code></pre>
+
+            <h3>The split() Method</h3>
+            <p>The <code>split()</code> method breaks a string into an array of substrings, using a specified separator to determine where each break occurs.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuLine</span> = <span class="string">"Sourdough,Baguette,Rye"</span>;
+<span class="keyword">let</span> <span class="var">menuArray</span> = <span class="var">menuLine</span>.<span class="func">split</span>(<span class="string">","</span>);
+<span class="comment">// menuArray is ["Sourdough", "Baguette", "Rye"]</span></code></pre>
+
+            <h3>Combining Text Strings</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>concat(str1, str2, ...)</code></td>
+                        <td>Joins one or more strings onto the end of an existing string; equivalent to using <code>+</code> or <code>+=</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>repeat(count)</code></td>
+                        <td>Returns the string repeated the specified number of times</td>
+                    </tr>
+                    <tr>
+                        <td><code>String.fromCharCode(codes)</code></td>
+                        <td>Builds a string from one or more Unicode character codes</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">separator</span> = <span class="string">"-"</span>.<span class="func">repeat</span>(<span class="num">20</span>); <span class="comment">// "--------------------"</span>
+<span class="keyword">let</span> <span class="var">fullGreeting</span> = <span class="string">"Welcome "</span>.<span class="func">concat</span>(<span class="string">"to "</span>, <span class="string">"Prairie Bakery!"</span>);</code></pre>
+
+            <h3>Comparing Text Strings</h3>
+            <p>The <code>===</code> operator compares strings using <strong>lexicographical order</strong>, based on each character's Unicode value; uppercase letters sort before lowercase letters as a result. The <code>localeCompare()</code> method compares two strings according to the sort order of a specific language or region, returning a negative number, zero, or a positive number depending on their relative order.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">result</span> = <span class="string">"apple"</span>.<span class="func">localeCompare</span>(<span class="string">"banana"</span>);
+<span class="comment">// result is negative, since "apple" sorts before "banana"</span></code></pre>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-regex-basics">🧩 Introducing Regular Expressions</h2>
+
+            <p>A <strong>regular expression</strong> describes a pattern that a string may or may not match. Regular expressions are written as a <strong>regular expression literal</strong>: a pattern enclosed between forward slashes rather than quotation marks.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Regular Expression Literal</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">pattern</span> = <span class="regex">/patternText/flags</span>;</code></pre>
+            </div>
+
+            <h3>Anchors</h3>
+            <p>An <strong>anchor</strong> marks a fixed position within a string rather than matching a character itself. The <code>^</code> symbol anchors a match to the beginning of a string, and the <code>$</code> symbol anchors a match to the end.</p>
+
+            <div class="regex-breakdown">
+                <div class="regex-part"><div class="rp-symbol">^Sourdough</div><div class="rp-desc">must start with "Sourdough"</div></div>
+                <div class="regex-part"><div class="rp-symbol">loaf$</div><div class="rp-desc">must end with "loaf"</div></div>
+            </div>
+
+            <h3>Flags</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Flag</th>
+                        <th>Effect</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>g</code></td><td>Global search; finds every match, not only the first</td></tr>
+                    <tr><td><code>i</code></td><td>Case-insensitive search</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">pattern</span> = <span class="regex">/bread/gi</span>; <span class="comment">// matches every case-insensitive occurrence of "bread"</span></code></pre>
+
+            <h3>Character Types and Character Classes</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Symbol</th>
+                        <th>Matches</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>\d</code></td><td>Any single digit (0 through 9)</td></tr>
+                    <tr><td><code>\w</code></td><td>Any <strong>word character</strong>: a letter, digit, or underscore</td></tr>
+                    <tr><td><code>\s</code></td><td>Any whitespace character</td></tr>
+                    <tr><td><code>\b</code></td><td>A word boundary (the edge between a word character and a non-word character)</td></tr>
+                    <tr><td><code>\B</code></td><td>A position that is not a word boundary</td></tr>
+                    <tr><td><code>[abc]</code></td><td>A <strong>character class</strong>: matches any single character listed inside the brackets</td></tr>
+                    <tr><td><code>[^abc]</code></td><td>A negated character class: matches any character not listed</td></tr>
+                </tbody>
+            </table>
+
+            <p>In this context, a <strong>word</strong> refers to a substring made up only of word characters, bordered by non-word characters or the edges of the string.</p>
+
+            <pre><code><span class="regex">/\bloaf\b/</span>   <span class="comment">// matches "loaf" as a whole word, not inside "loafing"</span>
+<span class="regex">/[aeiou]/</span>   <span class="comment">// matches any single vowel</span></code></pre>
+
+            <h3>Specifying Repeating Characters</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Quantifier</th>
+                        <th>Meaning</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>*</code></td><td>Zero or more occurrences</td></tr>
+                    <tr><td><code>+</code></td><td>One or more occurrences</td></tr>
+                    <tr><td><code>?</code></td><td>Zero or one occurrence (optional)</td></tr>
+                    <tr><td><code>{n}</code></td><td>Exactly <em>n</em> occurrences</td></tr>
+                    <tr><td><code>{n,}</code></td><td><em>n</em> or more occurrences</td></tr>
+                    <tr><td><code>{n,m}</code></td><td>Between <em>n</em> and <em>m</em> occurrences</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="regex">/\d{3}-\d{4}/</span>  <span class="comment">// matches a pattern like 555-1234</span>
+<span class="regex">/colou?r/</span>      <span class="comment">// matches both "color" and "colour"</span></code></pre>
+
+            <h3>Escape Sequences in Regular Expressions</h3>
+            <p>An <strong>escape sequence</strong> (a backslash followed by a character) tells the interpreter to treat a symbol as a literal character to match, rather than as a special regular expression command. This is necessary for characters that otherwise have special meaning, such as a literal period or dollar sign.</p>
+
+            <pre><code><span class="regex">/\$\d+\.\d{2}/</span> <span class="comment">// matches a price like $6.50, escaping the . and $</span></code></pre>
+
+            <h3>Alternate Patterns and Grouping</h3>
+            <p>The <code>|</code> character specifies alternate patterns, matching if any one of them is present. Parentheses group characters together so that a quantifier or other command applies to the entire group as a single unit.</p>
+
+            <pre><code><span class="regex">/loaf|baguette|roll/</span>   <span class="comment">// matches any one of these three words</span>
+<span class="regex">/(ba){2}/</span>              <span class="comment">// matches "baba", grouping "ba" before repeating it</span></code></pre>
+
+            <div class="warning-box">
+                Common regular expression mistakes include: accidentally including literal spaces that were not meant to be matched, forgetting to escape special characters like <code>.</code> or <code>$</code>, omitting <code>^</code> and <code>$</code> when the whole string must match, and writing overly complex patterns that lead to excessive <strong>backtracking</strong>, which can noticeably slow a program.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-regex-programming">⚙️ Programming with Regular Expressions</h2>
+
+            <h3>Creating a Regular Expression Object</h3>
+            <p>Beyond the regular expression literal syntax, a pattern can also be built with the <code>RegExp()</code> constructor, which is useful when the pattern itself needs to be built dynamically from a variable.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: RegExp() Constructor</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">pattern</span> = <span class="keyword">new</span> <span class="func">RegExp</span>(<span class="string">"patternText"</span>, <span class="string">"flags"</span>);</code></pre>
+            </div>
+
+            <h3>Regular Expression Methods</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Called On</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>test(string)</code></td>
+                        <td>The regular expression</td>
+                        <td>Returns true or false based on whether the string matches the pattern</td>
+                    </tr>
+                    <tr>
+                        <td><code>search(pattern)</code></td>
+                        <td>The string</td>
+                        <td>Returns the index of the first match, or <code>-1</code> if none</td>
+                    </tr>
+                    <tr>
+                        <td><code>match(pattern)</code></td>
+                        <td>The string</td>
+                        <td>Returns an array of matches, or <code>null</code> if none</td>
+                    </tr>
+                    <tr>
+                        <td><code>replace(pattern, newText)</code></td>
+                        <td>The string</td>
+                        <td>Returns a new string with matches replaced</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">emailPattern</span> = <span class="regex">/^[\w.]+@[\w]+\.[a-z]{2,}$/i</span>;
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">emailPattern</span>.<span class="func">test</span>(<span class="string">"baker@example.com"</span>)); <span class="comment">// true</span></code></pre>
+
+            <h3>Replacing Text with Regular Expressions</h3>
+            <p>A <strong>stop word</strong> is a common word, such as "and" or "the", that is typically excluded from analysis because it carries little meaning. The <code>replace()</code> method combined with a regular expression and a loop is a common pattern for stripping every occurrence of several stop words out of a text.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">stopWords</span> = [<span class="string">"and"</span>, <span class="string">"the"</span>, <span class="string">"is"</span>];
+<span class="keyword">let</span> <span class="var">text</span> = <span class="string">"the bread and the pastries"</span>;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">stopWords</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">let</span> <span class="var">wordPattern</span> = <span class="keyword">new</span> <span class="func">RegExp</span>(<span class="string">"\\b"</span> + <span class="var">stopWords</span>[<span class="var">i</span>] + <span class="string">"\\b"</span>, <span class="string">"gi"</span>);
+  <span class="var">text</span> = <span class="var">text</span>.<span class="func">replace</span>(<span class="var">wordPattern</span>, <span class="string">""</span>);
+}
+<span class="comment">// text becomes "  bread  pastries" (extra spaces can be trimmed separately)</span></code></pre>
+
+            <h3>Splitting a String Using a Regular Expression</h3>
+            <p>The <code>split()</code> method can accept a regular expression as its separator, allowing much more flexible splitting than a single fixed character.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">sentence</span> = <span class="string">"Loaves, Rolls,   Bagels,Muffins"</span>;
+<span class="keyword">let</span> <span class="var">items</span> = <span class="var">sentence</span>.<span class="func">split</span>(<span class="regex">/,\s*/</span>); <span class="comment">// splits on a comma plus any amount of whitespace</span>
+<span class="comment">// items is ["Loaves", "Rolls", "Bagels", "Muffins"]</span></code></pre>
+
+            <h3>Referencing Substring Matches</h3>
+            <p>When a regular expression pattern uses grouping parentheses, the matched contents of each group become available afterward through the <code>RegExp</code> object's <code>$1</code> through <code>$9</code> properties, letting a program work with individual pieces of a larger match.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">datePattern</span> = <span class="regex">/(\d{4})-(\d{2})-(\d{2})/</span>;
+<span class="var">datePattern</span>.<span class="func">test</span>(<span class="string">"Order date: 2026-07-08"</span>);
+
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">RegExp</span>.<span class="var">$1</span>); <span class="comment">// "2026" (the year group)</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">RegExp</span>.<span class="var">$2</span>); <span class="comment">// "07" (the month group)</span></code></pre>
+
+            <div class="tip-box">
+                A compact regular expression statement runs efficiently but can be harder to read later. Breaking a complex pattern into smaller, well-commented pieces trades a little performance for much better long-term readability, which is often the better choice outside of performance-critical code.
+            </div>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-arrays">🔀 Exploring Array Methods</h2>
+
+            <h3>Reversing and Sorting</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Behavior</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>reverse()</code></td>
+                        <td>Flips the order of all elements, front to back</td>
+                    </tr>
+                    <tr>
+                        <td><code>sort()</code></td>
+                        <td>Sorts elements in lexicographical (not numerical) order by default</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">quantities</span> = [<span class="num">5</span>, <span class="num">40</span>, <span class="num">100</span>, <span class="num">25</span>];
+<span class="var">quantities</span>.<span class="func">sort</span>();
+<span class="comment">// quantities becomes [100, 25, 40, 5]</span>
+<span class="comment">// sort() compares values as text by default, so "100" comes before "25", "40", and "5"</span></code></pre>
+
+            <h3>Sorting with a Compare Function</h3>
+            <p>Because <code>sort()</code> defaults to lexicographical order, sorting numbers correctly requires passing in a <strong>compare function</strong>: a function that tells <code>sort()</code> whether a given pair of elements should be swapped.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Compare Function</h4>
+                <pre><code><span class="var">arrayName</span>.<span class="func">sort</span>(<span class="keyword">function</span>(<span class="var">a</span>, <span class="var">b</span>) {
+  <span class="keyword">return</span> <span class="var">a</span> - <span class="var">b</span>; <span class="comment">// ascending numerical order</span>
+});</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">quantities</span> = [<span class="num">10</span>, <span class="num">2</span>, <span class="num">33</span>, <span class="num">4</span>];
+
+<span class="comment">// Ascending order</span>
+<span class="var">quantities</span>.<span class="func">sort</span>(<span class="keyword">function</span>(<span class="var">a</span>, <span class="var">b</span>) {
+  <span class="keyword">return</span> <span class="var">a</span> - <span class="var">b</span>;
+});
+<span class="comment">// [2, 4, 10, 33]</span>
+
+<span class="comment">// Descending order</span>
+<span class="var">quantities</span>.<span class="func">sort</span>(<span class="keyword">function</span>(<span class="var">a</span>, <span class="var">b</span>) {
+  <span class="keyword">return</span> <span class="var">b</span> - <span class="var">a</span>;
+});
+<span class="comment">// [33, 10, 4, 2]</span></code></pre>
+
+            <p>A compare function also works with a multidimensional array, sorting the outer array based on one numerical element within each inner array.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">wordCounts</span> = [[<span class="string">"loaf"</span>, <span class="num">12</span>], [<span class="string">"bagel"</span>, <span class="num">31</span>], [<span class="string">"roll"</span>, <span class="num">7</span>]];
+
+<span class="var">wordCounts</span>.<span class="func">sort</span>(<span class="keyword">function</span>(<span class="var">a</span>, <span class="var">b</span>) {
+  <span class="keyword">return</span> <span class="var">b</span>[<span class="num">1</span>] - <span class="var">a</span>[<span class="num">1</span>]; <span class="comment">// sort by the count, descending</span>
+});
+<span class="comment">// [["bagel", 31], ["loaf", 12], ["roll", 7]]</span></code></pre>
+
+            <h3>Extracting and Inserting Array Items</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Parameters</th>
+                        <th>Behavior</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>slice(start, end)</code></td>
+                        <td>Start and end index</td>
+                        <td>Returns a new <strong>subarray</strong> without modifying the original array</td>
+                    </tr>
+                    <tr>
+                        <td><code>splice(start, count, values)</code></td>
+                        <td>Start index, number to remove, optional values to insert</td>
+                        <td>Modifies the original array directly, removing and/or inserting elements</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Loaf"</span>, <span class="string">"Bagel"</span>, <span class="string">"Roll"</span>, <span class="string">"Muffin"</span>];
+
+<span class="keyword">let</span> <span class="var">firstTwo</span> = <span class="var">menuItems</span>.<span class="func">slice</span>(<span class="num">0</span>, <span class="num">2</span>); <span class="comment">// ["Loaf", "Bagel"]; menuItems unchanged</span>
+
+<span class="var">menuItems</span>.<span class="func">splice</span>(<span class="num">1</span>, <span class="num">1</span>, <span class="string">"Croissant"</span>); <span class="comment">// removes "Bagel", inserts "Croissant"</span>
+<span class="comment">// menuItems is now ["Loaf", "Croissant", "Roll", "Muffin"]</span></code></pre>
+
+            <h3>Using Arrays as Data Stacks and Queues</h3>
+            <p>A <strong>stack</strong> follows the <strong>last-in-first-out (LIFO)</strong> principle: the most recently added item is the first one removed, using <code>push()</code> to add and <code>pop()</code> to remove from the end of the array. A <strong>queue</strong> follows the <strong>first-in-first-out (FIFO)</strong> principle: the earliest added item is the first removed, using <code>unshift()</code> to add and <code>shift()</code> to remove from the beginning.</p>
+
+            <div class="structure-visual">
+                <div class="structure-col">
+                    <h4>Stack (LIFO)</h4>
+                    <div class="structure-items">
+                        <div class="structure-item">"first"</div>
+                        <div class="structure-item">"second"</div>
+                        <div class="structure-item">"third" &larr; pop() removes this</div>
+                    </div>
+                    <div class="structure-label">push() adds to the top; pop() removes from the top</div>
+                </div>
+                <div class="structure-col">
+                    <h4>Queue (FIFO)</h4>
+                    <div class="structure-items">
+                        <div class="structure-item">"third"</div>
+                        <div class="structure-item">"second"</div>
+                        <div class="structure-item">"first" &larr; shift() removes this</div>
+                    </div>
+                    <div class="structure-label">unshift() adds to the front; shift() removes from the front</div>
+                </div>
+            </div>
+
+            <pre><code><span class="comment">// Stack behavior: last order added is the first one handled</span>
+<span class="keyword">let</span> <span class="var">orderStack</span> = [];
+<span class="var">orderStack</span>.<span class="func">push</span>(<span class="string">"Order 1"</span>);
+<span class="var">orderStack</span>.<span class="func">push</span>(<span class="string">"Order 2"</span>);
+<span class="keyword">let</span> <span class="var">nextToHandle</span> = <span class="var">orderStack</span>.<span class="func">pop</span>(); <span class="comment">// "Order 2"</span>
+
+<span class="comment">// Queue behavior: first order added is the first one handled</span>
+<span class="keyword">let</span> <span class="var">orderQueue</span> = [];
+<span class="var">orderQueue</span>.<span class="func">unshift</span>(<span class="string">"Order 1"</span>);
+<span class="var">orderQueue</span>.<span class="func">unshift</span>(<span class="string">"Order 2"</span>);
+<span class="keyword">let</span> <span class="var">nextInLine</span> = <span class="var">orderQueue</span>.<span class="func">shift</span>(); <span class="comment">// "Order 1"</span></code></pre>
+
+            <h3>Additional Array Methods at a Glance</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>push(value)</code></td><td>Adds to the end of the array</td></tr>
+                    <tr><td><code>pop()</code></td><td>Removes and returns the last element</td></tr>
+                    <tr><td><code>shift()</code></td><td>Removes and returns the first element</td></tr>
+                    <tr><td><code>unshift(value)</code></td><td>Adds to the beginning of the array</td></tr>
+                    <tr><td><code>concat(array2)</code></td><td>Joins two arrays into a new array</td></tr>
+                    <tr><td><code>join(separator)</code></td><td>Combines elements into a single string</td></tr>
+                </tbody>
+            </table>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-math">🧮 Exploring the Math Object</h2>
+
+            <p>The <strong>Math object</strong> is a built-in JavaScript object for performing calculations and storing mathematical constants. Unlike most objects, it never needs to be created with <code>new</code>; its properties and methods are called directly on <code>Math</code>.</p>
+
+            <h3>Common Math Methods</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>Math.round(x)</code></td><td>Rounds to the nearest whole number</td></tr>
+                    <tr><td><code>Math.floor(x)</code></td><td>Rounds down to the nearest whole number</td></tr>
+                    <tr><td><code>Math.ceil(x)</code></td><td>Rounds up to the nearest whole number</td></tr>
+                    <tr><td><code>Math.abs(x)</code></td><td>Returns the absolute value</td></tr>
+                    <tr><td><code>Math.pow(base, exp)</code></td><td>Raises a base value to a power</td></tr>
+                    <tr><td><code>Math.sqrt(x)</code></td><td>Returns the square root</td></tr>
+                    <tr><td><code>Math.max(...values)</code></td><td>Returns the largest of the given values</td></tr>
+                    <tr><td><code>Math.min(...values)</code></td><td>Returns the smallest of the given values</td></tr>
+                </tbody>
+            </table>
+
+            <p>The Math object also provides standard trigonometric functions, such as <code>Math.sin()</code>, <code>Math.cos()</code>, and <code>Math.tan()</code>, along with the constant <code>Math.PI</code>.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">write</span>(<span class="var">Math</span>.<span class="func">round</span>(<span class="num">6.5</span>));  <span class="comment">// 7</span>
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">Math</span>.<span class="var">PI</span>);         <span class="comment">// 3.141592653589793</span></code></pre>
+
+            <h3>Applying a Math Method to an Array</h3>
+            <p><code>Math.max()</code> and <code>Math.min()</code> normally accept individual values, not an array. Two techniques adapt an entire array into individual arguments: the <code>apply()</code> method and the more modern <strong>spread operator</strong> (three dots, <code>...</code>), which expands an array's elements into a comma-separated argument list.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">dailySales</span> = [<span class="num">120</span>, <span class="num">340</span>, <span class="num">95</span>, <span class="num">410</span>];
+
+<span class="comment">// Using apply()</span>
+<span class="keyword">let</span> <span class="var">highestApply</span> = <span class="var">Math</span>.<span class="func">max</span>.<span class="func">apply</span>(<span class="keyword">null</span>, <span class="var">dailySales</span>);
+
+<span class="comment">// Using the spread operator (more common in modern code)</span>
+<span class="keyword">let</span> <span class="var">highestSpread</span> = <span class="var">Math</span>.<span class="func">max</span>(...<span class="var">dailySales</span>);</code></pre>
+
+            <p>The spread operator also concatenates arrays and splits a string into an array of its individual characters.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">morningItems</span> = [<span class="string">"Loaf"</span>, <span class="string">"Bagel"</span>];
+<span class="keyword">let</span> <span class="var">afternoonItems</span> = [<span class="string">"Roll"</span>, <span class="string">"Muffin"</span>];
+<span class="keyword">let</span> <span class="var">allItems</span> = [...<span class="var">morningItems</span>, ...<span class="var">afternoonItems</span>];
+
+<span class="keyword">let</span> <span class="var">letters</span> = [...<span class="string">"Bakery"</span>]; <span class="comment">// ["B", "a", "k", "e", "r", "y"]</span></code></pre>
+
+            <div class="warning-box">
+                The spread operator is not supported in some older browsers. Confirm the target audience's browser support before relying on it in production code.
+            </div>
+
+            <h3>Random Numbers and Random Sorting</h3>
+            <p><code>Math.random()</code> returns a decimal number between 0 (inclusive) and 1 (exclusive). Combined with <code>Math.floor()</code>, it produces a random whole number within any desired range.</p>
+
+            <pre><code><span class="comment">// Random integer between 1 and 6, inclusive (a die roll)</span>
+<span class="keyword">let</span> <span class="var">roll</span> = <span class="var">Math</span>.<span class="func">floor</span>(<span class="var">Math</span>.<span class="func">random</span>() * <span class="num">6</span>) + <span class="num">1</span>;</code></pre>
+
+            <p>Passing a compare function to <code>sort()</code> that returns a random positive or negative value shuffles an array into a random order.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">menuItems</span> = [<span class="string">"Loaf"</span>, <span class="string">"Bagel"</span>, <span class="string">"Roll"</span>, <span class="string">"Muffin"</span>];
+
+<span class="var">menuItems</span>.<span class="func">sort</span>(<span class="keyword">function</span>() {
+  <span class="keyword">return</span> <span class="var">Math</span>.<span class="func">random</span>() - <span class="num">0.5</span>;
+});</code></pre>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-date">📅 Exploring the Date Object</h2>
+
+            <p>The <strong>Date object</strong> stores a specific date and time. Internally, JavaScript represents every date as the number of milliseconds elapsed since January 1, 1970.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Creating a Date</h4>
+                <pre><code><span class="keyword">new</span> <span class="func">Date</span>();                                  <span class="comment">// the current date and time</span>
+<span class="keyword">new</span> <span class="func">Date</span>(<span class="var">year</span>, <span class="var">month</span>, <span class="var">day</span>);                  <span class="comment">// month is zero-based (0 = January)</span>
+<span class="keyword">new</span> <span class="func">Date</span>(<span class="var">year</span>, <span class="var">month</span>, <span class="var">day</span>, <span class="var">hours</span>, <span class="var">minutes</span>, <span class="var">seconds</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">openingDay</span> = <span class="keyword">new</span> <span class="func">Date</span>(<span class="num">2026</span>, <span class="num">2</span>, <span class="num">15</span>); <span class="comment">// March 15, 2026 (month 2 = March)</span></code></pre>
+
+            <h3>Extracting Information from a Date</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Returns</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>getFullYear()</code></td><td>Four-digit year</td></tr>
+                    <tr><td><code>getMonth()</code></td><td>Month, zero-based (0 to 11)</td></tr>
+                    <tr><td><code>getDate()</code></td><td>Day of the month (1 to 31)</td></tr>
+                    <tr><td><code>getDay()</code></td><td>Day of the week, zero-based (0 = Sunday)</td></tr>
+                    <tr><td><code>getHours()</code> / <code>getMinutes()</code> / <code>getSeconds()</code></td><td>Time components based on the local system clock</td></tr>
+                </tbody>
+            </table>
+
+            <p>Equivalent UTC methods, such as <code>getUTCFullYear()</code> and <code>getUTCHours()</code>, return the same information based on Universal Time Coordinated rather than the user's local time zone.</p>
+
+            <p>Because dates are stored as numbers, the interval between two dates can be found through simple subtraction, producing a difference expressed in milliseconds.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderDate</span> = <span class="keyword">new</span> <span class="func">Date</span>(<span class="num">2026</span>, <span class="num">6</span>, <span class="num">1</span>);
+<span class="keyword">let</span> <span class="var">today</span> = <span class="keyword">new</span> <span class="func">Date</span>();
+
+<span class="keyword">let</span> <span class="var">millisecondsElapsed</span> = <span class="var">today</span> - <span class="var">orderDate</span>;
+<span class="keyword">let</span> <span class="var">daysElapsed</span> = <span class="var">Math</span>.<span class="func">floor</span>(<span class="var">millisecondsElapsed</span> / (<span class="num">1000</span> * <span class="num">60</span> * <span class="num">60</span> * <span class="num">24</span>));</code></pre>
+
+            <h3>Setting Date and Time Values</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td><code>setFullYear(year)</code></td><td>Changes the year of an existing Date object</td></tr>
+                    <tr><td><code>setMonth(month)</code></td><td>Changes the month</td></tr>
+                    <tr><td><code>setDate(day)</code></td><td>Changes the day of the month</td></tr>
+                    <tr><td><code>setHours(hours)</code></td><td>Changes the hour</td></tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">let</span> <span class="var">reminderDate</span> = <span class="keyword">new</span> <span class="func">Date</span>();
+<span class="var">reminderDate</span>.<span class="func">setFullYear</span>(<span class="num">2027</span>);
+<span class="var">reminderDate</span>.<span class="func">setHours</span>(<span class="num">9</span>);</code></pre>
+
+            <h3>Formatting Dates for an International Audience</h3>
+            <p>The <code>toLocaleDateString()</code>, <code>toLocaleTimeString()</code>, and <code>toLocaleString()</code> methods format a date according to regional conventions, an important consideration for any application with an international user base.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">today</span> = <span class="keyword">new</span> <span class="func">Date</span>();
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">today</span>.<span class="func">toLocaleDateString</span>(<span class="string">"en-US"</span>)); <span class="comment">// e.g., "7/8/2026"</span></code></pre>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-templates">🧵 Exploring Template Literals</h2>
+
+            <h3>What Is a Template Literal?</h3>
+            <p>A <strong>template literal</strong> is a string enclosed in backtick characters rather than quotation marks. Template literals offer several advantages over ordinary strings:</p>
+
+            <ul>
+                <li>They can span multiple lines without using the <code>+</code> operator</li>
+                <li>Single and double quote characters can be included directly, with no escaping needed</li>
+                <li>Whitespace, including line breaks, is preserved exactly as written</li>
+            </ul>
+
+            <pre><code><span class="keyword">let</span> <span class="var">receipt</span> = <span class="string">`Thank you for your order!
+Please pick it up after 2pm.
+"Fresh baked, every day."`</span>;</code></pre>
+
+            <h3>Adding Placeholders</h3>
+            <p>A <strong>placeholder</strong>, written as <code>${expression}</code>, inserts the value of a variable or expression directly into a template literal, evaluated automatically when the literal is created.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">itemName</span> = <span class="string">"Sourdough Loaf"</span>;
+<span class="keyword">let</span> <span class="var">price</span> = <span class="num">6.5</span>;
+<span class="keyword">let</span> <span class="var">quantity</span> = <span class="num">3</span>;
+
+<span class="keyword">let</span> <span class="var">summary</span> = <span class="string">`Order: ${quantity} x ${itemName} = $${(price * quantity).toFixed(2)}`</span>;
+<span class="comment">// "Order: 3 x Sourdough Loaf = $19.50"</span></code></pre>
+
+            <h3>Tagging a Template Literal</h3>
+            <p>When placeholders are used, JavaScript internally splits the literal into an array of the fixed text pieces plus a separate set of the placeholder values, called <strong>substitutions</strong>. A <strong>tagged template literal</strong> passes both of these to a function placed directly before the template literal, letting that function inspect or modify the text before it is used.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Tagging a Template Literal</h4>
+                <pre><code><span class="keyword">function</span> <span class="func">tagFunction</span>(<span class="var">textPieces</span>, ...<span class="var">substitutions</span>) {
+  <span class="comment">// build and return a custom string</span>
+}
+
+<span class="keyword">let</span> <span class="var">result</span> = <span class="func">tagFunction</span><span class="string">`some text ${value1} more text ${value2}`</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">highlightValues</span>(<span class="var">textPieces</span>, ...<span class="var">substitutions</span>) {
+  <span class="keyword">let</span> <span class="var">result</span> = <span class="string">""</span>;
+  <span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">substitutions</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+    <span class="var">result</span> += <span class="var">textPieces</span>[<span class="var">i</span>] + <span class="string">"["</span> + <span class="var">substitutions</span>[<span class="var">i</span>] + <span class="string">"]"</span>;
+  }
+  <span class="var">result</span> += <span class="var">textPieces</span>[<span class="var">textPieces</span>.<span class="var">length</span> - <span class="num">1</span>];
+  <span class="keyword">return</span> <span class="var">result</span>;
+}
+
+<span class="keyword">let</span> <span class="var">itemName</span> = <span class="string">"Sourdough Loaf"</span>;
+<span class="keyword">let</span> <span class="var">price</span> = <span class="num">6.5</span>;
+
+<span class="keyword">let</span> <span class="var">highlighted</span> = <span class="func">highlightValues</span><span class="string">`Item: ${itemName}, Price: ${price}`</span>;
+<span class="comment">// "Item: [Sourdough Loaf], Price: [6.5]"</span></code></pre>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 7 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>File API / files collection</td>
+                            <td>Accesses user-selected files through an input element</td>
+                        </tr>
+                        <tr>
+                            <td>FileReader / readAsText()</td>
+                            <td>Reads a file's contents asynchronously via the load event</td>
+                        </tr>
+                        <tr>
+                            <td>String immutability</td>
+                            <td>String methods return new strings; originals never change</td>
+                        </tr>
+                        <tr>
+                            <td>slice / substring / substr</td>
+                            <td>Extract characters using different parameter rules</td>
+                        </tr>
+                        <tr>
+                            <td>Regex anchors</td>
+                            <td><code>^</code> start of string, <code>$</code> end of string</td>
+                        </tr>
+                        <tr>
+                            <td>Regex flags</td>
+                            <td><code>g</code> global, <code>i</code> case-insensitive</td>
+                        </tr>
+                        <tr>
+                            <td>test() / search() / replace()</td>
+                            <td>Core methods for using regular expressions in code</td>
+                        </tr>
+                        <tr>
+                            <td>Compare function</td>
+                            <td>Needed to sort() numbers or objects in a meaningful order</td>
+                        </tr>
+                        <tr>
+                            <td>slice() vs. splice()</td>
+                            <td>Non-destructive extraction vs. in-place modification</td>
+                        </tr>
+                        <tr>
+                            <td>Stack (LIFO) / Queue (FIFO)</td>
+                            <td>push/pop for stacks; unshift/shift for queues</td>
+                        </tr>
+                        <tr>
+                            <td>Math object</td>
+                            <td>Used directly, without creating an instance</td>
+                        </tr>
+                        <tr>
+                            <td>Spread operator (...)</td>
+                            <td>Expands array elements into individual arguments</td>
+                        </tr>
+                        <tr>
+                            <td>Date object</td>
+                            <td>Stored internally as milliseconds since 1970</td>
+                        </tr>
+                        <tr>
+                            <td>Template literal</td>
+                            <td>Backtick strings supporting ${placeholders} and multiline text</td>
+                        </tr>
+                        <tr>
+                            <td>Tagged template literal</td>
+                            <td>A function that processes the literal's text and substitutions</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 7: Manipulating Data in Strings, Arrays, and Other Objects &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>

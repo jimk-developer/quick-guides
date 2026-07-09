@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Guide 6: Enhancing and Validating Forms</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #F59E0B;
+            --primary-dark: #B45309;
+            --primary-light: #FDE68A;
+            --accent: #3B82F6;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #1C1917;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #292524;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #F59E0B 0%, #B45309 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.55rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        /* Navigation Pills */
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(245, 158, 11, 0.2);
+            color: #FDE68A;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .nav-pill:hover {
+            background: rgba(245, 158, 11, 0.4);
+            color: white;
+        }
+
+        /* Main Card */
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        /* Intro Banner */
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #292524 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: var(--bg-dark);
+            font-family: 'Merriweather', serif;
+            font-size: 1.7rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #FDE68A;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #D6D3D1;
+            font-size: 1rem;
+            margin-bottom: 0;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul, ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li, ol li {
+            margin-bottom: 8px;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F5F5F4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D6D3D1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        /* Syntax highlighting classes */
+        pre .tag     { color: #569CD6; }
+        pre .attr    { color: #9CDCFE; }
+        pre .string  { color: #CE9178; }
+        pre .comment { color: #6A9955; font-style: italic; }
+        pre .text    { color: #D4D4D4; }
+        pre .keyword { color: #C586C0; }
+        pre .func    { color: #DCDCAA; }
+        pre .num     { color: #B5CEA8; }
+        pre .punct   { color: #D4D4D4; }
+        pre .var     { color: #9CDCFE; }
+        pre .regex   { color: #D16969; }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th, td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover { background: #FAFAF9; }
+        tr:last-child td { border-bottom: none; }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #1C1917;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #FDE68A;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #292524;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #44403C;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #44403C;
+        }
+
+        .quick-ref tr:hover { background: #3C3836; }
+
+        .quick-ref code {
+            background: #1C1917;
+            color: #FCD34D;
+        }
+
+        /* Comparison grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #FAFAF9;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good  { border-left: 4px solid var(--success); }
+        .comparison-item.caution { border-left: 4px solid var(--warning); }
+
+        /* Form mockup */
+        .form-mock {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 22px 0;
+        }
+
+        .form-mock .form-row {
+            margin-bottom: 14px;
+        }
+
+        .form-mock label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #57534E;
+            margin-bottom: 5px;
+        }
+
+        .form-mock .field-mock {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.88rem;
+            color: #78716C;
+        }
+
+        .form-mock .field-mock.invalid {
+            border-color: var(--danger);
+            background: #FEF2F2;
+            color: var(--danger);
+        }
+
+        .form-mock .error-msg {
+            color: var(--danger);
+            font-size: 0.78rem;
+            margin-top: 4px;
+        }
+
+        .form-mock .field-mock.valid {
+            border-color: var(--success);
+        }
+
+        /* Hierarchy diagram */
+        .hierarchy-diagram {
+            background: #FAFAF9;
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 25px;
+            margin: 25px 0;
+            text-align: center;
+        }
+
+        .hierarchy-level {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .hierarchy-node {
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 10px 16px;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.82rem;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .hierarchy-node.root {
+            background: var(--bg-dark);
+            color: #FDE68A;
+            border-color: var(--bg-dark);
+        }
+
+        .hierarchy-connector {
+            color: #A8A29E;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        /* Keyword Grid */
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F5F5F4;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 680px) {
+            main { padding: 25px 20px; }
+            .intro-banner { flex-direction: column; gap: 15px; }
+            .comparison { grid-template-columns: 1fr; }
+            h2 { font-size: 1.45rem; }
+            .hierarchy-level { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Guide 6: Enhancing and Validating Forms</h1>
+        <p>Form Elements, Selection Lists, Option Buttons, Formatting, Events, and Validation</p>
+        <nav class="nav-pills">
+            <a href="#section-form-elements" class="nav-pill">Form Elements</a>
+            <a href="#section-selection-lists" class="nav-pill">Selection Lists</a>
+            <a href="#section-option-buttons" class="nav-pill">Option Buttons</a>
+            <a href="#section-formatting" class="nav-pill">Formatting</a>
+            <a href="#section-form-events" class="nav-pill">Form Events</a>
+            <a href="#section-hidden-submit" class="nav-pill">Hidden Fields &amp; Submit</a>
+            <a href="#section-validation" class="nav-pill">Validation</a>
+            <a href="#section-regex" class="nav-pill">Regular Expressions</a>
+            <a href="#section-custom-validation" class="nav-pill">Custom Checks</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Intro Banner -->
+            <div class="intro-banner">
+                <div class="badge">✓</div>
+                <div>
+                    <h2>Enhancing and Validating Forms</h2>
+                    <p>Web forms are the primary way users send information into a page. JavaScript can read values from every type of form control, format those values for display, respond the moment a user changes a field, and confirm that submitted data is actually usable before it is sent anywhere. This guide covers referencing form elements, extracting values, formatting output, and validating data with both built-in browser tools and custom JavaScript logic.</p>
+                </div>
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-form-elements">📝 Exploring Forms and Form Elements</h2>
+
+            <h3>The Forms Collection</h3>
+            <p>Every <code>&lt;form&gt;</code> element on a page is automatically added to the <code>document.forms</code> HTML collection. A specific form can be referenced by its position in that collection or, more reliably, by its <code>id</code> attribute.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Referencing a Form</h4>
+                <pre><code><span class="comment">// By position in the forms collection</span>
+<span class="var">document</span>.<span class="var">forms</span>[<span class="num">0</span>];
+
+<span class="comment">// By id (preferred)</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>);</code></pre>
+            </div>
+
+            <h3>Working with Form Elements</h3>
+            <p>A form and its controls are organized into a hierarchy: the <code>document</code> contains the <code>form</code>, the <code>form</code> contains its <code>elements</code> collection, and each individual control belongs to that collection.</p>
+
+            <div class="hierarchy-diagram">
+                <div class="hierarchy-level">
+                    <div class="hierarchy-node root">document</div>
+                </div>
+                <div class="hierarchy-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="hierarchy-level">
+                    <div class="hierarchy-node">orderForm</div>
+                </div>
+                <div class="hierarchy-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="hierarchy-level">
+                    <div class="hierarchy-node">elements["quantity"]</div>
+                    <div class="hierarchy-node">elements["crustType"]</div>
+                </div>
+            </div>
+
+            <pre><code><span class="comment">// Referencing a form element through the hierarchy</span>
+<span class="keyword">let</span> <span class="var">orderForm</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>);
+<span class="keyword">let</span> <span class="var">quantityField</span> = <span class="var">orderForm</span>.<span class="var">elements</span>[<span class="string">"quantity"</span>];
+
+<span class="comment">// A shortcut using the field's own id directly</span>
+<span class="keyword">let</span> <span class="var">quantityField2</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"quantity"</span>);</code></pre>
+
+            <h3>Properties and Methods of input Elements</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property / Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>value</code></td>
+                        <td>The current text or numeric content entered into the control</td>
+                    </tr>
+                    <tr>
+                        <td><code>checked</code></td>
+                        <td>Boolean reflecting whether a checkbox or option button is selected</td>
+                    </tr>
+                    <tr>
+                        <td><code>disabled</code></td>
+                        <td>Boolean controlling whether the control accepts user interaction</td>
+                    </tr>
+                    <tr>
+                        <td><code>focus()</code></td>
+                        <td>Moves the browser's input focus to this control</td>
+                    </tr>
+                    <tr>
+                        <td><code>blur()</code></td>
+                        <td>Removes input focus from this control</td>
+                    </tr>
+                    <tr>
+                        <td><code>select()</code></td>
+                        <td>Highlights (selects) all text currently inside the control</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Navigating Between Controls with focus() and blur()</h3>
+            <p><strong>Focus</strong> describes a form control's readiness for data entry, typically because the user has clicked into it or tabbed to it. Calling <code>focus()</code> on a control moves the cursor there programmatically; calling <code>blur()</code> removes focus, leaving no control active.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"text"</span> <span class="attr">id</span>=<span class="string">"customerName"</span><span class="tag">&gt;</span>
+
+<span class="comment">// Automatically place the cursor in the name field when the page loads</span>
+<span class="var">window</span>.<span class="func">addEventListener</span>(<span class="string">"load"</span>, <span class="keyword">function</span>() {
+  <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"customerName"</span>).<span class="func">focus</span>();
+});</code></pre>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-selection-lists">📋 Working with Selection Lists</h2>
+
+            <p>A selection list (the <code>&lt;select&gt;</code> element) differs from a text input because its value comes from choosing one of several predefined <code>&lt;option&gt;</code> elements rather than typing free text.</p>
+
+            <h3>Retrieving the Selected Value</h3>
+            <p>The first step is locating which option was chosen using the <code>selectedIndex</code> property, which returns the numeric position of the selected option within the list's options collection.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Reading a Selection List Value</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">listElement</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"listId"</span>);
+<span class="keyword">let</span> <span class="var">chosenIndex</span> = <span class="var">listElement</span>.<span class="var">selectedIndex</span>;
+<span class="keyword">let</span> <span class="var">chosenValue</span> = <span class="var">listElement</span>.<span class="var">options</span>[<span class="var">chosenIndex</span>].<span class="var">value</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;select</span> <span class="attr">id</span>=<span class="string">"crustType"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="string">"thin"</span><span class="tag">&gt;</span>Thin Crust<span class="tag">&lt;/option&gt;</span>
+  <span class="tag">&lt;option</span> <span class="attr">value</span>=<span class="string">"stuffed"</span><span class="tag">&gt;</span>Stuffed Crust<span class="tag">&lt;/option&gt;</span>
+<span class="tag">&lt;/select&gt;</span>
+
+<span class="comment">// JavaScript</span>
+<span class="keyword">let</span> <span class="var">crustList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"crustType"</span>);
+<span class="keyword">let</span> <span class="var">selectedCrust</span> = <span class="var">crustList</span>.<span class="var">options</span>[<span class="var">crustList</span>.<span class="var">selectedIndex</span>].<span class="var">value</span>;</code></pre>
+
+            <h3>Using Selection Values in a Calculation</h3>
+            <pre><code><span class="keyword">function</span> <span class="func">calculateCrustSurcharge</span>() {
+  <span class="keyword">let</span> <span class="var">crustList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"crustType"</span>);
+  <span class="keyword">let</span> <span class="var">selectedCrust</span> = <span class="var">crustList</span>.<span class="var">options</span>[<span class="var">crustList</span>.<span class="var">selectedIndex</span>].<span class="var">value</span>;
+
+  <span class="keyword">if</span> (<span class="var">selectedCrust</span> === <span class="string">"stuffed"</span>) {
+    <span class="keyword">return</span> <span class="num">2.5</span>;
+  }
+  <span class="keyword">return</span> <span class="num">0</span>;
+}</code></pre>
+
+            <h3>Multiple-Selection Lists</h3>
+            <p>When a selection list allows more than one chosen option, a <code>for</code> loop checking each option's <code>selected</code> property is needed to gather every chosen value, since <code>selectedIndex</code> only reports a single selection.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">toppingsList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"toppings"</span>);
+<span class="keyword">let</span> <span class="var">chosenToppings</span> = [];
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">toppingsList</span>.<span class="var">options</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">if</span> (<span class="var">toppingsList</span>.<span class="var">options</span>[<span class="var">i</span>].<span class="var">selected</span>) {
+    <span class="var">chosenToppings</span>.<span class="func">push</span>(<span class="var">toppingsList</span>.<span class="var">options</span>[<span class="var">i</span>].<span class="var">value</span>);
+  }
+}</code></pre>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-option-buttons">🔘 Working with Option Buttons</h2>
+
+            <p>Option buttons (radio buttons) sharing the same <code>name</code> attribute form a single collection in JavaScript. Only one button in that collection can be checked at a time.</p>
+
+            <h3>Locating the Checked Option</h3>
+            <p>Two common approaches identify which option button in a group is currently checked: looping through the collection and testing each button's <code>checked</code> property, or using <code>querySelector()</code> with a CSS attribute selector to retrieve the checked one directly.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: querySelector() with an Attribute Selector</h4>
+                <pre><code><span class="var">document</span>.<span class="func">querySelector</span>(<span class="string">'input[name="groupName"]:checked'</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"radio"</span> <span class="attr">name</span>=<span class="string">"paymentMethod"</span> <span class="attr">value</span>=<span class="string">"card"</span><span class="tag">&gt;</span> Card
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"radio"</span> <span class="attr">name</span>=<span class="string">"paymentMethod"</span> <span class="attr">value</span>=<span class="string">"cash"</span><span class="tag">&gt;</span> Cash
+
+<span class="comment">// JavaScript: directly retrieve the checked button</span>
+<span class="keyword">let</span> <span class="var">checkedButton</span> = <span class="var">document</span>.<span class="func">querySelector</span>(<span class="string">'input[name="paymentMethod"]:checked'</span>);
+<span class="keyword">let</span> <span class="var">paymentValue</span> = <span class="var">checkedButton</span>.<span class="var">value</span>;</code></pre>
+
+            <pre><code><span class="comment">// Equivalent for loop approach</span>
+<span class="keyword">let</span> <span class="var">buttons</span> = <span class="var">document</span>.<span class="func">getElementsByName</span>(<span class="string">"paymentMethod"</span>);
+<span class="keyword">let</span> <span class="var">paymentValue</span> = <span class="string">""</span>;
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">buttons</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="keyword">if</span> (<span class="var">buttons</span>[<span class="var">i</span>].<span class="var">checked</span>) {
+    <span class="var">paymentValue</span> = <span class="var">buttons</span>[<span class="var">i</span>].<span class="var">value</span>;
+  }
+}</code></pre>
+
+            <h3>Accessing the Option Label</h3>
+            <p>An option button's visible text is usually wrapped in a <code>&lt;label&gt;</code> element rather than stored on the input itself. The label text can be retrieved through the input's <code>labels</code> node list, or by using <code>querySelector()</code> to target the label directly.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"radio"</span> <span class="attr">id</span>=<span class="string">"payCard"</span> <span class="attr">name</span>=<span class="string">"paymentMethod"</span> <span class="attr">value</span>=<span class="string">"card"</span><span class="tag">&gt;</span>
+<span class="tag">&lt;label</span> <span class="attr">for</span>=<span class="string">"payCard"</span><span class="tag">&gt;</span>Credit or Debit Card<span class="tag">&lt;/label&gt;</span>
+
+<span class="comment">// JavaScript: retrieve the label text via the labels node list</span>
+<span class="keyword">let</span> <span class="var">cardInput</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"payCard"</span>);
+<span class="keyword">let</span> <span class="var">labelText</span> = <span class="var">cardInput</span>.<span class="var">labels</span>[<span class="num">0</span>].<span class="var">textContent</span>;</code></pre>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-formatting">💲 Formatting Data Values in a Form</h2>
+
+            <h3>The toFixed() Method</h3>
+            <p>The <code>toFixed()</code> method formats a number as a text string with a specified number of decimal places, rounding the final digit rather than simply cutting it off.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: toFixed()</h4>
+                <pre><code><span class="var">numberValue</span>.<span class="func">toFixed</span>(<span class="var">decimalPlaces</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderTotal</span> = <span class="num">42.567</span>;
+<span class="var">document</span>.<span class="func">write</span>(<span class="var">orderTotal</span>.<span class="func">toFixed</span>(<span class="num">2</span>)); <span class="comment">// "42.57" (rounded, not truncated)</span></code></pre>
+
+            <h3>Formatting with toLocaleString()</h3>
+            <p>The <code>toLocaleString()</code> method formats a number according to regional conventions, including options for displaying it as currency.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: toLocaleString()</h4>
+                <pre><code><span class="var">numberValue</span>.<span class="func">toLocaleString</span>(<span class="string">"localeCode"</span>, { <span class="var">options</span> });</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">orderTotal</span> = <span class="num">42.5</span>;
+
+<span class="comment">// Format as U.S. currency</span>
+<span class="keyword">let</span> <span class="var">formatted</span> = <span class="var">orderTotal</span>.<span class="func">toLocaleString</span>(<span class="string">"en-US"</span>, {
+  <span class="var">style</span>: <span class="string">"currency"</span>,
+  <span class="var">currency</span>: <span class="string">"USD"</span>
+});
+<span class="comment">// formatted is "$42.50"</span></code></pre>
+
+            <div class="tip-box">
+                When building a site for an international audience, consider supporting locale-aware number and currency formatting, avoiding text baked into images, keeping layouts flexible for varying text lengths, and providing currency conversion where relevant.
+            </div>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-form-events">⚡ Responding to Form Events</h2>
+
+            <h3>onchange vs. oninput</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Event</th>
+                        <th>Fires When</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>change</code></td>
+                        <td>The control's value is modified <em>and</em> it then loses focus (or immediately for checkboxes, radio buttons, and select lists)</td>
+                    </tr>
+                    <tr>
+                        <td><code>input</code></td>
+                        <td>The control's value changes immediately, on every keystroke, without waiting for focus to be lost</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="comment">&lt;!-- Recalculates only after the user leaves the field --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"number"</span> <span class="attr">id</span>=<span class="string">"quantity"</span> <span class="attr">onchange</span>=<span class="string">"updateTotal()"</span><span class="tag">&gt;</span>
+
+<span class="comment">&lt;!-- Recalculates live, as each character is typed --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"number"</span> <span class="attr">id</span>=<span class="string">"quantity"</span> <span class="attr">oninput</span>=<span class="string">"updateTotal()"</span><span class="tag">&gt;</span></code></pre>
+
+            <h3>Attaching Listeners to Multiple Elements with a Loop</h3>
+            <p>A <code>for</code> loop can attach the same event listener to every relevant form element at once, ensuring any field the user changes automatically triggers an update.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">formInputs</span> = <span class="var">document</span>.<span class="func">querySelectorAll</span>(<span class="string">"#orderForm input, #orderForm select"</span>);
+
+<span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="num">0</span>; <span class="var">i</span> < <span class="var">formInputs</span>.<span class="var">length</span>; <span class="var">i</span>++) {
+  <span class="var">formInputs</span>[<span class="var">i</span>].<span class="func">addEventListener</span>(<span class="string">"change"</span>, <span class="func">updateTotal</span>);
+}</code></pre>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-hidden-submit">🔒 Hidden Fields and Form Submission</h2>
+
+            <h3>Working with Hidden Fields</h3>
+            <p>A hidden input element stores a value that is submitted along with the rest of the form but never displayed to the user, often used to pass along a calculated total, an internal identifier, or a value selected through other controls.</p>
+
+            <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
+<span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"hidden"</span> <span class="attr">id</span>=<span class="string">"calculatedTotal"</span> <span class="attr">name</span>=<span class="string">"calculatedTotal"</span><span class="tag">&gt;</span>
+
+<span class="comment">// JavaScript: store a calculated value before the form submits</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"calculatedTotal"</span>).<span class="var">value</span> = <span class="var">orderTotal</span>.<span class="func">toFixed</span>(<span class="num">2</span>);</code></pre>
+
+            <h3>Exploring Form Submission</h3>
+            <p>Clicking a submit button triggers a sequence: the browser checks every field's validity, and if no invalid data is found, a <code>submit</code> event fires and a request is sent to the server (or other recipient) containing a <strong>query string</strong>: a text string of field names and values extracted from the form.</p>
+
+            <h4>The submit() Method</h4>
+            <p>Calling the <code>submit()</code> method submits the form's data programmatically, bypassing both validation and the <code>submit</code> event entirely.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">submit</span>();</code></pre>
+
+            <h4>The reset() Method</h4>
+            <p>Calling the <code>reset()</code> method restores every form control to its original default value, the same result as a user clicking a reset button.</p>
+
+            <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">reset</span>();</code></pre>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-validation">✅ Validating Form Data with JavaScript</h2>
+
+            <h3>Client-Side vs. Server-Side Validation</h3>
+            <p><strong>Validation</strong> is the process of checking a form for invalid data before it is used. <strong>Client-side validation</strong> happens on the user's own computer, typically catching problems instantly. <strong>Server-side validation</strong> happens on the web server, providing a final, more secure check that cannot be bypassed by disabling JavaScript in the browser.</p>
+
+            <h3>Browser-Based (Native) Validation</h3>
+            <p><strong>Browser-based validation</strong> (also called <strong>native validation</strong>) relies on HTML attributes, such as <code>required</code>, <code>min</code>, <code>max</code>, and <code>pattern</code>, combined with CSS rules that visually flag invalid fields, typically through the <code>:invalid</code> pseudo-class.</p>
+
+            <div class="form-mock">
+                <div class="form-row">
+                    <label>Email Address (required)</label>
+                    <div class="field-mock invalid">notanemail</div>
+                    <div class="error-msg">Please include an '@' in the email address.</div>
+                </div>
+                <div class="form-row">
+                    <label>Quantity (min 1, max 50)</label>
+                    <div class="field-mock valid">12</div>
+                </div>
+            </div>
+
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ Strengths of Native Validation</h4>
+                    <ul>
+                        <li>No JavaScript required to enable basic checks</li>
+                        <li>Browser displays built-in error messages automatically</li>
+                    </ul>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ Limitations of Native Validation</h4>
+                    <ul>
+                        <li>Error messages are generic and not easily customized</li>
+                        <li>Each test applies to a single field; cannot validate calculated or combined values</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>The Constraint Validation API</h3>
+            <p>The <strong>Constraint Validation API</strong> is the collective term for the form validation properties and methods built directly into JavaScript, used to check and respond to field validity beyond what native HTML attributes alone provide.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property / Method</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>checkValidity()</code></td>
+                        <td>Tests a field against its constraints; returns true or false, and fires an <strong>invalid event</strong> if the field fails</td>
+                    </tr>
+                    <tr>
+                        <td><code>reportValidity()</code></td>
+                        <td>Like checkValidity(), but also displays the browser's default error message</td>
+                    </tr>
+                    <tr>
+                        <td><code>validity</code></td>
+                        <td>References the field's ValidityState object</td>
+                    </tr>
+                    <tr>
+                        <td><code>setCustomValidity()</code></td>
+                        <td>Sets a custom error message for an invalid field</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>The ValidityState Object</h3>
+            <p>The <strong>ValidityState object</strong> stores information about exactly why a field's value is considered invalid, exposing several Boolean properties.</p>
+
+            <div class="keyword-grid">
+                <div class="keyword-chip">valueMissing</div>
+                <div class="keyword-chip">typeMismatch</div>
+                <div class="keyword-chip">patternMismatch</div>
+                <div class="keyword-chip">rangeUnderflow</div>
+                <div class="keyword-chip">rangeOverflow</div>
+                <div class="keyword-chip">tooShort</div>
+                <div class="keyword-chip">tooLong</div>
+                <div class="keyword-chip">valid</div>
+            </div>
+
+            <pre><code><span class="keyword">let</span> <span class="var">emailField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"email"</span>);
+
+<span class="keyword">if</span> (<span class="var">emailField</span>.<span class="var">validity</span>.<span class="var">valueMissing</span>) {
+  <span class="var">emailField</span>.<span class="func">setCustomValidity</span>(<span class="string">"Please enter your email address."</span>);
+} <span class="keyword">else</span> <span class="keyword">if</span> (<span class="var">emailField</span>.<span class="var">validity</span>.<span class="var">typeMismatch</span>) {
+  <span class="var">emailField</span>.<span class="func">setCustomValidity</span>(<span class="string">"That doesn't look like a valid email address."</span>);
+} <span class="keyword">else</span> {
+  <span class="var">emailField</span>.<span class="func">setCustomValidity</span>(<span class="string">""</span>); <span class="comment">// clears the custom message when valid</span>
+}</code></pre>
+
+            <h3>Responding to Invalid Data</h3>
+            <p>Custom validation logic can run at two points: immediately as data is entered (using an event handler or listener on the field itself) or only when the entire form is submitted (using a listener on the submit button or the <code>submit</code> event).</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">validateOrderForm</span>(<span class="var">event</span>) {
+  <span class="keyword">let</span> <span class="var">quantityField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"quantity"</span>);
+
+  <span class="keyword">if</span> (!<span class="var">quantityField</span>.<span class="func">checkValidity</span>()) {
+    <span class="var">event</span>.<span class="func">preventDefault</span>(); <span class="comment">// stop the form from submitting</span>
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Please correct the highlighted fields."</span>);
+  }
+}
+
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">addEventListener</span>(<span class="string">"submit"</span>, <span class="func">validateOrderForm</span>);</code></pre>
+
+            <h3>Validating a Selection List</h3>
+            <p>A custom validation function can confirm that a user actually changed a selection list away from a placeholder option, since native validation alone may not catch a list left on its default value.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">validateCrustSelection</span>() {
+  <span class="keyword">let</span> <span class="var">crustList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"crustType"</span>);
+
+  <span class="keyword">if</span> (<span class="var">crustList</span>.<span class="var">value</span> === <span class="string">""</span>) {
+    <span class="var">crustList</span>.<span class="func">setCustomValidity</span>(<span class="string">"Please choose a crust type."</span>);
+  } <span class="keyword">else</span> {
+    <span class="var">crustList</span>.<span class="func">setCustomValidity</span>(<span class="string">""</span>);
+  }
+}</code></pre>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-regex">🔎 Testing Form Fields Against a Regular Expression</h2>
+
+            <p>A <strong>regular expression</strong> is concise code that describes the general pattern and content of characters allowed within a text string, useful for validating formats too specific for built-in HTML attributes alone, such as a phone number or postal code.</p>
+
+            <h3>The test() Method</h3>
+            <div class="syntax-box">
+                <h4>Syntax: Testing Against a Regular Expression</h4>
+                <pre><code><span class="var">regularExpression</span>.<span class="func">test</span>(<span class="var">stringToCheck</span>);</code></pre>
+            </div>
+
+            <pre><code><span class="keyword">function</span> <span class="func">validatePhoneNumber</span>() {
+  <span class="keyword">let</span> <span class="var">phoneField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"phone"</span>);
+  <span class="keyword">let</span> <span class="var">phonePattern</span> = <span class="regex">/^\d{3}-\d{3}-\d{4}$/</span>; <span class="comment">// matches 555-123-4567</span>
+
+  <span class="keyword">if</span> (!<span class="var">phonePattern</span>.<span class="func">test</span>(<span class="var">phoneField</span>.<span class="var">value</span>)) {
+    <span class="var">phoneField</span>.<span class="func">setCustomValidity</span>(<span class="string">"Enter a phone number as 555-123-4567."</span>);
+  } <span class="keyword">else</span> {
+    <span class="var">phoneField</span>.<span class="func">setCustomValidity</span>(<span class="string">""</span>);
+  }
+}</code></pre>
+
+            <h3>Combining Multiple Pattern Tests</h3>
+            <p>An <code>else if</code> chain combined with several regular expressions allows one function to check a field against multiple acceptable formats, or to run several distinct validation rules against different fields in sequence.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">validateZipCode</span>(<span class="var">zipField</span>) {
+  <span class="keyword">let</span> <span class="var">fiveDigit</span> = <span class="regex">/^\d{5}$/</span>;
+  <span class="keyword">let</span> <span class="var">ninedigit</span> = <span class="regex">/^\d{5}-\d{4}$/</span>;
+
+  <span class="keyword">if</span> (<span class="var">fiveDigit</span>.<span class="func">test</span>(<span class="var">zipField</span>.<span class="var">value</span>) || <span class="var">ninedigit</span>.<span class="func">test</span>(<span class="var">zipField</span>.<span class="var">value</span>)) {
+    <span class="var">zipField</span>.<span class="func">setCustomValidity</span>(<span class="string">""</span>);
+  } <span class="keyword">else</span> {
+    <span class="var">zipField</span>.<span class="func">setCustomValidity</span>(<span class="string">"Enter a 5-digit or 9-digit ZIP code."</span>);
+  }
+}</code></pre>
+
+            <!-- ===================== SECTION 9 ===================== -->
+            <h2 id="section-custom-validation">🧮 Creating a Custom Validity Check and Managing Validation</h2>
+
+            <h3>Checksum Algorithms</h3>
+            <p>A <strong>checksum algorithm</strong> tests whether the digits within a numerical ID satisfy a specific mathematical condition, catching typos and invalid entries that a simple format check would miss. The <strong>Luhn algorithm</strong> (also called the <strong>mod 10 algorithm</strong>) is a well-known checksum algorithm commonly used to validate credit card numbers: every other digit, counted from the rightmost digit, is doubled, all resulting digits are summed, and the number is considered valid only if that sum is a multiple of 10.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">passesLuhnCheck</span>(<span class="var">cardNumber</span>) {
+  <span class="keyword">let</span> <span class="var">sum</span> = <span class="num">0</span>;
+  <span class="keyword">let</span> <span class="var">shouldDouble</span> = <span class="keyword">false</span>;
+
+  <span class="keyword">for</span> (<span class="keyword">let</span> <span class="var">i</span> = <span class="var">cardNumber</span>.<span class="var">length</span> - <span class="num">1</span>; <span class="var">i</span> >= <span class="num">0</span>; <span class="var">i</span>--) {
+    <span class="keyword">let</span> <span class="var">digit</span> = <span class="var">Number</span>(<span class="var">cardNumber</span>[<span class="var">i</span>]);
+
+    <span class="keyword">if</span> (<span class="var">shouldDouble</span>) {
+      <span class="var">digit</span> = <span class="var">digit</span> * <span class="num">2</span>;
+      <span class="keyword">if</span> (<span class="var">digit</span> > <span class="num">9</span>) {
+        <span class="var">digit</span> = <span class="var">digit</span> - <span class="num">9</span>;
+      }
+    }
+    <span class="var">sum</span> += <span class="var">digit</span>;
+    <span class="var">shouldDouble</span> = !<span class="var">shouldDouble</span>;
+  }
+  <span class="keyword">return</span> (<span class="var">sum</span> % <span class="num">10</span> === <span class="num">0</span>);
+}</code></pre>
+
+            <h3>Managing the Validation Process</h3>
+            <p>Native browser validation can be intentionally disabled with the <code>novalidate</code> attribute on the form, opening the door to a fully custom validation framework.</p>
+
+            <div class="syntax-box">
+                <h4>Syntax: Disabling Native Validation</h4>
+                <pre><code><span class="tag">&lt;form</span> <span class="attr">id</span>=<span class="string">"paymentForm"</span> <span class="attr">novalidate</span><span class="tag">&gt;</span></code></pre>
+            </div>
+
+            <p>An <strong>event object</strong> is automatically created for every event and can be passed as a parameter to a handling function, exposing details about the event and, importantly, the <code>preventDefault()</code> method, which blocks the browser's normal response to that event (such as actually submitting a form, or showing the browser's default invalid-field message).</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">cardField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"cardNumber"</span>);
+
+<span class="comment">// Replace the browser's default invalid handling with a custom message</span>
+<span class="var">cardField</span>.<span class="func">addEventListener</span>(<span class="string">"invalid"</span>, <span class="keyword">function</span>(<span class="var">event</span>) {
+  <span class="var">event</span>.<span class="func">preventDefault</span>();
+  <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"cardError"</span>).<span class="var">textContent</span> = <span class="string">"This card number doesn't look right. Please double-check it."</span>;
+});
+
+<span class="comment">// Replace native submission handling with a fully custom check</span>
+<span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"paymentForm"</span>).<span class="func">addEventListener</span>(<span class="string">"submit"</span>, <span class="keyword">function</span>(<span class="var">event</span>) {
+  <span class="keyword">if</span> (!<span class="func">passesLuhnCheck</span>(<span class="var">cardField</span>.<span class="var">value</span>)) {
+    <span class="var">event</span>.<span class="func">preventDefault</span>();
+    <span class="var">document</span>.<span class="func">write</span>(<span class="string">"Card number failed validation."</span>);
+  }
+});</code></pre>
+
+            <h3>Best Practices for E-Commerce Web Forms</h3>
+            <ul>
+                <li>Allow guest access to product or catalog information without requiring an account</li>
+                <li>Provide robust, forgiving search tools</li>
+                <li>Keep navigation simple and predictable</li>
+                <li>Advertise discounts and special offers prominently</li>
+                <li>Apply thorough validation tests and security measures to every form</li>
+                <li>Integrate social media where it adds genuine value</li>
+            </ul>
+
+            <!-- ===================== SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Guide 6 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>document.forms</td>
+                            <td>HTML collection of every form on the page</td>
+                        </tr>
+                        <tr>
+                            <td>focus() / blur()</td>
+                            <td>Moves input focus to or away from a control</td>
+                        </tr>
+                        <tr>
+                            <td>selectedIndex</td>
+                            <td>Numeric position of the chosen option in a selection list</td>
+                        </tr>
+                        <tr>
+                            <td>Checked option button</td>
+                            <td>querySelector('input[name="x"]:checked') or a for loop</td>
+                        </tr>
+                        <tr>
+                            <td>toFixed()</td>
+                            <td>Rounds and formats a fixed number of decimal places</td>
+                        </tr>
+                        <tr>
+                            <td>toLocaleString()</td>
+                            <td>Formats numbers and currency per regional conventions</td>
+                        </tr>
+                        <tr>
+                            <td>change vs. input</td>
+                            <td>change fires on blur; input fires on every keystroke</td>
+                        </tr>
+                        <tr>
+                            <td>Hidden field</td>
+                            <td>Stores a value submitted with the form but never shown</td>
+                        </tr>
+                        <tr>
+                            <td>submit() / reset()</td>
+                            <td>Submits or resets a form programmatically</td>
+                        </tr>
+                        <tr>
+                            <td>Native validation</td>
+                            <td>HTML attributes plus CSS :invalid styling</td>
+                        </tr>
+                        <tr>
+                            <td>Constraint Validation API</td>
+                            <td>checkValidity(), validity, setCustomValidity()</td>
+                        </tr>
+                        <tr>
+                            <td>ValidityState object</td>
+                            <td>Boolean properties explaining why a field is invalid</td>
+                        </tr>
+                        <tr>
+                            <td>Regular expression test()</td>
+                            <td>Checks a string against a defined pattern</td>
+                        </tr>
+                        <tr>
+                            <td>Luhn (mod 10) algorithm</td>
+                            <td>Checksum used to validate credit card numbers</td>
+                        </tr>
+                        <tr>
+                            <td>preventDefault()</td>
+                            <td>Blocks the browser's default response to an event</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>JavaScript Quick Guides &bull; Guide 6: Enhancing and Validating Forms &bull; Learning Resource</p>
+        </footer>
+    </div>
+
+</body>
+</html>
