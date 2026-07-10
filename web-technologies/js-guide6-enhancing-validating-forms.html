@@ -190,12 +190,14 @@
             font-size: 1.05rem;
         }
 
-        ul, ol {
+        ul,
+        ol {
             margin: 0 0 18px 25px;
             font-size: 1.05rem;
         }
 
-        ul li, ol li {
+        ul li,
+        ol li {
             margin-bottom: 8px;
         }
 
@@ -288,17 +290,50 @@
         }
 
         /* Syntax highlighting classes */
-        pre .tag     { color: #569CD6; }
-        pre .attr    { color: #9CDCFE; }
-        pre .string  { color: #CE9178; }
-        pre .comment { color: #6A9955; font-style: italic; }
-        pre .text    { color: #D4D4D4; }
-        pre .keyword { color: #C586C0; }
-        pre .func    { color: #DCDCAA; }
-        pre .num     { color: #B5CEA8; }
-        pre .punct   { color: #D4D4D4; }
-        pre .var     { color: #9CDCFE; }
-        pre .regex   { color: #D16969; }
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+            font-style: italic;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        pre .func {
+            color: #DCDCAA;
+        }
+
+        pre .num {
+            color: #B5CEA8;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .var {
+            color: #9CDCFE;
+        }
+
+        pre .regex {
+            color: #D16969;
+        }
 
         /* Tables */
         table {
@@ -311,7 +346,8 @@
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
-        th, td {
+        th,
+        td {
             padding: 14px 18px;
             text-align: left;
             border-bottom: 1px solid var(--border);
@@ -326,8 +362,13 @@
             letter-spacing: 0.5px;
         }
 
-        tr:hover { background: #FAFAF9; }
-        tr:last-child td { border-bottom: none; }
+        tr:hover {
+            background: #FAFAF9;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
 
         td code {
             font-size: 0.85rem;
@@ -425,7 +466,9 @@
             border-color: #44403C;
         }
 
-        .quick-ref tr:hover { background: #3C3836; }
+        .quick-ref tr:hover {
+            background: #3C3836;
+        }
 
         .quick-ref code {
             background: #1C1917;
@@ -450,8 +493,13 @@
             margin-top: 0;
         }
 
-        .comparison-item.good  { border-left: 4px solid var(--success); }
-        .comparison-item.caution { border-left: 4px solid var(--warning); }
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid var(--warning);
+        }
 
         /* Form mockup */
         .form-mock {
@@ -570,11 +618,26 @@
 
         /* Responsive */
         @media (max-width: 680px) {
-            main { padding: 25px 20px; }
-            .intro-banner { flex-direction: column; gap: 15px; }
-            .comparison { grid-template-columns: 1fr; }
-            h2 { font-size: 1.45rem; }
-            .hierarchy-level { flex-wrap: wrap; }
+            main {
+                padding: 25px 20px;
+            }
+
+            .intro-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.45rem;
+            }
+
+            .hierarchy-level {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
@@ -582,17 +645,22 @@
 <body>
     <header>
         <h1>Guide 6: Enhancing and Validating Forms</h1>
-        <p>Form Elements, Selection Lists, Option Buttons, Formatting, Events, and Validation</p>
+        <p>Form Elements, Selection Lists, Option Buttons, Formatting, Events,
+            and Validation</p>
         <nav class="nav-pills">
             <a href="#section-form-elements" class="nav-pill">Form Elements</a>
-            <a href="#section-selection-lists" class="nav-pill">Selection Lists</a>
-            <a href="#section-option-buttons" class="nav-pill">Option Buttons</a>
+            <a href="#section-selection-lists" class="nav-pill">Selection
+                Lists</a>
+            <a href="#section-option-buttons" class="nav-pill">Option
+                Buttons</a>
             <a href="#section-formatting" class="nav-pill">Formatting</a>
             <a href="#section-form-events" class="nav-pill">Form Events</a>
-            <a href="#section-hidden-submit" class="nav-pill">Hidden Fields &amp; Submit</a>
+            <a href="#section-hidden-submit" class="nav-pill">Hidden Fields
+                &amp; Submit</a>
             <a href="#section-validation" class="nav-pill">Validation</a>
             <a href="#section-regex" class="nav-pill">Regular Expressions</a>
-            <a href="#section-custom-validation" class="nav-pill">Custom Checks</a>
+            <a href="#section-custom-validation" class="nav-pill">Custom
+                Checks</a>
         </nav>
     </header>
 
@@ -604,15 +672,28 @@
                 <div class="badge">✓</div>
                 <div>
                     <h2>Enhancing and Validating Forms</h2>
-                    <p>Web forms are the primary way users send information into a page. JavaScript can read values from every type of form control, format those values for display, respond the moment a user changes a field, and confirm that submitted data is actually usable before it is sent anywhere. This guide covers referencing form elements, extracting values, formatting output, and validating data with both built-in browser tools and custom JavaScript logic.</p>
+                    <p>Web forms are the primary and most standard way users
+                        input data and interact with websites. JavaScript can
+                        read values from every type of form control, format
+                        those values for display, respond the moment a user
+                        changes a field, and confirm that submitted data is
+                        actually usable before it is sent anywhere. This guide
+                        covers referencing form elements, extracting values,
+                        formatting output, and validating data with both
+                        built-in browser tools and custom JavaScript logic.</p>
                 </div>
             </div>
 
             <!-- ===================== SECTION 1 ===================== -->
-            <h2 id="section-form-elements">📝 Exploring Forms and Form Elements</h2>
+            <h2 id="section-form-elements">📝 Exploring Forms and Form Elements
+            </h2>
 
             <h3>The Forms Collection</h3>
-            <p>Every <code>&lt;form&gt;</code> element on a page is automatically added to the <code>document.forms</code> HTML collection. A specific form can be referenced by its position in that collection or, more reliably, by its <code>id</code> attribute.</p>
+            <p>Every <code>&lt;form&gt;</code> element on a page is
+                automatically added to the <code>document.forms</code> HTML
+                collection. A specific form can be referenced by its position in
+                that collection or, more reliably, by its <code>id</code>
+                attribute.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: Referencing a Form</h4>
@@ -624,17 +705,22 @@
             </div>
 
             <h3>Working with Form Elements</h3>
-            <p>A form and its controls are organized into a hierarchy: the <code>document</code> contains the <code>form</code>, the <code>form</code> contains its <code>elements</code> collection, and each individual control belongs to that collection.</p>
+            <p>A form and its controls are organized into a hierarchy: the
+                <code>document</code> contains the <code>form</code>, the
+                <code>form</code> contains its <code>elements</code> collection,
+                and each individual control belongs to that collection.</p>
 
             <div class="hierarchy-diagram">
                 <div class="hierarchy-level">
                     <div class="hierarchy-node root">document</div>
                 </div>
-                <div class="hierarchy-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="hierarchy-connector">
+                    &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
                 <div class="hierarchy-level">
                     <div class="hierarchy-node">orderForm</div>
                 </div>
-                <div class="hierarchy-connector">&#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
+                <div class="hierarchy-connector">
+                    &#9492;&#9472;&#9472;&#9472;&#9472;&#9472;&#9492;</div>
                 <div class="hierarchy-level">
                     <div class="hierarchy-node">elements["quantity"]</div>
                     <div class="hierarchy-node">elements["crustType"]</div>
@@ -659,15 +745,18 @@
                 <tbody>
                     <tr>
                         <td><code>value</code></td>
-                        <td>The current text or numeric content entered into the control</td>
+                        <td>The current text or numeric content entered into the
+                            control</td>
                     </tr>
                     <tr>
                         <td><code>checked</code></td>
-                        <td>Boolean reflecting whether a checkbox or option button is selected</td>
+                        <td>Boolean reflecting whether a checkbox or option
+                            button is selected</td>
                     </tr>
                     <tr>
                         <td><code>disabled</code></td>
-                        <td>Boolean controlling whether the control accepts user interaction</td>
+                        <td>Boolean controlling whether the control accepts user
+                            interaction</td>
                     </tr>
                     <tr>
                         <td><code>focus()</code></td>
@@ -679,13 +768,18 @@
                     </tr>
                     <tr>
                         <td><code>select()</code></td>
-                        <td>Highlights (selects) all text currently inside the control</td>
+                        <td>Highlights (selects) all text currently inside the
+                            control</td>
                     </tr>
                 </tbody>
             </table>
 
             <h3>Navigating Between Controls with focus() and blur()</h3>
-            <p><strong>Focus</strong> describes a form control's readiness for data entry, typically because the user has clicked into it or tabbed to it. Calling <code>focus()</code> on a control moves the cursor there programmatically; calling <code>blur()</code> removes focus, leaving no control active.</p>
+            <p><strong>Focus</strong> describes a form control's readiness for
+                data entry, typically because the user has clicked into it or
+                tabbed to it. Calling <code>focus()</code> on a control moves
+                the cursor there programmatically; calling <code>blur()</code>
+                removes focus, leaving no control active.</p>
 
             <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"text"</span> <span class="attr">id</span>=<span class="string">"customerName"</span><span class="tag">&gt;</span>
@@ -696,12 +790,19 @@
 });</code></pre>
 
             <!-- ===================== SECTION 2 ===================== -->
-            <h2 id="section-selection-lists">📋 Working with Selection Lists</h2>
+            <h2 id="section-selection-lists">📋 Working with Selection Lists
+            </h2>
 
-            <p>A selection list (the <code>&lt;select&gt;</code> element) differs from a text input because its value comes from choosing one of several predefined <code>&lt;option&gt;</code> elements rather than typing free text.</p>
+            <p>A selection list (the <code>&lt;select&gt;</code> element)
+                differs from a text input because its value comes from choosing
+                one of several predefined <code>&lt;option&gt;</code> elements
+                rather than typing free text.</p>
 
             <h3>Retrieving the Selected Value</h3>
-            <p>The first step is locating which option was chosen using the <code>selectedIndex</code> property, which returns the numeric position of the selected option within the list's options collection.</p>
+            <p>The first step is locating which option was chosen using the
+                <code>selectedIndex</code> property, which returns the numeric
+                position of the selected option within the list's options
+                collection.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: Reading a Selection List Value</h4>
@@ -732,7 +833,11 @@
 }</code></pre>
 
             <h3>Multiple-Selection Lists</h3>
-            <p>When a selection list allows more than one chosen option, a <code>for</code> loop checking each option's <code>selected</code> property is needed to gather every chosen value, since <code>selectedIndex</code> only reports a single selection.</p>
+            <p>When a selection list allows more than one chosen option, a
+                <code>for</code> loop checking each option's
+                <code>selected</code> property is needed to gather every chosen
+                value, since <code>selectedIndex</code> only reports a single
+                selection.</p>
 
             <pre><code><span class="keyword">let</span> <span class="var">toppingsList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"toppings"</span>);
 <span class="keyword">let</span> <span class="var">chosenToppings</span> = [];
@@ -746,10 +851,16 @@
             <!-- ===================== SECTION 3 ===================== -->
             <h2 id="section-option-buttons">🔘 Working with Option Buttons</h2>
 
-            <p>Option buttons (radio buttons) sharing the same <code>name</code> attribute form a single collection in JavaScript. Only one button in that collection can be checked at a time.</p>
+            <p>Option buttons (radio buttons) sharing the same <code>name</code>
+                attribute form a single collection in JavaScript. Only one
+                button in that collection can be checked at a time.</p>
 
             <h3>Locating the Checked Option</h3>
-            <p>Two common approaches identify which option button in a group is currently checked: looping through the collection and testing each button's <code>checked</code> property, or using <code>querySelector()</code> with a CSS attribute selector to retrieve the checked one directly.</p>
+            <p>Two common approaches identify which option button in a group is
+                currently checked: looping through the collection and testing
+                each button's <code>checked</code> property, or using
+                <code>querySelector()</code> with a CSS attribute selector to
+                retrieve the checked one directly.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: querySelector() with an Attribute Selector</h4>
@@ -775,7 +886,11 @@
 }</code></pre>
 
             <h3>Accessing the Option Label</h3>
-            <p>An option button's visible text is usually wrapped in a <code>&lt;label&gt;</code> element rather than stored on the input itself. The label text can be retrieved through the input's <code>labels</code> node list, or by using <code>querySelector()</code> to target the label directly.</p>
+            <p>An option button's visible text is usually wrapped in a
+                <code>&lt;label&gt;</code> element rather than stored on the
+                input itself. The label text can be retrieved through the
+                input's <code>labels</code> node list, or by using
+                <code>querySelector()</code> to target the label directly.</p>
 
             <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"radio"</span> <span class="attr">id</span>=<span class="string">"payCard"</span> <span class="attr">name</span>=<span class="string">"paymentMethod"</span> <span class="attr">value</span>=<span class="string">"card"</span><span class="tag">&gt;</span>
@@ -789,7 +904,9 @@
             <h2 id="section-formatting">💲 Formatting Data Values in a Form</h2>
 
             <h3>The toFixed() Method</h3>
-            <p>The <code>toFixed()</code> method formats a number as a text string with a specified number of decimal places, rounding the final digit rather than simply cutting it off.</p>
+            <p>The <code>toFixed()</code> method formats a number as a text
+                string with a specified number of decimal places, rounding the
+                final digit rather than simply cutting it off.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: toFixed()</h4>
@@ -800,7 +917,9 @@
 <span class="var">document</span>.<span class="func">write</span>(<span class="var">orderTotal</span>.<span class="func">toFixed</span>(<span class="num">2</span>)); <span class="comment">// "42.57" (rounded, not truncated)</span></code></pre>
 
             <h3>Formatting with toLocaleString()</h3>
-            <p>The <code>toLocaleString()</code> method formats a number according to regional conventions, including options for displaying it as currency.</p>
+            <p>The <code>toLocaleString()</code> method formats a number
+                according to regional conventions, including options for
+                displaying it as currency.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: toLocaleString()</h4>
@@ -817,7 +936,10 @@
 <span class="comment">// formatted is "$42.50"</span></code></pre>
 
             <div class="tip-box">
-                When building a site for an international audience, consider supporting locale-aware number and currency formatting, avoiding text baked into images, keeping layouts flexible for varying text lengths, and providing currency conversion where relevant.
+                When building a site for an international audience, consider
+                supporting locale-aware number and currency formatting, avoiding
+                text baked into images, keeping layouts flexible for varying
+                text lengths, and providing currency conversion where relevant.
             </div>
 
             <!-- ===================== SECTION 5 ===================== -->
@@ -834,11 +956,14 @@
                 <tbody>
                     <tr>
                         <td><code>change</code></td>
-                        <td>The control's value is modified <em>and</em> it then loses focus (or immediately for checkboxes, radio buttons, and select lists)</td>
+                        <td>The control's value is modified <em>and</em> it then
+                            loses focus (or immediately for checkboxes, radio
+                            buttons, and select lists)</td>
                     </tr>
                     <tr>
                         <td><code>input</code></td>
-                        <td>The control's value changes immediately, on every keystroke, without waiting for focus to be lost</td>
+                        <td>The control's value changes immediately, on every
+                            keystroke, without waiting for focus to be lost</td>
                     </tr>
                 </tbody>
             </table>
@@ -850,7 +975,9 @@
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"number"</span> <span class="attr">id</span>=<span class="string">"quantity"</span> <span class="attr">oninput</span>=<span class="string">"updateTotal()"</span><span class="tag">&gt;</span></code></pre>
 
             <h3>Attaching Listeners to Multiple Elements with a Loop</h3>
-            <p>A <code>for</code> loop can attach the same event listener to every relevant form element at once, ensuring any field the user changes automatically triggers an update.</p>
+            <p>A <code>for</code> loop can attach the same event listener to
+                every relevant form element at once, ensuring any field the user
+                changes automatically triggers an update.</p>
 
             <pre><code><span class="keyword">let</span> <span class="var">formInputs</span> = <span class="var">document</span>.<span class="func">querySelectorAll</span>(<span class="string">"#orderForm input, #orderForm select"</span>);
 
@@ -859,10 +986,14 @@
 }</code></pre>
 
             <!-- ===================== SECTION 6 ===================== -->
-            <h2 id="section-hidden-submit">🔒 Hidden Fields and Form Submission</h2>
+            <h2 id="section-hidden-submit">🔒 Hidden Fields and Form Submission
+            </h2>
 
             <h3>Working with Hidden Fields</h3>
-            <p>A hidden input element stores a value that is submitted along with the rest of the form but never displayed to the user, often used to pass along a calculated total, an internal identifier, or a value selected through other controls.</p>
+            <p>A hidden input element stores a value that is submitted along
+                with the rest of the form but never displayed to the user, often
+                used to pass along a calculated total, an internal identifier,
+                or a value selected through other controls.</p>
 
             <pre><code><span class="comment">&lt;!-- HTML --&gt;</span>
 <span class="tag">&lt;input</span> <span class="attr">type</span>=<span class="string">"hidden"</span> <span class="attr">id</span>=<span class="string">"calculatedTotal"</span> <span class="attr">name</span>=<span class="string">"calculatedTotal"</span><span class="tag">&gt;</span>
@@ -871,32 +1002,54 @@
 <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"calculatedTotal"</span>).<span class="var">value</span> = <span class="var">orderTotal</span>.<span class="func">toFixed</span>(<span class="num">2</span>);</code></pre>
 
             <h3>Exploring Form Submission</h3>
-            <p>Clicking a submit button triggers a sequence: the browser checks every field's validity, and if no invalid data is found, a <code>submit</code> event fires and a request is sent to the server (or other recipient) containing a <strong>query string</strong>: a text string of field names and values extracted from the form.</p>
+            <p>Clicking a submit button triggers a sequence: the browser checks
+                every field's validity, and if no invalid data is found, a
+                <code>submit</code> event fires and a request is sent to the
+                server (or other recipient) containing a <strong>query
+                    string</strong>: a text string of field names and values
+                extracted from the form.</p>
 
             <h4>The submit() Method</h4>
-            <p>Calling the <code>submit()</code> method submits the form's data programmatically, bypassing both validation and the <code>submit</code> event entirely.</p>
+            <p>Calling the <code>submit()</code> method submits the form's data
+                programmatically, bypassing both validation and the
+                <code>submit</code> event entirely.</p>
 
             <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">submit</span>();</code></pre>
 
             <h4>The reset() Method</h4>
-            <p>Calling the <code>reset()</code> method restores every form control to its original default value, the same result as a user clicking a reset button.</p>
+            <p>Calling the <code>reset()</code> method restores every form
+                control to its original default value, the same result as a user
+                clicking a reset button.</p>
 
             <pre><code><span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">reset</span>();</code></pre>
 
             <!-- ===================== SECTION 7 ===================== -->
-            <h2 id="section-validation">✅ Validating Form Data with JavaScript</h2>
+            <h2 id="section-validation">✅ Validating Form Data with JavaScript
+            </h2>
 
             <h3>Client-Side vs. Server-Side Validation</h3>
-            <p><strong>Validation</strong> is the process of checking a form for invalid data before it is used. <strong>Client-side validation</strong> happens on the user's own computer, typically catching problems instantly. <strong>Server-side validation</strong> happens on the web server, providing a final, more secure check that cannot be bypassed by disabling JavaScript in the browser.</p>
+            <p><strong>Validation</strong> is the process of checking a form for
+                invalid data before it is used. <strong>Client-side
+                    validation</strong> happens on the user's own computer,
+                typically catching problems instantly. <strong>Server-side
+                    validation</strong> happens on the web server, providing a
+                final, more secure check that cannot be bypassed by disabling
+                JavaScript in the browser.</p>
 
             <h3>Browser-Based (Native) Validation</h3>
-            <p><strong>Browser-based validation</strong> (also called <strong>native validation</strong>) relies on HTML attributes, such as <code>required</code>, <code>min</code>, <code>max</code>, and <code>pattern</code>, combined with CSS rules that visually flag invalid fields, typically through the <code>:invalid</code> pseudo-class.</p>
+            <p><strong>Browser-based validation</strong> (also called
+                <strong>native validation</strong>) relies on HTML attributes,
+                such as <code>required</code>, <code>min</code>,
+                <code>max</code>, and <code>pattern</code>, combined with CSS
+                rules that visually flag invalid fields, typically through the
+                <code>:invalid</code> pseudo-class.</p>
 
             <div class="form-mock">
                 <div class="form-row">
                     <label>Email Address (required)</label>
                     <div class="field-mock invalid">notanemail</div>
-                    <div class="error-msg">Please include an '@' in the email address.</div>
+                    <div class="error-msg">Please include an '@' in the email
+                        address.</div>
                 </div>
                 <div class="form-row">
                     <label>Quantity (min 1, max 50)</label>
@@ -909,20 +1062,26 @@
                     <h4>✅ Strengths of Native Validation</h4>
                     <ul>
                         <li>No JavaScript required to enable basic checks</li>
-                        <li>Browser displays built-in error messages automatically</li>
+                        <li>Browser displays built-in error messages
+                            automatically</li>
                     </ul>
                 </div>
                 <div class="comparison-item caution">
                     <h4>⚙️ Limitations of Native Validation</h4>
                     <ul>
-                        <li>Error messages are generic and not easily customized</li>
-                        <li>Each test applies to a single field; cannot validate calculated or combined values</li>
+                        <li>Error messages are generic and not easily customized
+                        </li>
+                        <li>Each test applies to a single field; cannot validate
+                            calculated or combined values</li>
                     </ul>
                 </div>
             </div>
 
             <h3>The Constraint Validation API</h3>
-            <p>The <strong>Constraint Validation API</strong> is the collective term for the form validation properties and methods built directly into JavaScript, used to check and respond to field validity beyond what native HTML attributes alone provide.</p>
+            <p>The <strong>Constraint Validation API</strong> is the collective
+                term for the form validation properties and methods built
+                directly into JavaScript, used to check and respond to field
+                validity beyond what native HTML attributes alone provide.</p>
 
             <table>
                 <thead>
@@ -934,11 +1093,14 @@
                 <tbody>
                     <tr>
                         <td><code>checkValidity()</code></td>
-                        <td>Tests a field against its constraints; returns true or false, and fires an <strong>invalid event</strong> if the field fails</td>
+                        <td>Tests a field against its constraints; returns true
+                            or false, and fires an <strong>invalid
+                                event</strong> if the field fails</td>
                     </tr>
                     <tr>
                         <td><code>reportValidity()</code></td>
-                        <td>Like checkValidity(), but also displays the browser's default error message</td>
+                        <td>Like checkValidity(), but also displays the
+                            browser's default error message</td>
                     </tr>
                     <tr>
                         <td><code>validity</code></td>
@@ -946,13 +1108,16 @@
                     </tr>
                     <tr>
                         <td><code>setCustomValidity()</code></td>
-                        <td>Sets a custom error message for an invalid field</td>
+                        <td>Sets a custom error message for an invalid field
+                        </td>
                     </tr>
                 </tbody>
             </table>
 
             <h3>The ValidityState Object</h3>
-            <p>The <strong>ValidityState object</strong> stores information about exactly why a field's value is considered invalid, exposing several Boolean properties.</p>
+            <p>The <strong>ValidityState object</strong> stores information
+                about exactly why a field's value is considered invalid,
+                exposing several Boolean properties.</p>
 
             <div class="keyword-grid">
                 <div class="keyword-chip">valueMissing</div>
@@ -976,7 +1141,11 @@
 }</code></pre>
 
             <h3>Responding to Invalid Data</h3>
-            <p>Custom validation logic can run at two points: immediately as data is entered (using an event handler or listener on the field itself) or only when the entire form is submitted (using a listener on the submit button or the <code>submit</code> event).</p>
+            <p>Custom validation logic can run at two points: immediately as
+                data is entered (using an event handler or listener on the field
+                itself) or only when the entire form is submitted (using a
+                listener on the submit button or the <code>submit</code> event).
+            </p>
 
             <pre><code><span class="keyword">function</span> <span class="func">validateOrderForm</span>(<span class="var">event</span>) {
   <span class="keyword">let</span> <span class="var">quantityField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"quantity"</span>);
@@ -990,7 +1159,10 @@
 <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"orderForm"</span>).<span class="func">addEventListener</span>(<span class="string">"submit"</span>, <span class="func">validateOrderForm</span>);</code></pre>
 
             <h3>Validating a Selection List</h3>
-            <p>A custom validation function can confirm that a user actually changed a selection list away from a placeholder option, since native validation alone may not catch a list left on its default value.</p>
+            <p>A custom validation function can confirm that a user actually
+                changed a selection list away from a placeholder option, since
+                native validation alone may not catch a list left on its default
+                value.</p>
 
             <pre><code><span class="keyword">function</span> <span class="func">validateCrustSelection</span>() {
   <span class="keyword">let</span> <span class="var">crustList</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"crustType"</span>);
@@ -1003,9 +1175,14 @@
 }</code></pre>
 
             <!-- ===================== SECTION 8 ===================== -->
-            <h2 id="section-regex">🔎 Testing Form Fields Against a Regular Expression</h2>
+            <h2 id="section-regex">🔎 Testing Form Fields Against a Regular
+                Expression</h2>
 
-            <p>A <strong>regular expression</strong> is concise code that describes the general pattern and content of characters allowed within a text string, useful for validating formats too specific for built-in HTML attributes alone, such as a phone number or postal code.</p>
+            <p>A <strong>regular expression</strong> is concise code that
+                describes the general pattern and content of characters allowed
+                within a text string, useful for validating formats too specific
+                for built-in HTML attributes alone, such as a phone number or
+                postal code.</p>
 
             <h3>The test() Method</h3>
             <div class="syntax-box">
@@ -1025,7 +1202,10 @@
 }</code></pre>
 
             <h3>Combining Multiple Pattern Tests</h3>
-            <p>An <code>else if</code> chain combined with several regular expressions allows one function to check a field against multiple acceptable formats, or to run several distinct validation rules against different fields in sequence.</p>
+            <p>An <code>else if</code> chain combined with several regular
+                expressions allows one function to check a field against
+                multiple acceptable formats, or to run several distinct
+                validation rules against different fields in sequence.</p>
 
             <pre><code><span class="keyword">function</span> <span class="func">validateZipCode</span>(<span class="var">zipField</span>) {
   <span class="keyword">let</span> <span class="var">fiveDigit</span> = <span class="regex">/^\d{5}$/</span>;
@@ -1039,10 +1219,19 @@
 }</code></pre>
 
             <!-- ===================== SECTION 9 ===================== -->
-            <h2 id="section-custom-validation">🧮 Creating a Custom Validity Check and Managing Validation</h2>
+            <h2 id="section-custom-validation">🧮 Creating a Custom Validity
+                Check and Managing Validation</h2>
 
             <h3>Checksum Algorithms</h3>
-            <p>A <strong>checksum algorithm</strong> tests whether the digits within a numerical ID satisfy a specific mathematical condition, catching typos and invalid entries that a simple format check would miss. The <strong>Luhn algorithm</strong> (also called the <strong>mod 10 algorithm</strong>) is a well-known checksum algorithm commonly used to validate credit card numbers: every other digit, counted from the rightmost digit, is doubled, all resulting digits are summed, and the number is considered valid only if that sum is a multiple of 10.</p>
+            <p>A <strong>checksum algorithm</strong> tests whether the digits
+                within a numerical ID satisfy a specific mathematical condition,
+                catching typos and invalid entries that a simple format check
+                would miss. The <strong>Luhn algorithm</strong> (also called the
+                <strong>mod 10 algorithm</strong>) is a well-known checksum
+                algorithm commonly used to validate credit card numbers: every
+                other digit, counted from the rightmost digit, is doubled, all
+                resulting digits are summed, and the number is considered valid
+                only if that sum is a multiple of 10.</p>
 
             <pre><code><span class="keyword">function</span> <span class="func">passesLuhnCheck</span>(<span class="var">cardNumber</span>) {
   <span class="keyword">let</span> <span class="var">sum</span> = <span class="num">0</span>;
@@ -1064,14 +1253,22 @@
 }</code></pre>
 
             <h3>Managing the Validation Process</h3>
-            <p>Native browser validation can be intentionally disabled with the <code>novalidate</code> attribute on the form, opening the door to a fully custom validation framework.</p>
+            <p>Native browser validation can be intentionally disabled with the
+                <code>novalidate</code> attribute on the form, opening the door
+                to a fully custom validation framework.</p>
 
             <div class="syntax-box">
                 <h4>Syntax: Disabling Native Validation</h4>
                 <pre><code><span class="tag">&lt;form</span> <span class="attr">id</span>=<span class="string">"paymentForm"</span> <span class="attr">novalidate</span><span class="tag">&gt;</span></code></pre>
             </div>
 
-            <p>An <strong>event object</strong> is automatically created for every event and can be passed as a parameter to a handling function, exposing details about the event and, importantly, the <code>preventDefault()</code> method, which blocks the browser's normal response to that event (such as actually submitting a form, or showing the browser's default invalid-field message).</p>
+            <p>An <strong>event object</strong> is automatically created for
+                every event and can be passed as a parameter to a handling
+                function, exposing details about the event and, importantly, the
+                <code>preventDefault()</code> method, which blocks the browser's
+                normal response to that event (such as actually submitting a
+                form, or showing the browser's default invalid-field message).
+            </p>
 
             <pre><code><span class="keyword">let</span> <span class="var">cardField</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">"cardNumber"</span>);
 
@@ -1091,11 +1288,13 @@
 
             <h3>Best Practices for E-Commerce Web Forms</h3>
             <ul>
-                <li>Allow guest access to product or catalog information without requiring an account</li>
+                <li>Allow guest access to product or catalog information without
+                    requiring an account</li>
                 <li>Provide robust, forgiving search tools</li>
                 <li>Keep navigation simple and predictable</li>
                 <li>Advertise discounts and special offers prominently</li>
-                <li>Apply thorough validation tests and security measures to every form</li>
+                <li>Apply thorough validation tests and security measures to
+                    every form</li>
                 <li>Integrate social media where it adds genuine value</li>
             </ul>
 
@@ -1120,27 +1319,33 @@
                         </tr>
                         <tr>
                             <td>selectedIndex</td>
-                            <td>Numeric position of the chosen option in a selection list</td>
+                            <td>Numeric position of the chosen option in a
+                                selection list</td>
                         </tr>
                         <tr>
                             <td>Checked option button</td>
-                            <td>querySelector('input[name="x"]:checked') or a for loop</td>
+                            <td>querySelector('input[name="x"]:checked') or a
+                                for loop</td>
                         </tr>
                         <tr>
                             <td>toFixed()</td>
-                            <td>Rounds and formats a fixed number of decimal places</td>
+                            <td>Rounds and formats a fixed number of decimal
+                                places</td>
                         </tr>
                         <tr>
                             <td>toLocaleString()</td>
-                            <td>Formats numbers and currency per regional conventions</td>
+                            <td>Formats numbers and currency per regional
+                                conventions</td>
                         </tr>
                         <tr>
                             <td>change vs. input</td>
-                            <td>change fires on blur; input fires on every keystroke</td>
+                            <td>change fires on blur; input fires on every
+                                keystroke</td>
                         </tr>
                         <tr>
                             <td>Hidden field</td>
-                            <td>Stores a value submitted with the form but never shown</td>
+                            <td>Stores a value submitted with the form but never
+                                shown</td>
                         </tr>
                         <tr>
                             <td>submit() / reset()</td>
@@ -1152,11 +1357,13 @@
                         </tr>
                         <tr>
                             <td>Constraint Validation API</td>
-                            <td>checkValidity(), validity, setCustomValidity()</td>
+                            <td>checkValidity(), validity, setCustomValidity()
+                            </td>
                         </tr>
                         <tr>
                             <td>ValidityState object</td>
-                            <td>Boolean properties explaining why a field is invalid</td>
+                            <td>Boolean properties explaining why a field is
+                                invalid</td>
                         </tr>
                         <tr>
                             <td>Regular expression test()</td>
@@ -1164,11 +1371,13 @@
                         </tr>
                         <tr>
                             <td>Luhn (mod 10) algorithm</td>
-                            <td>Checksum used to validate credit card numbers</td>
+                            <td>Checksum used to validate credit card numbers
+                            </td>
                         </tr>
                         <tr>
                             <td>preventDefault()</td>
-                            <td>Blocks the browser's default response to an event</td>
+                            <td>Blocks the browser's default response to an
+                                event</td>
                         </tr>
                     </tbody>
                 </table>
@@ -1177,9 +1386,11 @@
         </main>
 
         <footer>
-            <p>JavaScript Quick Guides &bull; Guide 6: Enhancing and Validating Forms &bull; Learning Resource</p>
+            <p>JavaScript Quick Guides &bull; Guide 6: Enhancing and Validating
+                Forms &bull; Learning Resource</p>
         </footer>
     </div>
 
 </body>
+
 </html>
