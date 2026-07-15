@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 1: TypeScript Foundations and Configuration</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3178C6;
+            --primary-dark: #1E4E89;
+            --primary-light: #BFDBFE;
+            --accent: #7C3AED;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #0F172A;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #F8FAFC;
+            --code-bg: #1E293B;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #3178C6 0%, #1E4E89 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #94A3B8;
+        }
+
+        .module-badge-inline {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(49, 120, 198, 0.25);
+            color: #93C5FD;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(49, 120, 198, 0.4);
+        }
+
+        .nav-pill:hover {
+            background: rgba(49, 120, 198, 0.45);
+            color: white;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1E293B 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: white;
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #93C5FD;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #CBD5E1;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-banner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-banner ul {
+            color: #CBD5E1;
+            margin: 0 0 12px 22px;
+        }
+
+        .intro-banner li {
+            margin-bottom: 6px;
+        }
+
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .intro-meta span {
+            background: rgba(49, 120, 198, 0.25);
+            border: 1px solid rgba(49, 120, 198, 0.4);
+            color: #93C5FD;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        .assessment-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px dashed #D97706;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .assessment-box::before {
+            content: "📝 ";
+            font-size: 1.1rem;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F1F5F9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #CBD5E1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+            font-style: italic;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        pre .func {
+            color: #DCDCAA;
+        }
+
+        pre .num {
+            color: #B5CEA8;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .var {
+            color: #9CDCFE;
+        }
+
+        pre .type {
+            color: #4EC9B0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #F8FAFC;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #F8FAFC 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(49, 120, 198, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #0F172A;
+        }
+
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #93C5FD;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #1E293B;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #334155;
+        }
+
+        .quick-ref td {
+            color: #CBD5E1;
+            border-color: #334155;
+        }
+
+        .quick-ref tr:hover {
+            background: #263449;
+        }
+
+        .quick-ref code {
+            background: #0F172A;
+            color: #93C5FD;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid var(--warning);
+        }
+
+        .keyword-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .keyword-chip {
+            font-family: 'Fira Code', monospace;
+            background: #F1F5F9;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 7px 12px;
+            font-size: 0.82rem;
+            color: #6941C6;
+            text-align: center;
+        }
+
+        .schedule-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px 0;
+        }
+
+        .schedule-chip {
+            flex: 1;
+            min-width: 150px;
+            background: #F8FAFC;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .schedule-chip.current {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        }
+
+        .schedule-chip .chip-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .schedule-chip .chip-days {
+            font-size: 0.78rem;
+            color: #64748B;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #BFDBFE;
+        }
+
+        @media (max-width: 680px) {
+            main {
+                padding: 25px 20px;
+            }
+
+            .intro-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            .concept-grid {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="module-badge-inline">MODULE 1 OF 4</div>
+        <h1>TypeScript Foundations and Configuration</h1>
+        <p>Compilation, project setup, and basic types</p>
+        <nav class="nav-pills">
+            <a href="#section-intro" class="nav-pill">Getting Started</a>
+            <a href="#section-setup" class="nav-pill">Project Setup</a>
+            <a href="#section-types" class="nav-pill">Basic Types</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <div class="intro-banner">
+                <div class="badge">M1</div>
+                <div>
+                    <h2>Module 1: TypeScript Foundations and Configuration</h2>
+                    <p><strong>Objective:</strong> Students will understand the
+                        compilation process, configure a TypeScript environment,
+                        and apply primitive types.</p>
+                    <p><strong>Key Topics:</strong></p>
+                    <ul>
+                        <li>Compile-time vs. runtime checking</li>
+                        <li>Setting up tsconfig.json and understanding <code
+                                style="background: rgba(255,255,255,0.12); color: #93C5FD;">strict: true</code>
+                        </li>
+                        <li>Primitives, arrays, tuples, and special types (any,
+                            unknown, void, never)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="schedule-strip">
+                <div class="schedule-chip current">
+                    <div class="chip-title">Module 1</div>
+                    <div class="chip-days">Foundations</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 2</div>
+                    <div class="chip-days">Functions &amp; Objects
+                    </div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 3</div>
+                    <div class="chip-days">Advanced Types</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 4</div>
+                    <div class="chip-days">OOP &amp; Utilities
+                    </div>
+                </div>
+            </div>
+
+            <div class="assessment-box">
+                <strong>Assessment:</strong> A Module 1 test and assignment
+                covering this material will be provided separately.
+            </div>
+
+            <!-- ===================== SECTION 1 ===================== -->
+            <h2 id="section-intro">🔷 Getting Started with TypeScript</h2>
+
+            <h3>What Is TypeScript?</h3>
+            <p>TypeScript is a programming language developed by Microsoft that
+                builds directly on top of JavaScript. Every valid JavaScript
+                file is already valid TypeScript &mdash; TypeScript simply adds
+                an optional layer of <strong>static types</strong> on top.</p>
+
+            <p>The key idea is that TypeScript checks your code before it runs
+                (<strong>at compile time</strong>) rather than after (<strong>at
+                    runtime</strong>). When you annotate a variable with a type,
+                TypeScript can immediately tell you when you use it the wrong
+                way &mdash; no need to run the program and hope for the best.
+            </p>
+
+            <h3>Why Bother With Types?</h3>
+            <p>Consider this JavaScript function:</p>
+
+            <pre><code><span class="comment">// JavaScript - no type information</span>
+<span class="keyword">function</span> <span class="func">greet</span>(<span class="var">user</span>) {
+  <span class="keyword">return</span> <span class="string">'Hello, '</span> + <span class="var">user</span>.naem; <span class="comment">// typo: 'naem' instead of 'name'</span>
+}</code></pre>
+
+            <p>JavaScript has no way to know that <code>user.naem</code> is a
+                typo. You'll only discover the bug when you run the code and see
+                <code>'Hello, undefined'</code> in your output. Now compare the
+                TypeScript version:
+            </p>
+
+            <pre><code><span class="comment">// TypeScript - types catch the typo immediately</span>
+<span class="keyword">interface</span> <span class="type">User</span> {
+  name: <span class="type">string</span>;
+  age: <span class="type">number</span>;
+}
+
+<span class="keyword">function</span> <span class="func">greet</span>(<span class="var">user</span>: <span class="type">User</span>): <span class="type">string</span> {
+  <span class="keyword">return</span> <span class="string">'Hello, '</span> + <span class="var">user</span>.naem;
+  <span class="comment">//                     ^^^^</span>
+  <span class="comment">// Error: Property 'naem' does not exist on type 'User'.</span>
+  <span class="comment">// Did you mean 'name'?</span>
+}</code></pre>
+
+            <div class="success-box">
+                TypeScript spots the mistake before you even run the code. Your
+                editor (VS Code in particular) highlights the problem with a red
+                underline the moment you type it.
+            </div>
+
+            <h3>How TypeScript Works</h3>
+            <p>TypeScript does not run directly in Node.js or the browser.
+                Instead, it <strong>compiles (transpiles)</strong> down to plain
+                JavaScript. The workflow is:</p>
+            <ol>
+                <li>Write TypeScript code in <code>.ts</code> files</li>
+                <li>Run the TypeScript compiler (<code>tsc</code>), which
+                    type-checks your code and outputs <code>.js</code> files
+                </li>
+                <li>Run the resulting JavaScript with Node.js (or ship it to the
+                    browser)</li>
+            </ol>
+
+            <div class="tip-box">
+                During development you can use <code>ts-node</code> or
+                <code>tsx</code> to run <code>.ts</code> files directly without
+                a separate compile step. This is common in Node.js projects.
+            </div>
+
+            <h3>TypeScript Version</h3>
+            <p>This guide covers <strong>TypeScript 6</strong>, the latest major
+                release as of 2026. TypeScript follows semantic versioning and
+                ships updates frequently &mdash; always check the official
+                changelog at <code>typescriptlang.org</code> when upgrading
+                major versions.</p>
+
+            <!-- ===================== SECTION 2 ===================== -->
+            <h2 id="section-setup">⚙️ Setting Up a TypeScript Project</h2>
+
+            <h3>Installation</h3>
+            <p>Since you already have Node.js installed, setting up TypeScript
+                is straightforward:</p>
+
+            <pre><code><span class="comment"># Install TypeScript locally in your project (recommended)</span>
+npm install --save-dev typescript ts-node
+
+<span class="comment"># Verify the installation</span>
+npx tsc --version</code></pre>
+
+            <div class="tip-box">
+                Using a local install (<code>--save-dev</code>) rather than a
+                global one ensures everyone on the project uses the same
+                TypeScript version.
+            </div>
+
+            <h3>The tsconfig.json File</h3>
+            <p>Every TypeScript project is configured by a
+                <code>tsconfig.json</code> file in the project root. Create one
+                with:
+            </p>
+
+            <pre><code>npx tsc --init</code></pre>
+
+            <p>This generates a <code>tsconfig.json</code> with sensible
+                defaults and helpful comments. Here is a minimal, well-annotated
+                version to get you started:</p>
+
+            <pre><code>{
+  <span class="string">"compilerOptions"</span>: {
+    <span class="string">"target"</span>: <span class="string">"ES2022"</span>,          <span class="comment">// Which JS version to output</span>
+    <span class="string">"module"</span>: <span class="string">"commonjs"</span>,        <span class="comment">// Module system (CommonJS for Node.js)</span>
+    <span class="string">"outDir"</span>: <span class="string">"./dist"</span>,          <span class="comment">// Where compiled .js files go</span>
+    <span class="string">"rootDir"</span>: <span class="string">"./src"</span>,          <span class="comment">// Where your .ts source files live</span>
+    <span class="string">"strict"</span>: <span class="keyword">true</span>,               <span class="comment">// Enable all strict type checks (recommended)</span>
+    <span class="string">"esModuleInterop"</span>: <span class="keyword">true</span>,      <span class="comment">// Cleaner default imports</span>
+    <span class="string">"skipLibCheck"</span>: <span class="keyword">true</span>          <span class="comment">// Skip type-checking .d.ts declaration files</span>
+  },
+  <span class="string">"include"</span>: [<span class="string">"src/**/*"</span>],
+  <span class="string">"exclude"</span>: [<span class="string">"node_modules"</span>, <span class="string">"dist"</span>]
+}</code></pre>
+
+            <div class="tip-box">
+                Always enable <code>"strict": true</code>. It turns on a set of
+                stricter checks (like <code>strictNullChecks</code> and
+                <code>noImplicitAny</code>) that catch the most common bugs.
+                Starting strict is much easier than adding it later.
+            </div>
+
+            <h3>Running Your Code</h3>
+            <pre><code><span class="comment"># Compile once</span>
+npx tsc
+
+<span class="comment"># Compile and watch for changes</span>
+npx tsc --watch
+
+<span class="comment"># Run a .ts file directly with ts-node (great for development)</span>
+npx ts-node src/index.ts</code></pre>
+
+            <h3>Project Structure</h3>
+            <p>A typical TypeScript Node.js project looks like this:</p>
+
+            <pre><code>my-project/
+├── src/
+│   └── index.ts
+├── dist/              <span class="comment">← compiled output (git-ignored)</span>
+├── node_modules/
+├── package.json
+└── tsconfig.json</code></pre>
+
+            <!-- ===================== SECTION 3 ===================== -->
+            <h2 id="section-types">🔤 Basic Types</h2>
+
+            <p>TypeScript's type system is built on top of JavaScript's runtime
+                types, so the names will feel familiar. The biggest addition is
+                the ability to declare types explicitly using a colon annotation
+                after a variable or parameter name.</p>
+
+            <h3>Primitive Types</h3>
+            <div class="syntax-box">
+                <h4>Syntax: Type Annotation</h4>
+                <pre><code><span class="keyword">let</span> <span class="var">variableName</span>: <span class="type">Type</span> = <span class="var">value</span>;</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// The three main primitives</span>
+<span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> = <span class="string">'Alice'</span>;
+<span class="keyword">let</span> <span class="var">age</span>: <span class="type">number</span> = <span class="num">30</span>;          <span class="comment">// covers integers and floats</span>
+<span class="keyword">let</span> <span class="var">isStudent</span>: <span class="type">boolean</span> = <span class="keyword">true</span>;
+
+<span class="comment">// TypeScript also infers types when you initialize a variable</span>
+<span class="keyword">let</span> <span class="var">city</span> = <span class="string">'London'</span>;    <span class="comment">// inferred as string</span>
+<span class="keyword">let</span> <span class="var">score</span> = <span class="num">95.5</span>;         <span class="comment">// inferred as number</span></code></pre>
+
+            <h3>Type Inference</h3>
+            <p>You do not need to annotate every variable. When TypeScript can
+                figure out the type from the initial value, it infers it
+                automatically. Explicit annotations are most useful for function
+                parameters, return types, and variables declared without an
+                initial value.</p>
+
+            <pre><code><span class="comment">// Inference in action</span>
+<span class="keyword">let</span> <span class="var">message</span> = <span class="string">'Hello'</span>;  <span class="comment">// TypeScript knows this is a string</span>
+<span class="var">message</span> = <span class="num">42</span>;         <span class="comment">// Error: Type 'number' is not assignable to type 'string'</span>
+
+<span class="comment">// Annotation needed here - no initial value to infer from</span>
+<span class="keyword">let</span> <span class="var">response</span>: <span class="type">string</span>;
+<span class="var">response</span> = <span class="func">fetchData</span>();</code></pre>
+
+            <h3>Arrays</h3>
+            <pre><code><span class="comment">// Two equivalent syntaxes for typed arrays</span>
+<span class="keyword">let</span> <span class="var">fruits</span>: <span class="type">string</span>[] = [<span class="string">'apple'</span>, <span class="string">'banana'</span>, <span class="string">'cherry'</span>];
+<span class="keyword">let</span> <span class="var">scores</span>: <span class="type">Array</span>&lt;<span class="type">number</span>&gt; = [<span class="num">98</span>, <span class="num">87</span>, <span class="num">92</span>];
+
+<span class="var">fruits</span>.<span class="func">push</span>(<span class="string">'mango'</span>);  <span class="comment">// OK</span>
+<span class="var">fruits</span>.<span class="func">push</span>(<span class="num">42</span>);        <span class="comment">// Error: Argument of type 'number' is not assignable to 'string'</span></code></pre>
+
+            <h3>Tuples</h3>
+            <p>A <strong>tuple</strong> is a fixed-length array where each
+                position has a known type &mdash; useful for things like
+                key-value pairs or coordinate points.</p>
+
+            <pre><code><span class="keyword">let</span> <span class="var">point</span>: [<span class="type">number</span>, <span class="type">number</span>] = [<span class="num">10</span>, <span class="num">20</span>];
+<span class="keyword">let</span> <span class="var">entry</span>: [<span class="type">string</span>, <span class="type">number</span>] = [<span class="string">'Alice'</span>, <span class="num">30</span>];
+
+<span class="comment">// Destructuring works as expected</span>
+<span class="keyword">const</span> [<span class="var">x</span>, <span class="var">y</span>] = <span class="var">point</span>;
+<span class="keyword">const</span> [<span class="var">personName</span>, <span class="var">personAge</span>] = <span class="var">entry</span>;</code></pre>
+
+            <h3>Special Types: any, unknown, never, void</h3>
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">⚠️</span>
+                    <h4>any</h4>
+                    <p>Opts out of type checking entirely. Assignable to and
+                        from anything. Use sparingly &mdash; it silences the
+                        compiler.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🔒</span>
+                    <h4>unknown</h4>
+                    <p>A safer alternative to <code>any</code>. You must narrow
+                        the type (such as with <code>typeof</code>) before
+                        you're allowed to use the value.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🚫</span>
+                    <h4>void</h4>
+                    <p>Used for functions that return nothing. The function may
+                        still execute code &mdash; it just produces no usable
+                        value.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">⛔</span>
+                    <h4>never</h4>
+                    <p>Describes a function that never returns at all &mdash;
+                        because it always throws or loops forever.</p>
+                </div>
+            </div>
+
+            <pre><code><span class="comment">// any - opts out of type checking entirely (use sparingly)</span>
+<span class="keyword">let</span> <span class="var">data</span>: <span class="type">any</span> = <span class="string">'hello'</span>;
+<span class="var">data</span> = <span class="num">42</span>;                     <span class="comment">// OK</span>
+<span class="var">data</span>.foo.<span class="func">bar</span>();              <span class="comment">// No error at compile time - but may crash at runtime</span>
+
+<span class="comment">// unknown - safer alternative to any</span>
+<span class="comment">// You must narrow the type before using it</span>
+<span class="keyword">let</span> <span class="var">input</span>: <span class="type">unknown</span> = <span class="func">getUserInput</span>();
+<span class="keyword">if</span> (<span class="keyword">typeof</span> <span class="var">input</span> === <span class="string">'string'</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="var">input</span>.<span class="func">toUpperCase</span>()); <span class="comment">// OK inside the check</span>
+}
+
+<span class="comment">// void - used for functions that return nothing</span>
+<span class="keyword">function</span> <span class="func">logMessage</span>(<span class="var">msg</span>: <span class="type">string</span>): <span class="type">void</span> {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="var">msg</span>);
+}
+
+<span class="comment">// never - a function that never returns (throws or loops forever)</span>
+<span class="keyword">function</span> <span class="func">throwError</span>(<span class="var">msg</span>: <span class="type">string</span>): <span class="type">never</span> {
+  <span class="keyword">throw</span> <span class="keyword">new</span> <span class="func">Error</span>(<span class="var">msg</span>);
+}</code></pre>
+
+            <div class="tip-box">
+                Prefer <code>unknown</code> over <code>any</code>. With
+                <code>any</code> you lose all type safety. With
+                <code>unknown</code> you keep safety because TypeScript forces
+                you to check the type before using the value.
+            </div>
+
+            <h3>null and undefined</h3>
+            <p>With strict mode enabled (which you should have on), TypeScript
+                distinguishes between a value that exists and one that is
+                <code>null</code> or <code>undefined</code>.
+            </p>
+
+            <pre><code><span class="comment">// Without strictNullChecks (bad practice)</span>
+<span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> = <span class="keyword">null</span>;               <span class="comment">// would be allowed</span>
+
+<span class="comment">// With strict mode (recommended)</span>
+<span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> = <span class="keyword">null</span>;               <span class="comment">// Error</span>
+<span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> | <span class="keyword">null</span> = <span class="keyword">null</span>;      <span class="comment">// OK - must explicitly allow null</span>
+
+<span class="comment">// Optional chaining (?.) and nullish coalescing (??) still work as in JS</span>
+<span class="keyword">const</span> <span class="var">length</span> = <span class="var">name</span>?.<span class="var">length</span> ?? <span class="num">0</span>;</code></pre>
+
+            <div class="warning-box">
+                Turning off <code>strictNullChecks</code> quietly lets
+                <code>null</code> and <code>undefined</code> slip into variables
+                typed as <code>string</code>, <code>number</code>, and so on,
+                which defeats much of the safety TypeScript is meant to provide.
+            </div>
+
+            <!-- ===================== MODULE SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Module 1 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Compile time vs. runtime</td>
+                            <td>tsc checks types before the program ever runs;
+                                runtime errors only appear once that line
+                                executes</td>
+                        </tr>
+                        <tr>
+                            <td>tsconfig.json</td>
+                            <td>Configures the compiler; created with
+                                <code>npx tsc --init</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>strict: true</td>
+                            <td>Turns on strictNullChecks, noImplicitAny, and
+                                other bug-catching checks</td>
+                        </tr>
+                        <tr>
+                            <td>Type annotation</td>
+                            <td><code>let name: string = 'Alice';</code></td>
+                        </tr>
+                        <tr>
+                            <td>Type inference</td>
+                            <td>TypeScript infers the type automatically from an
+                                initial value</td>
+                        </tr>
+                        <tr>
+                            <td>Tuple</td>
+                            <td>Fixed-length array where each position has a
+                                known type</td>
+                        </tr>
+                        <tr>
+                            <td>any vs. unknown</td>
+                            <td><code>any</code> disables checking entirely;
+                                <code>unknown</code> requires narrowing first
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>void vs. never</td>
+                            <td><code>void</code> = returns nothing;
+                                <code>never</code> = never returns at all
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>TypeScript Course &bull; Module 1 of 4: Foundations and
+                Configuration</p>
+            <p>Full course reference: <a
+                    href="typescript-quick-guide.html">TypeScript Quick
+                    Guide</a> &bull; Next: <a
+                    href="typescript-module-2-functions-objects.html">Module 2
+                    &rarr;</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

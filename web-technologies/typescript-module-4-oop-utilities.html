@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Object-Oriented Patterns and Utilities</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3178C6;
+            --primary-dark: #1E4E89;
+            --primary-light: #BFDBFE;
+            --accent: #7C3AED;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #0F172A;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #F8FAFC;
+            --code-bg: #1E293B;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #3178C6 0%, #1E4E89 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #94A3B8;
+        }
+
+        .module-badge-inline {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(49, 120, 198, 0.25);
+            color: #93C5FD;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(49, 120, 198, 0.4);
+        }
+
+        .nav-pill:hover {
+            background: rgba(49, 120, 198, 0.45);
+            color: white;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1E293B 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: white;
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #93C5FD;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #CBD5E1;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-banner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-banner ul {
+            color: #CBD5E1;
+            margin: 0 0 12px 22px;
+        }
+
+        .intro-banner li {
+            margin-bottom: 6px;
+        }
+
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .intro-meta span {
+            background: rgba(49, 120, 198, 0.25);
+            border: 1px solid rgba(49, 120, 198, 0.4);
+            color: #93C5FD;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        .prereq-box {
+            background: #F1F5F9;
+            border: 1px dashed #94A3B8;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 30px;
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        .assessment-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px dashed #D97706;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .assessment-box::before {
+            content: "📝 ";
+            font-size: 1.1rem;
+        }
+
+        .core-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 14px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+
+        .core-box strong {
+            color: #047857;
+        }
+
+        .fyi-box {
+            background: #F1F5F9;
+            border-left: 5px solid #94A3B8;
+            padding: 14px 20px;
+            border-radius: 0 10px 10px 0;
+            margin: 20px 0;
+            font-size: 0.95rem;
+            color: #475569;
+        }
+
+        .fyi-box strong {
+            color: #334155;
+        }
+
+        .review-banner {
+            background: linear-gradient(135deg, #F1F5F9 0%, #E2E8F0 100%);
+            border: 2px dashed #94A3B8;
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 20px 0 30px 0;
+            font-size: 0.98rem;
+            color: #334155;
+        }
+
+        .review-banner::before {
+            content: "🔁 ";
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F1F5F9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #CBD5E1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+            font-style: italic;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        pre .func {
+            color: #DCDCAA;
+        }
+
+        pre .num {
+            color: #B5CEA8;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .var {
+            color: #9CDCFE;
+        }
+
+        pre .type {
+            color: #4EC9B0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #F8FAFC;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #0F172A;
+        }
+
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #93C5FD;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #1E293B;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #334155;
+        }
+
+        .quick-ref td {
+            color: #CBD5E1;
+            border-color: #334155;
+        }
+
+        .quick-ref tr:hover {
+            background: #263449;
+        }
+
+        .quick-ref code {
+            background: #0F172A;
+            color: #93C5FD;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid var(--warning);
+        }
+
+        .keyword-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 18px 0 25px 0;
+        }
+
+        .keyword-chip {
+            background: #EFF6FF;
+            border: 1px solid var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 0.88rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+        }
+
+        .schedule-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px 0;
+        }
+
+        .schedule-chip {
+            flex: 1;
+            min-width: 150px;
+            background: #F8FAFC;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .schedule-chip.current {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        }
+
+        .schedule-chip .chip-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .schedule-chip .chip-days {
+            font-size: 0.78rem;
+            color: #64748B;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #BFDBFE;
+        }
+
+        @media (max-width: 680px) {
+            main {
+                padding: 25px 20px;
+            }
+
+            .intro-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="module-badge-inline">MODULE 4 OF 4</div>
+        <h1>Object-Oriented Patterns and Utilities</h1>
+        <p>Classes, practical patterns, and review</p>
+        <nav class="nav-pills">
+            <a href="#section-classes" class="nav-pill">Classes</a>
+            <a href="#section-patterns" class="nav-pill">Patterns &amp;
+                Utilities</a>
+            <a href="#section-wrapup" class="nav-pill">Wrap-Up &amp; Review</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <div class="intro-banner">
+                <div class="badge">M4</div>
+                <div>
+                    <h2>Module 4: Object-Oriented Patterns and Utilities</h2>
+                    <p><strong>Objective:</strong> Students will build classes
+                        with proper access control, apply common type-safety
+                        patterns (assertions, non-null assertions, utility
+                        types), and consolidate the full course into a working
+                        understanding of migrating plain JavaScript to
+                        TypeScript.</p>
+                    <p><strong>Key Topics:</strong></p>
+                    <ul>
+                        <li>Classes: typed properties, access modifiers,
+                            constructor shorthand, <code>implements</code></li>
+                        <li>Type assertions and the non-null assertion operator
+                        </li>
+                        <li>Built-in utility types (<code>Partial</code>,
+                            <code>Pick</code>, <code>Omit</code>,
+                            <code>Record</code>, etc.)
+                        </li>
+                        <li>Course wrap-up: JavaScript-to-TypeScript migration
+                            patterns (review)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="schedule-strip">
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 1</div>
+                    <div class="chip-days">Foundations</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 2</div>
+                    <div class="chip-days">Functions &amp; Objects
+                    </div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 3</div>
+                    <div class="chip-days">Advanced Types</div>
+                </div>
+                <div class="schedule-chip current">
+                    <div class="chip-title">Module 4</div>
+                    <div class="chip-days">OOP &amp; Utilities
+                    </div>
+                </div>
+            </div>
+
+            <div class="prereq-box">
+                <strong>Before this module:</strong> you should be comfortable
+                with union types, narrowing, and generics from Module 3.
+            </div>
+
+            <div class="assessment-box">
+                <strong>Assessment:</strong> A Module 4 test and assignment
+                covering the <em>core</em> material below (Classes and the
+                highlighted parts of Practical Patterns) will be provided
+                separately.
+            </div>
+
+            <!-- ===================== SECTION 8 ===================== -->
+            <h2 id="section-classes">🏛️ Classes</h2>
+
+            <p>TypeScript classes extend JavaScript ES6 classes with access
+                modifiers, typed properties, and the <code>implements</code>
+                keyword. If you've already seen JavaScript classes, most of this
+                will look familiar with a few additions.</p>
+
+            <h3>Typed Properties and Access Modifiers</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Modifier</th>
+                        <th>Accessible From</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>public</code> (default)</td>
+                        <td>Anywhere &mdash; the property is part of the public
+                            API</td>
+                    </tr>
+                    <tr>
+                        <td><code>private</code></td>
+                        <td>Only from within the declaring class</td>
+                    </tr>
+                    <tr>
+                        <td><code>protected</code></td>
+                        <td>The declaring class and any subclasses</td>
+                    </tr>
+                    <tr>
+                        <td><code>readonly</code></td>
+                        <td>Can be set in the constructor, never reassigned
+                            afterward</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">class</span> <span class="type">BankAccount</span> {
+  owner: <span class="type">string</span>;                    <span class="comment">// public by default</span>
+  <span class="keyword">private</span> balance: <span class="type">number</span>;           <span class="comment">// only accessible within this class</span>
+  <span class="keyword">protected</span> id: <span class="type">string</span>;               <span class="comment">// accessible in this class and subclasses</span>
+  <span class="keyword">readonly</span> createdAt: <span class="type">Date</span>;           <span class="comment">// can be set in constructor, never changed</span>
+
+  <span class="func">constructor</span>(<span class="var">owner</span>: <span class="type">string</span>, <span class="var">initialBalance</span>: <span class="type">number</span>) {
+    <span class="keyword">this</span>.owner = <span class="var">owner</span>;
+    <span class="keyword">this</span>.balance = <span class="var">initialBalance</span>;
+    <span class="keyword">this</span>.id = <span class="var">Math</span>.<span class="func">random</span>().<span class="func">toString</span>(<span class="num">36</span>).<span class="func">slice</span>(<span class="num">2</span>);
+    <span class="keyword">this</span>.createdAt = <span class="keyword">new</span> <span class="func">Date</span>();
+  }
+
+  <span class="func">deposit</span>(<span class="var">amount</span>: <span class="type">number</span>): <span class="type">void</span> {
+    <span class="keyword">if</span> (<span class="var">amount</span> &lt;= <span class="num">0</span>) <span class="keyword">throw</span> <span class="keyword">new</span> <span class="func">Error</span>(<span class="string">'Amount must be positive'</span>);
+    <span class="keyword">this</span>.balance += <span class="var">amount</span>;
+  }
+
+  <span class="func">getBalance</span>(): <span class="type">number</span> {
+    <span class="keyword">return</span> <span class="keyword">this</span>.balance;
+  }
+}
+
+<span class="keyword">const</span> <span class="var">account</span> = <span class="keyword">new</span> <span class="func">BankAccount</span>(<span class="string">'Alice'</span>, <span class="num">1000</span>);
+<span class="var">account</span>.<span class="func">deposit</span>(<span class="num">500</span>);
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">account</span>.<span class="func">getBalance</span>()); <span class="comment">// 1500</span>
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">account</span>.balance);      <span class="comment">// Error: 'balance' is private</span></code></pre>
+
+            <h3>Constructor Shorthand</h3>
+            <p>TypeScript has a handy shorthand: if you prefix a constructor
+                parameter with an access modifier, it automatically creates and
+                assigns the corresponding property.</p>
+
+            <pre><code><span class="comment">// Verbose version</span>
+<span class="keyword">class</span> <span class="type">Point</span> {
+  <span class="keyword">public</span> x: <span class="type">number</span>;
+  <span class="keyword">public</span> y: <span class="type">number</span>;
+  <span class="func">constructor</span>(<span class="var">x</span>: <span class="type">number</span>, <span class="var">y</span>: <span class="type">number</span>) {
+    <span class="keyword">this</span>.x = <span class="var">x</span>;
+    <span class="keyword">this</span>.y = <span class="var">y</span>;
+  }
+}
+
+<span class="comment">// Shorthand - identical result in fewer lines</span>
+<span class="keyword">class</span> <span class="type">Point</span> {
+  <span class="func">constructor</span>(<span class="keyword">public</span> <span class="var">x</span>: <span class="type">number</span>, <span class="keyword">public</span> <span class="var">y</span>: <span class="type">number</span>) {}
+}</code></pre>
+
+            <h3>Implementing an Interface</h3>
+            <p>A class can declare that it <code>implements</code> an interface,
+                which forces it to include all required properties and methods.
+            </p>
+
+            <pre><code><span class="keyword">interface</span> <span class="type">Printable</span> {
+  <span class="func">print</span>(): <span class="type">void</span>;
+  <span class="func">getLabel</span>(): <span class="type">string</span>;
+}
+
+<span class="keyword">class</span> <span class="type">Invoice</span> <span class="keyword">implements</span> <span class="type">Printable</span> {
+  <span class="func">constructor</span>(<span class="keyword">private</span> <span class="var">id</span>: <span class="type">string</span>, <span class="keyword">private</span> <span class="var">amount</span>: <span class="type">number</span>) {}
+
+  <span class="func">print</span>(): <span class="type">void</span> {
+    <span class="var">console</span>.<span class="func">log</span>(`Invoice #${<span class="keyword">this</span>.id}: $${<span class="keyword">this</span>.amount}`);
+  }
+
+  <span class="func">getLabel</span>(): <span class="type">string</span> {
+    <span class="keyword">return</span> `INV-${<span class="keyword">this</span>.id}`;
+  }
+}</code></pre>
+
+            <!-- ===================== SECTION 9 ===================== -->
+            <h2 id="section-patterns">💡 Practical Tips and Common Patterns</h2>
+
+            <p>This section is a mix of everyday tools and background knowledge.
+                The callouts below mark which parts are core, testable material
+                for this module and which are useful context you're not
+                responsible for on the assessment.</p>
+
+            <div class="core-box">
+                <strong>Core for Module 4 (testable):</strong> Type Assertions,
+                the Non-Null Assertion Operator, and the built-in Utility Types.
+            </div>
+
+            <h3>Type Assertions</h3>
+            <p>Occasionally TypeScript can't infer the specific type you know a
+                value to be. A <strong>type assertion</strong> tells the
+                compiler "treat this as type X". Use them sparingly &mdash; they
+                bypass type checking.</p>
+
+            <pre><code><span class="comment">// Use 'as' syntax (preferred)</span>
+<span class="keyword">const</span> <span class="var">input</span> = <span class="var">document</span>.<span class="func">getElementById</span>(<span class="string">'username'</span>) <span class="keyword">as</span> <span class="type">HTMLInputElement</span>;
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">input</span>.value);
+
+<span class="comment">// Avoid - this doesn't actually convert the value,</span>
+<span class="comment">// it just tells the compiler to stop complaining</span>
+<span class="keyword">const</span> <span class="var">maybeNumber</span> = (<span class="var">someValue</span> <span class="keyword">as</span> <span class="type">any</span>) <span class="keyword">as</span> <span class="type">number</span>;</code></pre>
+
+            <h3>The Non-Null Assertion Operator</h3>
+            <p>If you are certain a value is not <code>null</code> or
+                <code>undefined</code> but TypeScript can't prove it, use the
+                <code>!</code> postfix operator.
+            </p>
+
+            <pre><code><span class="comment">// TypeScript thinks querySelector can return null</span>
+<span class="keyword">const</span> <span class="var">element</span> = <span class="var">document</span>.<span class="func">querySelector</span>(<span class="string">'.my-class'</span>);
+<span class="var">element</span>.textContent = <span class="string">'Hello'</span>; <span class="comment">// Error: 'element' is possibly null</span>
+
+<span class="comment">// Tell TypeScript it won't be null</span>
+<span class="keyword">const</span> <span class="var">element</span> = <span class="var">document</span>.<span class="func">querySelector</span>(<span class="string">'.my-class'</span>)!;
+<span class="var">element</span>.textContent = <span class="string">'Hello'</span>; <span class="comment">// OK</span></code></pre>
+
+            <div class="warning-box">
+                The non-null assertion operator (<code>!</code>) does not add
+                any runtime check. If the value is actually <code>null</code> at
+                runtime, you will get a <code>TypeError</code>. Only use it when
+                you are genuinely certain.
+            </div>
+
+            <h3>Useful Built-In Utility Types</h3>
+            <p>TypeScript ships with a set of generic utility types that let you
+                derive new types from existing ones without rewriting anything:
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Utility Type</th>
+                        <th>What It Does</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Partial&lt;T&gt;</code></td>
+                        <td>All properties become optional</td>
+                    </tr>
+                    <tr>
+                        <td><code>Required&lt;T&gt;</code></td>
+                        <td>All optional properties become required</td>
+                    </tr>
+                    <tr>
+                        <td><code>Pick&lt;T, K&gt;</code></td>
+                        <td>Keeps only the specified properties</td>
+                    </tr>
+                    <tr>
+                        <td><code>Omit&lt;T, K&gt;</code></td>
+                        <td>Removes the specified properties</td>
+                    </tr>
+                    <tr>
+                        <td><code>Readonly&lt;T&gt;</code></td>
+                        <td>All properties become read-only</td>
+                    </tr>
+                    <tr>
+                        <td><code>Record&lt;K, V&gt;</code></td>
+                        <td>Builds an object type with key and value types</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <pre><code><span class="keyword">interface</span> <span class="type">User</span> {
+  id: <span class="type">number</span>;
+  name: <span class="type">string</span>;
+  email: <span class="type">string</span>;
+  role: <span class="type">string</span>;
+}
+
+<span class="comment">// Partial&lt;T&gt; - all properties become optional</span>
+<span class="keyword">type</span> <span class="type">UserUpdate</span> = <span class="type">Partial</span>&lt;<span class="type">User</span>&gt;;
+<span class="comment">// { id?: number; name?: string; email?: string; role?: string; }</span>
+
+<span class="comment">// Pick&lt;T, K&gt; - keep only specified properties</span>
+<span class="keyword">type</span> <span class="type">UserPreview</span> = <span class="type">Pick</span>&lt;<span class="type">User</span>, <span class="string">'id'</span> | <span class="string">'name'</span>&gt;;
+<span class="comment">// { id: number; name: string; }</span>
+
+<span class="comment">// Omit&lt;T, K&gt; - remove specified properties</span>
+<span class="keyword">type</span> <span class="type">PublicUser</span> = <span class="type">Omit</span>&lt;<span class="type">User</span>, <span class="string">'role'</span>&gt;;
+
+<span class="comment">// Record&lt;K, V&gt; - build an object type with key and value types</span>
+<span class="keyword">type</span> <span class="type">RolePermissions</span> = <span class="type">Record</span>&lt;<span class="type">string</span>, <span class="type">boolean</span>&gt;;
+<span class="keyword">const</span> <span class="var">permissions</span>: <span class="type">RolePermissions</span> = { read: <span class="keyword">true</span>, write: <span class="keyword">false</span> };</code></pre>
+
+            <div class="fyi-box">
+                <strong>Good to know &mdash; not tested this module:</strong>
+                Enums and working with third-party library types below are
+                useful for real-world projects but are not part of the Module 4
+                assessment.
+            </div>
+
+            <h3>Enums</h3>
+            <p>TypeScript's <code>enum</code> type lets you define a set of
+                named constants. There are two flavours &mdash; numeric (the
+                default) and string enums.</p>
+
+            <pre><code><span class="comment">// String enum - preferred because values are readable at runtime</span>
+<span class="keyword">enum</span> <span class="type">Status</span> {
+  Active = <span class="string">'ACTIVE'</span>,
+  Inactive = <span class="string">'INACTIVE'</span>,
+  Pending = <span class="string">'PENDING'</span>,
+}
+
+<span class="keyword">function</span> <span class="func">processUser</span>(<span class="var">status</span>: <span class="type">Status</span>) {
+  <span class="keyword">if</span> (<span class="var">status</span> === <span class="type">Status</span>.Active) {
+    <span class="var">console</span>.<span class="func">log</span>(<span class="string">'User is active'</span>);
+  }
+}
+
+<span class="func">processUser</span>(<span class="type">Status</span>.Active); <span class="comment">// OK</span>
+<span class="func">processUser</span>(<span class="string">'ACTIVE'</span>);   <span class="comment">// Error - must use the enum value</span></code></pre>
+
+            <h3>Working With Third-Party Libraries</h3>
+            <p>Many popular npm packages ship with built-in TypeScript types.
+                For those that don't, the <strong>DefinitelyTyped</strong>
+                project provides community-maintained type definitions that you
+                install separately:</p>
+
+            <pre><code><span class="comment"># Types included in the package (e.g., axios, zod, prisma)</span>
+npm install axios
+
+<span class="comment"># Types installed separately via @types/</span>
+npm install express
+npm install --save-dev @types/express</code></pre>
+
+            <div class="success-box">
+                Once <code>@types/express</code> is installed, TypeScript
+                automatically picks up the types and you get full autocomplete
+                and type checking for Express.
+            </div>
+
+            <!-- ===================== SECTION 10 (REFRAMED) ===================== -->
+            <h2 id="section-wrapup">🔁 Module 4 Wrap-Up &amp; Course Review</h2>
+
+            <div class="review-banner">
+                <strong>This section is review, not new testable
+                    content.</strong> It consolidates everything from Modules
+                1&ndash;4 into a single JavaScript-to-TypeScript reference. Use
+                it to study for a cumulative final assessment if your instructor
+                gives one, but nothing here introduces a new topic.
+            </div>
+
+            <p>Here is a quick reference of common JavaScript patterns and their
+                TypeScript equivalents.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>JavaScript</th>
+                        <th>TypeScript</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>let x = 5</code></td>
+                        <td><code>let x: number = 5</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>function add(a, b) {...}</code></td>
+                        <td><code>function add(a: number, b: number): number {...}</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>const users = []</code></td>
+                        <td><code>const users: User[] = []</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>{ name, age }</code></td>
+                        <td><code>interface User { name: string; age: number }</code>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>x || defaultVal</code></td>
+                        <td><code>x ?? defaultVal</code> (nullish coalescing)
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><code>Array.isArray(x)</code></td>
+                        <td><code>x is T[]</code> (type predicate)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Migrating an Existing JS Project</h3>
+            <p>TypeScript is designed to be adopted gradually. A common
+                migration path:</p>
+            <ol>
+                <li>Add a <code>tsconfig.json</code> with
+                    <code>allowJs: true</code> and <code>checkJs: true</code> to
+                    get type checking in <code>.js</code> files without
+                    rewriting them
+                </li>
+                <li>Rename files from <code>.js</code> to <code>.ts</code> one
+                    at a time</li>
+                <li>Fix type errors as you go, starting with the most-used
+                    modules</li>
+                <li>Enable <code>strict: true</code> once the major files are
+                    converted</li>
+            </ol>
+
+            <div class="tip-box">
+                The TypeScript handbook at <code>typescriptlang.org/docs</code>
+                is the best ongoing reference. The playground at
+                <code>typescriptlang.org/play</code> lets you experiment with
+                TypeScript in the browser with instant feedback &mdash; no setup
+                required.
+            </div>
+
+            <h3>Next Steps (Beyond This Course)</h3>
+            <p>This course has covered the foundations across all four modules.
+                Once you are comfortable with these concepts, explore:</p>
+            <div class="keyword-grid">
+                <div class="keyword-chip">Type guards</div>
+                <div class="keyword-chip">instanceof</div>
+                <div class="keyword-chip">in operator</div>
+                <div class="keyword-chip">Mapped types</div>
+                <div class="keyword-chip">Conditional types</div>
+                <div class="keyword-chip">.d.ts files</div>
+                <div class="keyword-chip">Decorators</div>
+                <div class="keyword-chip">TS with React</div>
+            </div>
+
+            <!-- ===================== MODULE SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Module 4 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Access modifiers</td>
+                            <td><code>public</code> / <code>private</code> /
+                                <code>protected</code> / <code>readonly</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Constructor shorthand</td>
+                            <td><code>constructor(public x: number, public y: number) {}</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>implements</td>
+                            <td>Forces a class to satisfy an interface's shape
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Type assertion</td>
+                            <td><code>value as Type</code> &mdash; use
+                                sparingly, bypasses checking</td>
+                        </tr>
+                        <tr>
+                            <td>Non-null assertion</td>
+                            <td><code>value!</code> &mdash; tells the compiler a
+                                value isn't null; no runtime check</td>
+                        </tr>
+                        <tr>
+                            <td>Utility types</td>
+                            <td><code>Partial</code>, <code>Required</code>,
+                                <code>Pick</code>, <code>Omit</code>,
+                                <code>Readonly</code>, <code>Record</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Enums (FYI)</td>
+                            <td>Named constants; prefer string enums for
+                                readable runtime values</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>TypeScript Course &bull; Module 4 of 4: Object-Oriented Patterns
+                and Utilities</p>
+            <p>Full course reference: <a
+                    href="typescript-quick-guide.html">TypeScript Quick
+                    Guide</a> &bull; <a
+                    href="typescript-module-3-advanced-types.html">&larr; Module
+                    3</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

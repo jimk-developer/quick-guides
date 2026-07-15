@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2: Functions and Object Shaping</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3178C6;
+            --primary-dark: #1E4E89;
+            --primary-light: #BFDBFE;
+            --accent: #7C3AED;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #0F172A;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #F8FAFC;
+            --code-bg: #1E293B;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #3178C6 0%, #1E4E89 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #94A3B8;
+        }
+
+        .module-badge-inline {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(49, 120, 198, 0.25);
+            color: #93C5FD;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(49, 120, 198, 0.4);
+        }
+
+        .nav-pill:hover {
+            background: rgba(49, 120, 198, 0.45);
+            color: white;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1E293B 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: white;
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #93C5FD;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #CBD5E1;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-banner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-banner ul {
+            color: #CBD5E1;
+            margin: 0 0 12px 22px;
+        }
+
+        .intro-banner li {
+            margin-bottom: 6px;
+        }
+
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .intro-meta span {
+            background: rgba(49, 120, 198, 0.25);
+            border: 1px solid rgba(49, 120, 198, 0.4);
+            color: #93C5FD;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        .prereq-box {
+            background: #F1F5F9;
+            border: 1px dashed #94A3B8;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 30px;
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        .assessment-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px dashed #D97706;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .assessment-box::before {
+            content: "📝 ";
+            font-size: 1.1rem;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F1F5F9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #CBD5E1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+            font-style: italic;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        pre .func {
+            color: #DCDCAA;
+        }
+
+        pre .num {
+            color: #B5CEA8;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .var {
+            color: #9CDCFE;
+        }
+
+        pre .type {
+            color: #4EC9B0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #F8FAFC;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #0F172A;
+        }
+
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #93C5FD;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #1E293B;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #334155;
+        }
+
+        .quick-ref td {
+            color: #CBD5E1;
+            border-color: #334155;
+        }
+
+        .quick-ref tr:hover {
+            background: #263449;
+        }
+
+        .quick-ref code {
+            background: #0F172A;
+            color: #93C5FD;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid var(--warning);
+        }
+
+        .schedule-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px 0;
+        }
+
+        .schedule-chip {
+            flex: 1;
+            min-width: 150px;
+            background: #F8FAFC;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .schedule-chip.current {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        }
+
+        .schedule-chip .chip-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .schedule-chip .chip-days {
+            font-size: 0.78rem;
+            color: #64748B;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #BFDBFE;
+        }
+
+        @media (max-width: 680px) {
+            main {
+                padding: 25px 20px;
+            }
+
+            .intro-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="module-badge-inline">MODULE 2 OF 4</div>
+        <h1>Functions and Object Shaping</h1>
+        <p>Typed function contracts and object shapes</p>
+        <nav class="nav-pills">
+            <a href="#section-functions" class="nav-pill">Functions</a>
+            <a href="#section-objects" class="nav-pill">Object Types</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <div class="intro-banner">
+                <div class="badge">M2</div>
+                <div>
+                    <h2>Module 2: Functions and Object Shaping</h2>
+                    <p><strong>Objective:</strong> Students will strictly type
+                        function inputs and outputs, and differentiate between
+                        Interfaces and Type Aliases.</p>
+                    <p><strong>Key Topics:</strong></p>
+                    <ul>
+                        <li>Parameter and return types, optional parameters, and
+                            rest parameters</li>
+                        <li>Function types and callbacks</li>
+                        <li>Type Aliases vs. Interfaces</li>
+                        <li>Optional and readonly properties, and index
+                            signatures</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="schedule-strip">
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 1</div>
+                    <div class="chip-days">Foundations</div>
+                </div>
+                <div class="schedule-chip current">
+                    <div class="chip-title">Module 2</div>
+                    <div class="chip-days">Functions &amp; Objects</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 3</div>
+                    <div class="chip-days">Advanced Types</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 4</div>
+                    <div class="chip-days">OOP &amp; Utilities</div>
+                </div>
+            </div>
+
+            <div class="prereq-box">
+                <strong>Before this module:</strong> you should be comfortable
+                with type annotations, type inference, and the special types
+                (<code>any</code>, <code>unknown</code>, <code>void</code>,
+                <code>never</code>) from Module 1. This module builds directly
+                on those.
+            </div>
+
+            <div class="assessment-box">
+                <strong>Assessment:</strong> A Module 2 test and assignment
+                covering this material will be provided separately.
+            </div>
+
+            <!-- ===================== SECTION 4 ===================== -->
+            <h2 id="section-functions">🧩 Functions</h2>
+
+            <p>Functions in TypeScript work exactly like JavaScript functions,
+                but you can annotate every parameter and the return type. This
+                makes function signatures self-documenting and lets the compiler
+                verify that callers pass the right arguments.</p>
+
+            <h3>Parameter and Return Types</h3>
+            <pre><code><span class="comment">// Annotate parameters and return type</span>
+<span class="keyword">function</span> <span class="func">add</span>(<span class="var">a</span>: <span class="type">number</span>, <span class="var">b</span>: <span class="type">number</span>): <span class="type">number</span> {
+  <span class="keyword">return</span> <span class="var">a</span> + <span class="var">b</span>;
+}
+
+<span class="comment">// Arrow functions work the same way</span>
+<span class="keyword">const</span> <span class="var">multiply</span> = (<span class="var">a</span>: <span class="type">number</span>, <span class="var">b</span>: <span class="type">number</span>): <span class="type">number</span> =&gt; <span class="var">a</span> * <span class="var">b</span>;
+
+<span class="comment">// TypeScript can often infer the return type</span>
+<span class="keyword">function</span> <span class="func">subtract</span>(<span class="var">a</span>: <span class="type">number</span>, <span class="var">b</span>: <span class="type">number</span>) {
+  <span class="keyword">return</span> <span class="var">a</span> - <span class="var">b</span>; <span class="comment">// inferred return type: number</span>
+}</code></pre>
+
+            <h3>Optional and Default Parameters</h3>
+            <pre><code><span class="comment">// Optional parameter - add a '?' after the name</span>
+<span class="keyword">function</span> <span class="func">greet</span>(<span class="var">name</span>: <span class="type">string</span>, <span class="var">greeting</span>?: <span class="type">string</span>): <span class="type">string</span> {
+  <span class="keyword">return</span> `${<span class="var">greeting</span> ?? <span class="string">'Hello'</span>}, ${<span class="var">name</span>}!`;
+}
+
+<span class="func">greet</span>(<span class="string">'Alice'</span>);        <span class="comment">// 'Hello, Alice!'</span>
+<span class="func">greet</span>(<span class="string">'Alice'</span>, <span class="string">'Hi'</span>);  <span class="comment">// 'Hi, Alice!'</span>
+
+<span class="comment">// Default parameter - same as plain JavaScript</span>
+<span class="keyword">function</span> <span class="func">createUser</span>(<span class="var">name</span>: <span class="type">string</span>, <span class="var">role</span>: <span class="type">string</span> = <span class="string">'viewer'</span>) {
+  <span class="keyword">return</span> { <span class="var">name</span>, <span class="var">role</span> };
+}</code></pre>
+
+            <h3>Rest Parameters</h3>
+            <pre><code><span class="keyword">function</span> <span class="func">sum</span>(...<span class="var">numbers</span>: <span class="type">number</span>[]): <span class="type">number</span> {
+  <span class="keyword">return</span> <span class="var">numbers</span>.<span class="func">reduce</span>((<span class="var">total</span>, <span class="var">n</span>) =&gt; <span class="var">total</span> + <span class="var">n</span>, <span class="num">0</span>);
+}
+
+<span class="func">sum</span>(<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>); <span class="comment">// 10</span></code></pre>
+
+            <h3>Function Types</h3>
+            <p>You can describe the shape of a function using a type alias,
+                which is useful when passing functions as arguments (callbacks).
+            </p>
+
+            <pre><code><span class="comment">// Define a function type</span>
+<span class="keyword">type</span> <span class="type">Transformer</span> = (<span class="var">value</span>: <span class="type">string</span>) =&gt; <span class="type">string</span>;
+
+<span class="comment">// Use it as a parameter type</span>
+<span class="keyword">function</span> <span class="func">applyToAll</span>(<span class="var">items</span>: <span class="type">string</span>[], <span class="var">fn</span>: <span class="type">Transformer</span>): <span class="type">string</span>[] {
+  <span class="keyword">return</span> <span class="var">items</span>.<span class="func">map</span>(<span class="var">fn</span>);
+}
+
+<span class="keyword">const</span> <span class="var">result</span> = <span class="func">applyToAll</span>([<span class="string">'hello'</span>, <span class="string">'world'</span>], <span class="var">s</span> =&gt; <span class="var">s</span>.<span class="func">toUpperCase</span>());
+<span class="comment">// ['HELLO', 'WORLD']</span></code></pre>
+
+            <h3>Overloads (Brief Intro)</h3>
+            <p>TypeScript lets you declare multiple signatures for a function
+                that behaves differently based on its arguments. The
+                implementation signature is not visible to callers.</p>
+
+            <pre><code><span class="comment">// Two overload signatures</span>
+<span class="keyword">function</span> <span class="func">format</span>(<span class="var">value</span>: <span class="type">number</span>): <span class="type">string</span>;
+<span class="keyword">function</span> <span class="func">format</span>(<span class="var">value</span>: <span class="type">string</span>): <span class="type">string</span>;
+
+<span class="comment">// One implementation that handles both</span>
+<span class="keyword">function</span> <span class="func">format</span>(<span class="var">value</span>: <span class="type">number</span> | <span class="type">string</span>): <span class="type">string</span> {
+  <span class="keyword">return</span> <span class="keyword">typeof</span> <span class="var">value</span> === <span class="string">'number'</span>
+    ? <span class="var">value</span>.<span class="func">toFixed</span>(<span class="num">2</span>)
+    : <span class="var">value</span>.<span class="func">trim</span>();
+}</code></pre>
+
+            <!-- ===================== SECTION 5 ===================== -->
+            <h2 id="section-objects">🗂️ Object Types</h2>
+
+            <p>In JavaScript, objects are everywhere. TypeScript gives you two
+                primary tools for describing the shape of an object:
+                <strong>interfaces</strong> and <strong>type aliases</strong>.
+                Both are powerful, and for most cases they are interchangeable.
+            </p>
+
+            <h3>Type Aliases</h3>
+            <p>A type alias gives a name to any type &mdash; not just object
+                shapes, but also unions, primitives, and more.</p>
+
+            <pre><code><span class="keyword">type</span> <span class="type">Point</span> = {
+  x: <span class="type">number</span>;
+  y: <span class="type">number</span>;
+};
+
+<span class="keyword">type</span> <span class="type">ID</span> = <span class="type">string</span> | <span class="type">number</span>; <span class="comment">// unions too</span>
+
+<span class="keyword">const</span> <span class="var">origin</span>: <span class="type">Point</span> = { x: <span class="num">0</span>, y: <span class="num">0</span> };</code></pre>
+
+            <h3>Interfaces</h3>
+            <p>An interface describes the shape of an object. It looks similar
+                to a type alias for objects but has a couple of important
+                differences: interfaces can be <strong>extended</strong>
+                (inherited from) and merged across multiple declarations.</p>
+
+            <pre><code><span class="keyword">interface</span> <span class="type">User</span> {
+  id: <span class="type">number</span>;
+  name: <span class="type">string</span>;
+  email: <span class="type">string</span>;
+}
+
+<span class="comment">// Extending an interface</span>
+<span class="keyword">interface</span> <span class="type">Admin</span> <span class="keyword">extends</span> <span class="type">User</span> {
+  permissions: <span class="type">string</span>[];
+}
+
+<span class="keyword">const</span> <span class="var">admin</span>: <span class="type">Admin</span> = {
+  id: <span class="num">1</span>,
+  name: <span class="string">'Alice'</span>,
+  email: <span class="string">'alice@example.com'</span>,
+  permissions: [<span class="string">'read'</span>, <span class="string">'write'</span>, <span class="string">'delete'</span>],
+};</code></pre>
+
+            <h3>Optional and Readonly Properties</h3>
+            <pre><code><span class="keyword">interface</span> <span class="type">Config</span> {
+  host: <span class="type">string</span>;
+  port: <span class="type">number</span>;
+  debug?: <span class="type">boolean</span>;          <span class="comment">// optional - may be undefined</span>
+  <span class="keyword">readonly</span> apiKey: <span class="type">string</span>; <span class="comment">// readonly - cannot be reassigned after creation</span>
+}
+
+<span class="keyword">const</span> <span class="var">config</span>: <span class="type">Config</span> = {
+  host: <span class="string">'localhost'</span>,
+  port: <span class="num">3000</span>,
+  apiKey: <span class="string">'abc-123'</span>,
+};
+
+<span class="var">config</span>.debug = <span class="keyword">true</span>;    <span class="comment">// OK (optional, but allowed to set)</span>
+<span class="var">config</span>.apiKey = <span class="string">'xyz'</span>; <span class="comment">// Error: Cannot assign to 'apiKey' - it is read-only</span></code></pre>
+
+            <h3>Index Signatures</h3>
+            <p>When you don't know the property names in advance but you do know
+                the value types, use an index signature.</p>
+
+            <pre><code><span class="keyword">interface</span> <span class="type">StringMap</span> {
+  [key: <span class="type">string</span>]: <span class="type">string</span>;
+}
+
+<span class="keyword">const</span> <span class="var">env</span>: <span class="type">StringMap</span> = {
+  NODE_ENV: <span class="string">'production'</span>,
+  PORT: <span class="string">'3000'</span>,
+};</code></pre>
+
+            <h3>Interface vs Type Alias &mdash; When to Use Which</h3>
+            <div class="comparison">
+                <div class="comparison-item good">
+                    <h4>✅ interface</h4>
+                    <p>Preferred for object shapes. More explicit about intent,
+                        supports <code>extends</code>, and declarations of the
+                        same name automatically merge.</p>
+                </div>
+                <div class="comparison-item caution">
+                    <h4>⚙️ type</h4>
+                    <p>Reach for a type alias when you need union types,
+                        intersection types, or to name a primitive or tuple.</p>
+                </div>
+            </div>
+
+            <pre><code><span class="comment">// Prefer interface for object shapes</span>
+<span class="keyword">interface</span> <span class="type">Product</span> { id: <span class="type">number</span>; name: <span class="type">string</span>; }
+
+<span class="comment">// Use type for unions or complex compositions</span>
+<span class="keyword">type</span> <span class="type">Status</span> = <span class="string">'active'</span> | <span class="string">'inactive'</span> | <span class="string">'pending'</span>;
+<span class="keyword">type</span> <span class="type">Result</span>&lt;<span class="type">T</span>&gt; = { data: <span class="type">T</span> } | { error: <span class="type">string</span> };</code></pre>
+
+            <!-- ===================== MODULE SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Module 2 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Parameter/return types</td>
+                            <td><code>function add(a: number, b: number): number</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Optional parameter</td>
+                            <td><code>greeting?: string</code> &mdash; caller
+                                may omit it</td>
+                        </tr>
+                        <tr>
+                            <td>Default parameter</td>
+                            <td><code>role: string = 'viewer'</code></td>
+                        </tr>
+                        <tr>
+                            <td>Rest parameter</td>
+                            <td><code>...numbers: number[]</code> &mdash;
+                                collects any number of arguments</td>
+                        </tr>
+                        <tr>
+                            <td>Function type alias</td>
+                            <td><code>type Transformer = (value: string) =&gt; string;</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>interface</td>
+                            <td>Describes an object shape; supports
+                                <code>extends</code> and declaration merging
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>type alias</td>
+                            <td>Names any type, including unions, tuples, and
+                                primitives</td>
+                        </tr>
+                        <tr>
+                            <td>Optional / readonly property</td>
+                            <td><code>debug?: boolean</code> vs.
+                                <code>readonly apiKey: string</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Index signature</td>
+                            <td><code>[key: string]: string</code> &mdash;
+                                unknown property names, known value type</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>TypeScript Course &bull; Module 2 of 4: Functions and Object
+                Shaping</p>
+            <p>Full course reference: <a
+                    href="typescript-quick-guide.html">TypeScript Quick
+                    Guide</a> &bull; <a
+                    href="typescript-module-1-foundations.html">&larr; Module
+                    1</a> &bull; <a
+                    href="typescript-module-3-advanced-types.html">Module 3
+                    &rarr;</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

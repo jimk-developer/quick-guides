@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 3: Advanced Types and Data Flow</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3178C6;
+            --primary-dark: #1E4E89;
+            --primary-light: #BFDBFE;
+            --accent: #7C3AED;
+            --success: #10B981;
+            --danger: #EF4444;
+            --warning: #F97316;
+            --bg-dark: #0F172A;
+            --bg-light: #F8FAFC;
+            --text-dark: #0F172A;
+            --text-light: #F8FAFC;
+            --code-bg: #1E293B;
+            --border: #E2E8F0;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #3178C6 0%, #1E4E89 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #93C5FD 0%, #60A5FA 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #94A3B8;
+        }
+
+        .module-badge-inline {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .nav-pill {
+            background: rgba(49, 120, 198, 0.25);
+            color: #93C5FD;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(49, 120, 198, 0.4);
+        }
+
+        .nav-pill:hover {
+            background: rgba(49, 120, 198, 0.45);
+            color: white;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+            margin-top: 20px;
+        }
+
+        .intro-banner {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1E293B 100%);
+            color: var(--text-light);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+        }
+
+        .intro-banner .badge {
+            background: var(--primary);
+            color: white;
+            font-family: 'Merriweather', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .intro-banner h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.6rem;
+            color: #93C5FD;
+            margin-bottom: 10px;
+            border: none;
+            padding: 0;
+        }
+
+        .intro-banner p {
+            color: #CBD5E1;
+            font-size: 1rem;
+            margin-bottom: 12px;
+        }
+
+        .intro-banner p:last-child {
+            margin-bottom: 0;
+        }
+
+        .intro-banner ul {
+            color: #CBD5E1;
+            margin: 0 0 12px 22px;
+        }
+
+        .intro-banner li {
+            margin-bottom: 6px;
+        }
+
+        .intro-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .intro-meta span {
+            background: rgba(49, 120, 198, 0.25);
+            border: 1px solid rgba(49, 120, 198, 0.4);
+            color: #93C5FD;
+            font-size: 0.78rem;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 14px;
+        }
+
+        .prereq-box {
+            background: #F1F5F9;
+            border: 1px dashed #94A3B8;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 30px;
+            font-size: 0.92rem;
+            color: #475569;
+        }
+
+        h2 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.75rem;
+            color: var(--primary-dark);
+            margin: 55px 0 25px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
+            border-left: 5px solid var(--accent);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        .assessment-box {
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            border: 2px dashed #D97706;
+            padding: 20px 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+        }
+
+        .assessment-box::before {
+            content: "📝 ";
+            font-size: 1.1rem;
+        }
+
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            background: #F1F5F9;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #CBD5E1;
+            padding: 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+            font-size: 0.9rem;
+            line-height: 1.65;
+        }
+
+        pre code {
+            background: transparent;
+            color: inherit;
+            padding: 0;
+            font-size: inherit;
+        }
+
+        pre .tag {
+            color: #569CD6;
+        }
+
+        pre .attr {
+            color: #9CDCFE;
+        }
+
+        pre .string {
+            color: #CE9178;
+        }
+
+        pre .comment {
+            color: #6A9955;
+            font-style: italic;
+        }
+
+        pre .text {
+            color: #D4D4D4;
+        }
+
+        pre .keyword {
+            color: #C586C0;
+        }
+
+        pre .func {
+            color: #DCDCAA;
+        }
+
+        pre .num {
+            color: #B5CEA8;
+        }
+
+        pre .punct {
+            color: #D4D4D4;
+        }
+
+        pre .var {
+            color: #9CDCFE;
+        }
+
+        pre .type {
+            color: #4EC9B0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        th,
+        td {
+            padding: 14px 18px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.82rem;
+            letter-spacing: 0.5px;
+        }
+
+        tr:hover {
+            background: #F8FAFC;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        .syntax-box {
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+            border: 2px solid var(--primary);
+            border-radius: 12px;
+            padding: 22px;
+            margin: 22px 0;
+        }
+
+        .syntax-box h4 {
+            color: var(--primary-dark);
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .syntax-box pre {
+            margin: 0;
+            background: #0F172A;
+        }
+
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #93C5FD;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #1E293B;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #334155;
+        }
+
+        .quick-ref td {
+            color: #CBD5E1;
+            border-color: #334155;
+        }
+
+        .quick-ref tr:hover {
+            background: #263449;
+        }
+
+        .quick-ref code {
+            background: #0F172A;
+            color: #93C5FD;
+        }
+
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .comparison-item {
+            background: #F8FAFC;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .comparison-item h4 {
+            margin-top: 0;
+        }
+
+        .comparison-item.good {
+            border-left: 4px solid var(--success);
+        }
+
+        .comparison-item.caution {
+            border-left: 4px solid var(--warning);
+        }
+
+        .schedule-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0 30px 0;
+        }
+
+        .schedule-chip {
+            flex: 1;
+            min-width: 150px;
+            background: #F8FAFC;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            text-align: center;
+        }
+
+        .schedule-chip.current {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, #DBEAFE 0%, #BFDBFE 100%);
+        }
+
+        .schedule-chip .chip-title {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+        }
+
+        .schedule-chip .chip-days {
+            font-size: 0.78rem;
+            color: #64748B;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 20px;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #BFDBFE;
+        }
+
+        @media (max-width: 680px) {
+            main {
+                padding: 25px 20px;
+            }
+
+            .intro-banner {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+
+            h2 {
+                font-size: 1.45rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="module-badge-inline">MODULE 3 OF 4</div>
+        <h1>Advanced Types and Data Flow</h1>
+        <p>Union types, narrowing, and generics</p>
+        <nav class="nav-pills">
+            <a href="#section-unions" class="nav-pill">Unions &amp;
+                Narrowing</a>
+            <a href="#section-generics" class="nav-pill">Generics</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <div class="intro-banner">
+                <div class="badge">M3</div>
+                <div>
+                    <h2>Module 3: Advanced Types and Data Flow</h2>
+                    <p><strong>Objective:</strong> Students will model values
+                        that can take multiple forms using union types, safely
+                        narrow those types based on runtime checks, and write
+                        reusable, type-safe code with generics.</p>
+                    <p><strong>Key Topics:</strong></p>
+                    <ul>
+                        <li>Union types and literal types</li>
+                        <li>Narrowing with <code>typeof</code> and discriminated
+                            unions</li>
+                        <li>Generic functions, interfaces, and constraints</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="schedule-strip">
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 1</div>
+                    <div class="chip-days">Foundations</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 2</div>
+                    <div class="chip-days">Functions &amp; Objects</div>
+                </div>
+                <div class="schedule-chip current">
+                    <div class="chip-title">Module 3</div>
+                    <div class="chip-days">Advanced Types</div>
+                </div>
+                <div class="schedule-chip">
+                    <div class="chip-title">Module 4</div>
+                    <div class="chip-days">OOP &amp; Utilities</div>
+                </div>
+            </div>
+
+            <div class="prereq-box">
+                <strong>Before this module:</strong> you should be comfortable
+                writing typed function signatures and defining object shapes
+                with <code>interface</code> or <code>type</code> from Module 2.
+                Union types and generics both build on that vocabulary.
+            </div>
+
+            <div class="assessment-box">
+                <strong>Assessment:</strong> A Module 3 test and assignment
+                covering this material will be provided separately.
+            </div>
+
+            <!-- ===================== SECTION 6 ===================== -->
+            <h2 id="section-unions">🔀 Union Types and Narrowing</h2>
+
+            <p>A <strong>union type</strong> lets a variable hold one of several
+                types. This is the TypeScript equivalent of JavaScript's natural
+                flexibility &mdash; but with guardrails.</p>
+
+            <h3>Union Types</h3>
+            <pre><code><span class="comment">// A value that can be either a string or a number</span>
+<span class="keyword">type</span> <span class="type">StringOrNumber</span> = <span class="type">string</span> | <span class="type">number</span>;
+
+<span class="keyword">function</span> <span class="func">printId</span>(<span class="var">id</span>: <span class="type">StringOrNumber</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(<span class="string">'ID:'</span>, <span class="var">id</span>);
+}
+
+<span class="func">printId</span>(<span class="num">101</span>);       <span class="comment">// OK</span>
+<span class="func">printId</span>(<span class="string">'abc-99'</span>);  <span class="comment">// OK</span>
+<span class="func">printId</span>(<span class="keyword">true</span>);       <span class="comment">// Error</span></code></pre>
+
+            <h3>Narrowing With typeof</h3>
+            <p>When you have a union type, you often need to handle each case
+                differently. TypeScript understands control flow and narrows the
+                type inside an <code>if</code> block.</p>
+
+            <pre><code><span class="keyword">function</span> <span class="func">double</span>(<span class="var">value</span>: <span class="type">string</span> | <span class="type">number</span>): <span class="type">string</span> | <span class="type">number</span> {
+  <span class="keyword">if</span> (<span class="keyword">typeof</span> <span class="var">value</span> === <span class="string">'string'</span>) {
+    <span class="comment">// Inside here, TypeScript knows value is a string</span>
+    <span class="keyword">return</span> <span class="var">value</span>.<span class="func">repeat</span>(<span class="num">2</span>);
+  } <span class="keyword">else</span> {
+    <span class="comment">// Inside here, TypeScript knows value is a number</span>
+    <span class="keyword">return</span> <span class="var">value</span> * <span class="num">2</span>;
+  }
+}</code></pre>
+
+            <h3>Literal Types</h3>
+            <p>You can narrow a type down to specific values using literal
+                types. This is extremely useful for modelling state machines,
+                status fields, and direction enums.</p>
+
+            <pre><code><span class="keyword">type</span> <span class="type">Direction</span> = <span class="string">'north'</span> | <span class="string">'south'</span> | <span class="string">'east'</span> | <span class="string">'west'</span>;
+<span class="keyword">type</span> <span class="type">HttpMethod</span> = <span class="string">'GET'</span> | <span class="string">'POST'</span> | <span class="string">'PUT'</span> | <span class="string">'DELETE'</span>;
+
+<span class="keyword">function</span> <span class="func">move</span>(<span class="var">direction</span>: <span class="type">Direction</span>, <span class="var">steps</span>: <span class="type">number</span>) {
+  <span class="var">console</span>.<span class="func">log</span>(`Moving ${<span class="var">steps</span>} step(s) ${<span class="var">direction</span>}`);
+}
+
+<span class="func">move</span>(<span class="string">'north'</span>, <span class="num">3</span>); <span class="comment">// OK</span>
+<span class="func">move</span>(<span class="string">'up'</span>, <span class="num">3</span>);    <span class="comment">// Error: 'up' is not assignable to type 'Direction'</span></code></pre>
+
+            <h3>Discriminated Unions</h3>
+            <p>A common and powerful pattern: give each member of a union a
+                shared literal property (a <strong>discriminant</strong>) so you
+                can switch on it safely.</p>
+
+            <pre><code><span class="keyword">type</span> <span class="type">Circle</span> = { kind: <span class="string">'circle'</span>; radius: <span class="type">number</span> };
+<span class="keyword">type</span> <span class="type">Rectangle</span> = { kind: <span class="string">'rectangle'</span>; width: <span class="type">number</span>; height: <span class="type">number</span> };
+<span class="keyword">type</span> <span class="type">Shape</span> = <span class="type">Circle</span> | <span class="type">Rectangle</span>;
+
+<span class="keyword">function</span> <span class="func">area</span>(<span class="var">shape</span>: <span class="type">Shape</span>): <span class="type">number</span> {
+  <span class="keyword">switch</span> (<span class="var">shape</span>.kind) {
+    <span class="keyword">case</span> <span class="string">'circle'</span>:
+      <span class="keyword">return</span> <span class="var">Math</span>.PI * <span class="var">shape</span>.radius ** <span class="num">2</span>;
+    <span class="keyword">case</span> <span class="string">'rectangle'</span>:
+      <span class="keyword">return</span> <span class="var">shape</span>.width * <span class="var">shape</span>.height;
+  }
+}</code></pre>
+
+            <!-- ===================== SECTION 7 ===================== -->
+            <h2 id="section-generics">🧬 Generics</h2>
+
+            <p><strong>Generics</strong> let you write reusable code that works
+                with multiple types while still remaining type-safe. Think of
+                them as type parameters &mdash; placeholders that get filled in
+                when the function or class is actually used.</p>
+
+            <h3>The Problem Generics Solve</h3>
+            <p>Without generics, you'd have to either write one function per
+                type or resort to <code>any</code> and lose type safety:</p>
+
+            <pre><code><span class="comment">// Without generics - you lose the type</span>
+<span class="keyword">function</span> <span class="func">firstElement</span>(<span class="var">arr</span>: <span class="type">any</span>[]): <span class="type">any</span> {
+  <span class="keyword">return</span> <span class="var">arr</span>[<span class="num">0</span>];
+}
+
+<span class="keyword">const</span> <span class="var">first</span> = <span class="func">firstElement</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]); <span class="comment">// first has type 'any', not 'number'</span></code></pre>
+
+            <h3>A Generic Function</h3>
+            <div class="syntax-box">
+                <h4>Syntax: Generic Type Parameter</h4>
+                <pre><code><span class="keyword">function</span> <span class="func">name</span>&lt;<span class="type">T</span>&gt;(<span class="var">param</span>: <span class="type">T</span>): <span class="type">T</span> { <span class="comment">/* ... */</span> }</code></pre>
+            </div>
+
+            <pre><code><span class="comment">// With generics - T is a type parameter</span>
+<span class="keyword">function</span> <span class="func">firstElement</span>&lt;<span class="type">T</span>&gt;(<span class="var">arr</span>: <span class="type">T</span>[]): <span class="type">T</span> | <span class="keyword">undefined</span> {
+  <span class="keyword">return</span> <span class="var">arr</span>[<span class="num">0</span>];
+}
+
+<span class="keyword">const</span> <span class="var">num</span> = <span class="func">firstElement</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]);          <span class="comment">// type: number | undefined</span>
+<span class="keyword">const</span> <span class="var">str</span> = <span class="func">firstElement</span>([<span class="string">'a'</span>, <span class="string">'b'</span>, <span class="string">'c'</span>]);    <span class="comment">// type: string | undefined</span>
+<span class="keyword">const</span> <span class="var">bool</span> = <span class="func">firstElement</span>([<span class="keyword">true</span>, <span class="keyword">false</span>]);      <span class="comment">// type: boolean | undefined</span></code></pre>
+
+            <p>TypeScript infers <code>T</code> automatically from the argument
+                you pass. You can also provide it explicitly:
+                <code>firstElement&lt;number&gt;([1, 2, 3])</code>.
+            </p>
+
+            <h3>Generic Interfaces and Types</h3>
+            <pre><code><span class="comment">// A generic API response wrapper</span>
+<span class="keyword">interface</span> <span class="type">ApiResponse</span>&lt;<span class="type">T</span>&gt; {
+  data: <span class="type">T</span>;
+  status: <span class="type">number</span>;
+  message: <span class="type">string</span>;
+}
+
+<span class="keyword">interface</span> <span class="type">User</span> { id: <span class="type">number</span>; name: <span class="type">string</span>; }
+
+<span class="keyword">async</span> <span class="keyword">function</span> <span class="func">fetchUser</span>(<span class="var">id</span>: <span class="type">number</span>): <span class="type">Promise</span>&lt;<span class="type">ApiResponse</span>&lt;<span class="type">User</span>&gt;&gt; {
+  <span class="keyword">const</span> <span class="var">response</span> = <span class="keyword">await</span> <span class="func">fetch</span>(`/api/users/${<span class="var">id</span>}`);
+  <span class="keyword">return</span> <span class="var">response</span>.<span class="func">json</span>();
+}
+
+<span class="comment">// TypeScript knows the shape of .data</span>
+<span class="keyword">const</span> <span class="var">result</span> = <span class="keyword">await</span> <span class="func">fetchUser</span>(<span class="num">1</span>);
+<span class="var">console</span>.<span class="func">log</span>(<span class="var">result</span>.data.name); <span class="comment">// TypeScript knows this is a string</span></code></pre>
+
+            <h3>Generic Constraints</h3>
+            <p>You can constrain a generic so it only accepts types that have
+                certain properties.</p>
+
+            <pre><code><span class="comment">// T must have a 'length' property</span>
+<span class="keyword">function</span> <span class="func">logLength</span>&lt;<span class="type">T</span> <span class="keyword">extends</span> { length: <span class="type">number</span> }&gt;(<span class="var">value</span>: <span class="type">T</span>): <span class="type">void</span> {
+  <span class="var">console</span>.<span class="func">log</span>(`Length: ${<span class="var">value</span>.length}`);
+}
+
+<span class="func">logLength</span>(<span class="string">'hello'</span>);    <span class="comment">// OK - strings have length</span>
+<span class="func">logLength</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]); <span class="comment">// OK - arrays have length</span>
+<span class="func">logLength</span>(<span class="num">42</span>);        <span class="comment">// Error - numbers don't have length</span></code></pre>
+
+            <!-- ===================== MODULE SUMMARY ===================== -->
+            <div class="quick-ref">
+                <h3>Module 3 Quick Reference Summary</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Topic</th>
+                            <th>Key Point</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Union type</td>
+                            <td><code>type StringOrNumber = string | number;</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><code>typeof</code> narrowing</td>
+                            <td><code>if (typeof value === 'string') { ... }</code>
+                                narrows the type inside the block</td>
+                        </tr>
+                        <tr>
+                            <td>Literal type</td>
+                            <td><code>type Direction = 'north' | 'south' | 'east' | 'west';</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Discriminated union</td>
+                            <td>Shared literal property (e.g. <code>kind</code>)
+                                lets you safely <code>switch</code> on the
+                                variant</td>
+                        </tr>
+                        <tr>
+                            <td>Generic function</td>
+                            <td><code>function firstElement&lt;T&gt;(arr: T[]): T | undefined</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Generic interface</td>
+                            <td><code>interface ApiResponse&lt;T&gt; { data: T; ... }</code>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Generic constraint</td>
+                            <td><code>&lt;T extends { length: number }&gt;</code>
+                                restricts which types <code>T</code> may be</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>TypeScript Course &bull; Module 3 of 4: Advanced Types and Data
+                Flow</p>
+            <p>Full course reference: <a
+                    href="typescript-quick-guide.html">TypeScript Quick
+                    Guide</a> &bull; <a
+                    href="typescript-module-2-functions-objects.html">&larr;
+                    Module 2</a> &bull; <a
+                    href="typescript-module-4-oop-utilities.html">Module 4
+                    &rarr;</a></p>
+        </footer>
+    </div>
+
+</body>
+
+</html>

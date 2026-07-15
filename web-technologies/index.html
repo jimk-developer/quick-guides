@@ -12,6 +12,8 @@
             --primary-dark: #B8371A;
             --js-primary: #F59E0B;
             --js-primary-dark: #B45309;
+            --ts-primary: #3178C6;
+            --ts-primary-dark: #1E4E89;
             --accent: #00D8FF;
             --bg-dark: #1E1E1E;
             --text-dark: #252525;
@@ -107,6 +109,11 @@
             color: var(--js-primary-dark);
         }
 
+        .label-badge.typescript {
+            background: #DBEAFE;
+            color: var(--ts-primary-dark);
+        }
+
         /* Guide Cards Grid */
         .guides-grid {
             display: grid;
@@ -144,6 +151,14 @@
             transform: translateY(-3px);
         }
 
+        /* TypeScript Guide Cards */
+        .guide-card.typescript:hover {
+            border-color: var(--ts-primary);
+            background: white;
+            box-shadow: 0 8px 25px rgba(49, 120, 198, 0.15);
+            transform: translateY(-3px);
+        }
+
         .guide-card .icon {
             font-size: 2rem;
             flex-shrink: 0;
@@ -163,6 +178,10 @@
             color: var(--js-primary-dark);
         }
 
+        .guide-card.typescript .content h3 {
+            color: var(--ts-primary-dark);
+        }
+
         .guide-card .content p {
             font-size: 0.9rem;
             color: #666;
@@ -178,6 +197,21 @@
 
         .guide-card.coming-soon h3 {
             color: #888;
+        }
+
+        /* Module badge chip on TypeScript cards */
+        .guide-card.typescript .module-tag {
+            display: inline-block;
+            background: #EFF6FF;
+            border: 1px solid #BFDBFE;
+            color: var(--ts-primary-dark);
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-bottom: 6px;
         }
 
         /* Resources Section */
@@ -261,7 +295,7 @@
     <div class="container">
         <header>
             <h1>Web Development Quick Guides</h1>
-            <p>Quick Reference for HTML5, CSS, JavaScript, and Modern Web Development</p>
+            <p>Quick Reference for HTML5, CSS, JavaScript, TypeScript, and Modern Web Development</p>
         </header>
 
         <main>
@@ -425,6 +459,58 @@
                 </a>
             </div>
 
+            <!-- ===== TYPESCRIPT SECTION ===== -->
+            <div class="section-label">
+                <h2>TypeScript</h2>
+                <span class="label-badge typescript">Typed JavaScript at Scale</span>
+            </div>
+
+            <div class="guides-grid">
+                <a href="typescript-quick-guide.html" target="_blank" class="guide-card typescript">
+                    <span class="icon">📘</span>
+                    <div class="content">
+                        <h3>TypeScript Quick Guide (Full Reference)</h3>
+                        <p>The complete course reference covering all 10 sections, from compilation basics through classes, generics, and JS-to-TS migration</p>
+                    </div>
+                </a>
+
+                <a href="typescript-module-1-foundations.html" target="_blank" class="guide-card typescript">
+                    <span class="icon">🧱</span>
+                    <div class="content">
+                        <span class="module-tag">Module 1 of 4</span>
+                        <h3>Foundations and Configuration</h3>
+                        <p>Compile-time vs. runtime checking, tsconfig.json and strict mode, primitives, arrays, tuples, and special types</p>
+                    </div>
+                </a>
+
+                <a href="typescript-module-2-functions-objects.html" target="_blank" class="guide-card typescript">
+                    <span class="icon">🧩</span>
+                    <div class="content">
+                        <span class="module-tag">Module 2 of 4</span>
+                        <h3>Functions and Object Shaping</h3>
+                        <p>Parameter and return types, optional/default/rest parameters, function types, interfaces vs. type aliases, and index signatures</p>
+                    </div>
+                </a>
+
+                <a href="typescript-module-3-advanced-types.html" target="_blank" class="guide-card typescript">
+                    <span class="icon">🔀</span>
+                    <div class="content">
+                        <span class="module-tag">Module 3 of 4</span>
+                        <h3>Advanced Types and Data Flow</h3>
+                        <p>Union and literal types, narrowing with typeof, discriminated unions, and generic functions, interfaces, and constraints</p>
+                    </div>
+                </a>
+
+                <a href="typescript-module-4-oop-utilities.html" target="_blank" class="guide-card typescript">
+                    <span class="icon">🏛️</span>
+                    <div class="content">
+                        <span class="module-tag">Module 4 of 4</span>
+                        <h3>Object-Oriented Patterns and Utilities</h3>
+                        <p>Classes and access modifiers, type assertions, built-in utility types, plus a course-wide JS-to-TS wrap-up review</p>
+                    </div>
+                </a>
+            </div>
+
             <!-- Resources Section -->
             <section class="resources-section">
                 <h2>🔗 Additional Resources</h2>
@@ -448,6 +534,13 @@
                         <div class="text">
                             <h4>MDN JavaScript Reference</h4>
                             <p>Complete JavaScript documentation</p>
+                        </div>
+                    </a>
+                    <a href="https://www.typescriptlang.org/docs/" target="_blank" class="resource-item">
+                        <span class="icon">📘</span>
+                        <div class="text">
+                            <h4>TypeScript Handbook</h4>
+                            <p>Official TypeScript documentation</p>
                         </div>
                     </a>
                     <a href="https://www.ecma-international.org/publications-and-standards/standards/ecma-262/" target="_blank" class="resource-item">
