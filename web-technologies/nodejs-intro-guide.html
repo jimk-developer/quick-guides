@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <title>Introduction to Node.js Quick Guide</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+Pro:wght@400;600;700&family=Merriweather:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #15803D;
+            --primary-dark: #14532D;
+            --primary-light: #86EFAC;
+            --accent: #65A30D;
+            --success: #10B981;
+            --success-bg: #ECFDF5;
+            --danger: #EF4444;
+            --warning: #F59E0B;
+            --warning-bg: #FFFBEB;
+            --bg-dark: #16241C;
+            --bg-light: #FAFAF9;
+            --text-dark: #1C1917;
+            --text-light: #FAFAF9;
+            --code-bg: #17291D;
+            --border: #E7E5E4;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #15803D 0%, #14532D 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Sticky Header */
+        header {
+            text-align: center;
+            padding: 15px 20px;
+            background: var(--bg-dark);
+            color: var(--text-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Merriweather', serif;
+            font-size: 1.55rem;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #86EFAC 0%, #4ADE80 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            color: #A8A29E;
+        }
+
+        main {
+            background: white;
+            border-radius: 20px;
+            padding: 50px;
+            box-shadow: 0 20px 60px var(--shadow);
+        }
+
+        h2 {
+            font-size: 1.7rem;
+            color: var(--primary-dark);
+            margin: 40px 0 18px 0;
+            padding-bottom: 12px;
+            border-bottom: 3px solid var(--primary-light);
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h2:first-of-type {
+            margin-top: 0;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: var(--text-dark);
+            margin: 35px 0 15px 0;
+            font-weight: 700;
+            scroll-margin-top: 80px;
+        }
+
+        h4 {
+            font-size: 1.05rem;
+            color: var(--primary-dark);
+            margin: 22px 0 10px 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+        }
+
+        ul,
+        ol {
+            margin: 0 0 18px 25px;
+            font-size: 1.05rem;
+        }
+
+        ul li,
+        ol li {
+            margin-bottom: 8px;
+        }
+
+        strong {
+            color: var(--primary-dark);
+        }
+
+        /* Concept Grid */
+        .concept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            margin: 25px 0;
+        }
+
+        .concept-card {
+            background: linear-gradient(135deg, #FAFAF9 0%, #FFFFFF 100%);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 22px;
+            transition: all 0.3s ease;
+        }
+
+        .concept-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 25px rgba(21, 128, 61, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .concept-card .card-icon {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .concept-card h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-dark);
+        }
+
+        .concept-card p {
+            margin-bottom: 0;
+            color: #57534E;
+            font-size: 0.95rem;
+        }
+
+        /* Comparison Grid */
+        .comparison {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+            margin: 22px 0;
+        }
+
+        .comparison-card {
+            border-radius: 12px;
+            padding: 22px;
+            border: 2px solid var(--border);
+        }
+
+        .comparison-card.node-only {
+            border-left: 5px solid var(--primary);
+            background: var(--success-bg);
+        }
+
+        .comparison-card.browser-only {
+            border-left: 5px solid var(--warning);
+            background: var(--warning-bg);
+        }
+
+        .comparison-card h4 {
+            margin-top: 0;
+        }
+
+        .comparison-card ul {
+            margin-bottom: 0;
+        }
+
+        .comparison-card code {
+            font-size: 0.85rem;
+        }
+
+        /* Syntax Box */
+        .syntax-box {
+            background: var(--code-bg);
+            color: #D8E6DA;
+            padding: 20px 22px;
+            border-radius: 12px;
+            overflow-x: auto;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            margin: 22px 0;
+            line-height: 1.7;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+
+        .syntax-box .filename {
+            display: block;
+            color: #86EFAC;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            padding-bottom: 8px;
+        }
+
+        .syntax-box .comment {
+            color: #6B9B7A;
+        }
+
+        .syntax-box .string {
+            color: #E9C46A;
+        }
+
+        .syntax-box .keyword {
+            color: #7DD3FC;
+        }
+
+        .syntax-box .method {
+            color: #FCD34D;
+        }
+
+        /* Callout Boxes */
+        .highlight-box {
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+            border-left: 5px solid var(--primary);
+            padding: 22px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .highlight-box h4 {
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+            border-left: 5px solid #3B82F6;
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+            font-size: 1.1rem;
+        }
+
+        .warning-box {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border-left: 5px solid var(--warning);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .warning-box::before {
+            content: "⚠️ ";
+            font-size: 1.1rem;
+        }
+
+        .success-box {
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+            border-left: 5px solid var(--success);
+            padding: 20px 25px;
+            border-radius: 0 12px 12px 0;
+            margin: 25px 0;
+        }
+
+        .success-box::before {
+            content: "✅ ";
+            font-size: 1.1rem;
+        }
+
+        /* Inline code */
+        code {
+            font-family: 'Fira Code', 'Consolas', monospace;
+            background: #F0FDF4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--primary-dark);
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+
+        pre {
+            background: var(--code-bg);
+            color: #D8E6DA;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Fira Code', 'Consolas', monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-variant-ligatures: none;
+            -webkit-font-feature-settings: "liga" 0, "calt" 0;
+            font-feature-settings: "liga" 0, "calt" 0;
+        }
+
+        pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+            font-size: inherit;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 18px;
+            text-align: left;
+            font-size: 0.95rem;
+        }
+
+        td {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.95rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: #F0FDF4;
+        }
+
+        td code {
+            font-size: 0.85rem;
+        }
+
+        /* Quick Reference Dark Panel */
+        .quick-ref {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 32px;
+            border-radius: 16px;
+            margin: 35px 0;
+        }
+
+        .quick-ref h3 {
+            color: #86EFAC;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.15rem;
+        }
+
+        .quick-ref table {
+            background: #1E2E24;
+            box-shadow: none;
+        }
+
+        .quick-ref th {
+            background: #223A2A;
+        }
+
+        .quick-ref td {
+            color: #D6D3D1;
+            border-color: #2E4636;
+        }
+
+        .quick-ref tr:hover td {
+            background: #26402E;
+        }
+
+        .quick-ref code {
+            background: #10201699;
+            color: #86EFAC;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: white;
+            margin-top: 40px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.25rem;
+            }
+
+            main {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .concept-grid,
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🟢 Introduction to Node.js</h1>
+        <p>Running JavaScript Outside the Browser with npm</p>
+    </header>
+
+    <div class="container">
+        <main>
+
+            <!-- Learning Objectives -->
+            <h2>🎯 Learning Objectives</h2>
+
+            <p>By the end of this guide, you will be able to:</p>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <span class="card-icon">🟢</span>
+                    <h4>Understand Node.js</h4>
+                    <p>Explain what Node.js is and how it differs from JavaScript running in a browser.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">▶️</span>
+                    <h4>Run Files</h4>
+                    <p>Execute JavaScript files directly from the command line using the <code>node</code> command.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">📦</span>
+                    <h4>Use npm</h4>
+                    <p>Initialize a project, install packages, and read a <code>package.json</code> file.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">⚙️</span>
+                    <h4>Write Scripts</h4>
+                    <p>Define and run custom npm scripts instead of typing long commands by hand.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🔄</span>
+                    <h4>Compare Module Styles</h4>
+                    <p>Tell the difference between CommonJS <code>require()</code> and ES Module <code>import</code> syntax.</p>
+                </div>
+                <div class="concept-card">
+                    <span class="card-icon">🚀</span>
+                    <h4>Prepare for TypeScript</h4>
+                    <p>Recognize what Node.js and npm skills you will lean on once TypeScript enters the picture.</p>
+                </div>
+            </div>
+
+            <!-- What is Node -->
+            <h2>🟢 What Is Node.js?</h2>
+
+            <p>
+                <strong>Node.js</strong> is a JavaScript runtime built on Google Chrome's V8 engine. A runtime is
+                simply the environment that executes your code. Up to this point, the only runtime you have used for
+                JavaScript has been a web browser. Node.js gives JavaScript a second home: your computer's command
+                line, completely separate from any browser tab.
+            </p>
+
+            <p>
+                That distinction matters more than it sounds. A browser hands JavaScript a very specific set of
+                tools, built around displaying and reacting to a web page: the DOM, <code>window</code>,
+                <code>document</code>, and so on. Node.js hands JavaScript a different set of tools, built around
+                interacting with the operating system: reading and writing files, talking to the network, and
+                running scripts and tools. The core language you already know (variables, functions, arrays,
+                objects, loops, conditionals) works exactly the same in both places. What changes is the
+                environment around it.
+            </p>
+
+            <div class="highlight-box">
+                <h4>Why This Matters for TypeScript</h4>
+                <p>
+                    TypeScript is not something a browser understands on its own; it has to be compiled to
+                    JavaScript first. Node.js and npm are the tools that make that possible. Before writing any
+                    TypeScript, you need to be comfortable running files with <code>node</code> and managing
+                    project dependencies with <code>npm</code>. That is the entire purpose of this guide.
+                </p>
+            </div>
+
+            <h3>Node.js vs. the Browser</h3>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Node.js</th>
+                        <th>Browser</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Runs on</td>
+                        <td>Your computer's command line</td>
+                        <td>A web page, inside a browser tab</td>
+                    </tr>
+                    <tr>
+                        <td>Global object</td>
+                        <td><code>global</code></td>
+                        <td><code>window</code></td>
+                    </tr>
+                    <tr>
+                        <td>File system access</td>
+                        <td>Yes, via the <code>fs</code> module</td>
+                        <td>No, sandboxed for security</td>
+                    </tr>
+                    <tr>
+                        <td>DOM / <code>document</code></td>
+                        <td>Not available</td>
+                        <td>Available</td>
+                    </tr>
+                    <tr>
+                        <td>Typical use</td>
+                        <td>Scripts, tools, servers, build tooling</td>
+                        <td>User interfaces, web pages</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Installing -->
+            <h2>💻 Installing and Verifying Node.js</h2>
+
+            <p>
+                Node.js is installed once on your machine from
+                <a href="https://nodejs.org">nodejs.org</a> (choose the LTS, or Long Term Support, version). The
+                installer bundles two programs together: <code>node</code>, which runs JavaScript files, and
+                <code>npm</code>, which manages packages. You never install them separately.
+            </p>
+
+            <p>Once installed, confirm both are working by opening a terminal and running:</p>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="keyword">node</span> -v
+<span class="keyword">npm</span> -v</div>
+
+            <p>
+                Each command prints a version number. If you see numbers instead of an error, Node.js and npm are
+                ready to use.
+            </p>
+
+            <!-- Running files -->
+            <h2>▶️ Running JavaScript Files with Node</h2>
+
+            <p>
+                Running a file with Node.js is the most direct thing you can do with it: point the
+                <code>node</code> command at a file, and Node.js executes it top to bottom, exactly like the
+                browser would run a <code>&lt;script&gt;</code>, except there is no page, no console tab to open,
+                and no DOM waiting for it.
+            </p>
+
+            <div class="syntax-box"><span class="filename">hello.js</span><span class="keyword">const</span> now = <span class="keyword">new</span> Date();
+
+console.log(<span class="string">"Node.js is running this file."</span>);
+console.log(<span class="method">`Current time: ${now.toLocaleTimeString()}`</span>);</div>
+
+            <p>Run it from the same folder as the file:</p>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="keyword">node</span> hello.js</div>
+
+            <p>
+                That is the whole workflow for the rest of this course: write a <code>.js</code> (soon
+                <code>.ts</code>) file, then run it with <code>node</code> from the terminal. No HTML page, no
+                bundler, no framework required.
+            </p>
+
+            <div class="tip-box">
+                <p>
+                    Typing <code>node</code> by itself, with no filename, opens the <strong>REPL</strong>
+                    (Read-Eval-Print Loop), an interactive prompt where you can type JavaScript one line at a time
+                    and see the result immediately. It is a handy scratchpad for testing a quick expression. Type
+                    <code>.exit</code> or press <code>Ctrl+C</code> twice to leave it.
+                </p>
+            </div>
+
+            <!-- Global objects -->
+            <h2>🌐 Node's Global Objects</h2>
+
+            <p>
+                Because there is no browser, browser-only globals like <code>window</code>, <code>document</code>,
+                and <code>alert()</code> simply do not exist in Node.js. Trying to use them will throw a
+                <code>ReferenceError</code>. In their place, Node.js provides its own set of globals, oriented
+                around the command line and the file system rather than a page.
+            </p>
+
+            <div class="comparison">
+                <div class="comparison-card node-only">
+                    <h4>🟢 Available Only in Node.js</h4>
+                    <ul>
+                        <li><code>process</code> (info about the running program)</li>
+                        <li><code>__dirname</code> (folder of the current file)</li>
+                        <li><code>__filename</code> (path of the current file)</li>
+                        <li><code>global</code> (Node's version of <code>window</code>)</li>
+                        <li><code>require()</code> (CommonJS module loading)</li>
+                    </ul>
+                </div>
+                <div class="comparison-card browser-only">
+                    <h4>🌐 Available Only in the Browser</h4>
+                    <ul>
+                        <li><code>window</code> and <code>document</code></li>
+                        <li><code>alert()</code>, <code>confirm()</code>, <code>prompt()</code></li>
+                        <li><code>localStorage</code> / <code>sessionStorage</code></li>
+                        <li>the DOM (<code>getElementById</code>, and similar)</li>
+                        <li>built-in <code>fetch()</code> tied to the page's origin</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p>
+                <code>console</code>, on the other hand, works the same way in both places, which is why
+                <code>console.log()</code> has felt familiar the whole time. Core JavaScript, arrays, objects,
+                functions, <code>Math</code>, <code>JSON</code>, is unaffected by the environment.
+            </p>
+
+            <h3>The <code>process</code> Object</h3>
+
+            <p>
+                <code>process</code> is one of the most useful Node globals. It represents the currently running
+                program and gives you details like command line arguments and environment information.
+            </p>
+
+            <div class="syntax-box"><span class="filename">show-args.js</span><span class="keyword">const</span> args = process.argv.slice(<span class="method">2</span>);
+
+console.log(<span class="string">"Raw argv:"</span>, process.argv);
+console.log(<span class="string">"Just my arguments:"</span>, args);</div>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="keyword">node</span> show-args.js study-planner v1</div>
+
+            <p>
+                <code>process.argv</code> is always an array. The first two entries are the path to Node itself
+                and the path to the file being run, so real arguments start at index 2, which is why
+                <code>.slice(2)</code> is such a common pattern.
+            </p>
+
+            <!-- npm -->
+            <h2>📦 What Is npm?</h2>
+
+            <p>
+                <strong>npm</strong> (Node Package Manager) is the tool that installs, updates, and removes
+                reusable code packages for a project. It comes bundled with Node.js, and it talks to the npm
+                registry, a public catalog of hundreds of thousands of packages that other developers have
+                published. TypeScript itself is just an npm package.
+            </p>
+
+            <p>It helps to keep the two tools separate in your head:</p>
+
+            <ul>
+                <li><code>node</code> <strong>runs</strong> JavaScript files.</li>
+                <li><code>npm</code> <strong>manages</strong> the packages those files depend on.</li>
+            </ul>
+
+            <!-- package.json -->
+            <h2>🗂️ Starting a Project: <code>package.json</code></h2>
+
+            <p>
+                Every npm-managed project has a <code>package.json</code> file at its root. It describes the
+                project and lists everything it depends on. Create one with:
+            </p>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="keyword">npm</span> init -y</div>
+
+            <p>
+                The <code>-y</code> flag accepts all the default answers instead of asking a series of questions.
+                The result is a file that looks something like this:
+            </p>
+
+            <div class="syntax-box"><span class="filename">package.json</span>{
+  <span class="string">"name"</span>: <span class="string">"study-planner"</span>,
+  <span class="string">"version"</span>: <span class="string">"1.0.0"</span>,
+  <span class="string">"description"</span>: <span class="string">"A command line study planner"</span>,
+  <span class="string">"main"</span>: <span class="string">"index.js"</span>,
+  <span class="string">"type"</span>: <span class="string">"module"</span>,
+  <span class="string">"scripts"</span>: {
+    <span class="string">"start"</span>: <span class="string">"node index.js"</span>
+  },
+  <span class="string">"dependencies"</span>: {},
+  <span class="string">"devDependencies"</span>: {}
+}</div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Field</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>name</code> / <code>version</code></td>
+                        <td>Identifies the project, mainly useful if it is ever published as a package</td>
+                    </tr>
+                    <tr>
+                        <td><code>main</code></td>
+                        <td>The default entry file for the project</td>
+                    </tr>
+                    <tr>
+                        <td><code>type</code></td>
+                        <td>Set to <code>"module"</code> to write ES Module <code>import</code>/<code>export</code> syntax</td>
+                    </tr>
+                    <tr>
+                        <td><code>scripts</code></td>
+                        <td>Named shortcuts for terminal commands, run with <code>npm run</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>dependencies</code></td>
+                        <td>Packages the finished program needs to run</td>
+                    </tr>
+                    <tr>
+                        <td><code>devDependencies</code></td>
+                        <td>Packages only needed while developing, like TypeScript itself</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- Installing packages -->
+            <h2>📥 Installing Packages</h2>
+
+            <p>
+                Once a <code>package.json</code> exists, packages can be added to the project with
+                <code>npm install</code>:
+            </p>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="comment"># adds to "dependencies"</span>
+<span class="keyword">npm</span> install some-package
+
+<span class="comment"># adds to "devDependencies" instead</span>
+<span class="keyword">npm</span> install -D some-tool
+
+<span class="comment"># installs everything already listed in package.json</span>
+<span class="keyword">npm</span> install</div>
+
+            <p>
+                Every install creates or updates two things: a <code>node_modules</code> folder holding the actual
+                package code, and a <code>package-lock.json</code> file that pins the exact versions installed.
+                <code>node_modules</code> can get large and is never shared directly. It belongs in
+                <code>.gitignore</code> and gets recreated on any machine by running <code>npm install</code>
+                against the <code>package.json</code>.
+            </p>
+
+            <div class="warning-box">
+                <p>
+                    <strong>Avoid the <code>-g</code> (global) flag</strong> unless a tool specifically needs to run
+                    from anywhere on your computer, outside of any one project. Almost everything for this course,
+                    including TypeScript, should be installed locally per project with <code>-D</code> so every
+                    project can use its own version.
+                </p>
+            </div>
+
+            <!-- npm scripts -->
+            <h2>⚙️ npm Scripts</h2>
+
+            <p>
+                The <code>scripts</code> section of <code>package.json</code> stores named shortcuts for commands
+                you would otherwise have to retype. Add an entry, then run it with <code>npm run</code>:
+            </p>
+
+            <div class="syntax-box"><span class="filename">package.json (scripts section)</span><span class="string">"scripts"</span>: {
+  <span class="string">"start"</span>: <span class="string">"node index.js"</span>,
+  <span class="string">"greet"</span>: <span class="string">"node scripts/greet.js"</span>
+}</div>
+
+            <div class="syntax-box"><span class="filename">terminal</span><span class="keyword">npm</span> run greet
+<span class="comment"># "start" and "test" are special cases that drop the word "run"</span>
+<span class="keyword">npm</span> start</div>
+
+            <p>
+                Scripts matter more once TypeScript is involved: instead of remembering a long compile command,
+                you will define a script like <code>"build": "tsc"</code> once and run it with a short, consistent
+                command from then on.
+            </p>
+
+            <!-- CommonJS vs ESM -->
+            <h2>🔄 Modules: CommonJS vs. ES Modules</h2>
+
+            <p>
+                A <strong>module</strong> is just a file whose code can be shared with, or imported into, other
+                files. Node.js supports two different syntaxes for this, and it is important to be able to
+                recognize both.
+            </p>
+
+            <div class="comparison">
+                <div class="comparison-card node-only">
+                    <h4>CommonJS (Node's Original Default)</h4>
+                    <div class="syntax-box" style="margin: 12px 0 0 0;"><span class="filename">math-utils.js</span><span class="keyword">function</span> add(a, b) {
+  <span class="keyword">return</span> a + b;
+}
+
+module.exports = { add };</div>
+                    <div class="syntax-box" style="margin: 10px 0 0 0;"><span class="filename">app.js</span><span class="keyword">const</span> { add } = require(<span class="string">'./math-utils'</span>);
+
+console.log(add(<span class="method">2</span>, <span class="method">3</span>));</div>
+                </div>
+                <div class="comparison-card browser-only">
+                    <h4>ES Modules (Modern Standard)</h4>
+                    <div class="syntax-box" style="margin: 12px 0 0 0;"><span class="filename">math-utils.js</span><span class="keyword">export function</span> add(a, b) {
+  <span class="keyword">return</span> a + b;
+}</div>
+                    <div class="syntax-box" style="margin: 10px 0 0 0;"><span class="filename">app.js</span><span class="keyword">import</span> { add } <span class="keyword">from</span> <span class="string">'./math-utils.js'</span>;
+
+console.log(add(<span class="method">2</span>, <span class="method">3</span>));</div>
+                </div>
+            </div>
+
+            <p>
+                ES Module syntax is enabled by adding <code>"type": "module"</code> to <code>package.json</code>
+                (or by naming a file <code>.mjs</code>). Notice that the <code>import</code> path includes the
+                file extension, while <code>require()</code> does not; that trips up almost everyone the first
+                time.
+            </p>
+
+            <div class="success-box">
+                <p>
+                    <strong>Why this matters for TypeScript:</strong> nearly every modern TypeScript project is
+                    written with <code>import</code> / <code>export</code> syntax. Getting comfortable with ES
+                    Modules now means one less new thing to learn when TypeScript is introduced.
+                </p>
+            </div>
+
+            <!-- Quick Reference -->
+            <h2>📋 Quick Reference</h2>
+
+            <div class="quick-ref">
+                <h3>Node.js and npm Commands</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Command</th>
+                            <th>What It Does</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>node -v</code></td>
+                            <td>Show the installed Node.js version</td>
+                        </tr>
+                        <tr>
+                            <td><code>npm -v</code></td>
+                            <td>Show the installed npm version</td>
+                        </tr>
+                        <tr>
+                            <td><code>node file.js</code></td>
+                            <td>Run a JavaScript file with Node</td>
+                        </tr>
+                        <tr>
+                            <td><code>node</code></td>
+                            <td>Start the interactive Node REPL</td>
+                        </tr>
+                        <tr>
+                            <td><code>npm init -y</code></td>
+                            <td>Create a <code>package.json</code> with default values</td>
+                        </tr>
+                        <tr>
+                            <td><code>npm install &lt;pkg&gt;</code></td>
+                            <td>Install a package into <code>dependencies</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>npm install -D &lt;pkg&gt;</code></td>
+                            <td>Install a package into <code>devDependencies</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>npm install</code></td>
+                            <td>Install everything listed in <code>package.json</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>npm uninstall &lt;pkg&gt;</code></td>
+                            <td>Remove a package from the project</td>
+                        </tr>
+                        <tr>
+                            <td><code>npm run &lt;script&gt;</code></td>
+                            <td>Run a custom script from <code>package.json</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>npm start</code></td>
+                            <td>Shortcut for the <code>"start"</code> script</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- What's Next -->
+            <h2>🚀 What's Next: Moving Toward TypeScript</h2>
+
+            <div class="highlight-box">
+                <h4>You're Ready When You Can...</h4>
+                <p>
+                    Run a file with <code>node</code>, initialize a project with <code>npm init -y</code>, install
+                    a package with <code>npm install</code>, and explain the difference between
+                    <code>require()</code> and <code>import</code>. Those four skills are the entire foundation
+                    TypeScript is built on top of.
+                </p>
+                <p style="margin-bottom: 0;">
+                    From here, the typical next steps are installing TypeScript itself as a devDependency
+                    (<code>npm install -D typescript</code>), installing a runner such as <code>tsx</code> so
+                    <code>.ts</code> files can be executed directly without a separate compile step, and creating a
+                    <code>tsconfig.json</code> to configure how the compiler behaves. That is the subject of the
+                    next guide.
+                </p>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>Node.js Quick Guide · AWD Program</p>
+        </footer>
+    </div>
+</body>
+
+</html>
