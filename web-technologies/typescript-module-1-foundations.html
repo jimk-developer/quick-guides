@@ -634,7 +634,8 @@
     <header>
         <div class="module-badge-inline">MODULE 1 OF 4</div>
         <h1>TypeScript Foundations and Configuration</h1>
-        <p>Compilation, project setup, and basic types</p>
+        <p>Compilation, project setup, and basic types &bull; Guide Sections
+            1&ndash;3</p>
         <nav class="nav-pills">
             <a href="#section-intro" class="nav-pill">Getting Started</a>
             <a href="#section-setup" class="nav-pill">Project Setup</a>
@@ -671,8 +672,7 @@
                 </div>
                 <div class="schedule-chip">
                     <div class="chip-title">Module 2</div>
-                    <div class="chip-days">Functions &amp; Objects
-                    </div>
+                    <div class="chip-days">Functions &amp; Objects</div>
                 </div>
                 <div class="schedule-chip">
                     <div class="chip-title">Module 3</div>
@@ -680,14 +680,14 @@
                 </div>
                 <div class="schedule-chip">
                     <div class="chip-title">Module 4</div>
-                    <div class="chip-days">OOP &amp; Utilities
-                    </div>
+                    <div class="chip-days">OOP &amp; Utilities</div>
                 </div>
             </div>
 
             <div class="assessment-box">
                 <strong>Assessment:</strong> A Module 1 test and assignment
-                covering this material will be provided separately.
+                covering this material will be provided separately by your
+                instructor.
             </div>
 
             <!-- ===================== SECTION 1 ===================== -->
@@ -717,8 +717,7 @@
             <p>JavaScript has no way to know that <code>user.naem</code> is a
                 typo. You'll only discover the bug when you run the code and see
                 <code>'Hello, undefined'</code> in your output. Now compare the
-                TypeScript version:
-            </p>
+                TypeScript version:</p>
 
             <pre><code><span class="comment">// TypeScript - types catch the typo immediately</span>
 <span class="keyword">interface</span> <span class="type">User</span> {
@@ -753,9 +752,11 @@
             </ol>
 
             <div class="tip-box">
-                During development you can use <code>ts-node</code> or
-                <code>tsx</code> to run <code>.ts</code> files directly without
-                a separate compile step. This is common in Node.js projects.
+                During development, modern Node.js (22.18+ / 23.6+) can run
+                <code>.ts</code> files directly with plain
+                <code>node file.ts</code> &mdash; no separate compile step
+                needed. See the note in "Running Your Code" below for how this
+                works and what it doesn't do.
             </div>
 
             <h3>TypeScript Version</h3>
@@ -773,7 +774,7 @@
                 is straightforward:</p>
 
             <pre><code><span class="comment"># Install TypeScript locally in your project (recommended)</span>
-npm install --save-dev typescript ts-node
+npm install --save-dev typescript
 
 <span class="comment"># Verify the installation</span>
 npx tsc --version</code></pre>
@@ -787,8 +788,7 @@ npx tsc --version</code></pre>
             <h3>The tsconfig.json File</h3>
             <p>Every TypeScript project is configured by a
                 <code>tsconfig.json</code> file in the project root. Create one
-                with:
-            </p>
+                with:</p>
 
             <pre><code>npx tsc --init</code></pre>
 
@@ -824,8 +824,29 @@ npx tsc
 <span class="comment"># Compile and watch for changes</span>
 npx tsc --watch
 
-<span class="comment"># Run a .ts file directly with ts-node (great for development)</span>
-npx ts-node src/index.ts</code></pre>
+<span class="comment"># Run a .ts file directly with Node (Node 22.18+ / 23.6+ - great for development)</span>
+node src/index.ts</code></pre>
+
+            <div class="success-box">
+                <strong>Modern Node.js runs TypeScript directly.</strong> Since
+                Node 22.18 / 23.6, you can run a <code>.ts</code> file with
+                plain <code>node file.ts</code> &mdash; no extra tools like
+                <code>ts-node</code> or <code>tsx</code> needed. Node does this
+                by <em>stripping</em> the type annotations and running what's
+                left as JavaScript.
+            </div>
+
+            <div class="warning-box">
+                <strong>Type stripping is not type checking.</strong> When Node
+                runs a <code>.ts</code> file, it deletes the types without
+                checking them &mdash; code with type errors will still run! You
+                still need <code>npx tsc</code> (or your editor's red squiggles)
+                to actually catch mistakes. Node also can't run the few
+                TypeScript features that generate JavaScript code, such as
+                <code>enum</code> and constructor parameter properties (both
+                covered in Module 4) &mdash; those still require compiling with
+                <code>tsc</code> first.
+            </div>
 
             <h3>Project Structure</h3>
             <p>A typical TypeScript Node.js project looks like this:</p>
@@ -959,8 +980,7 @@ npx ts-node src/index.ts</code></pre>
             <h3>null and undefined</h3>
             <p>With strict mode enabled (which you should have on), TypeScript
                 distinguishes between a value that exists and one that is
-                <code>null</code> or <code>undefined</code>.
-            </p>
+                <code>null</code> or <code>undefined</code>.</p>
 
             <pre><code><span class="comment">// Without strictNullChecks (bad practice)</span>
 <span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> = <span class="keyword">null</span>;               <span class="comment">// would be allowed</span>
@@ -999,8 +1019,7 @@ npx ts-node src/index.ts</code></pre>
                         <tr>
                             <td>tsconfig.json</td>
                             <td>Configures the compiler; created with
-                                <code>npx tsc --init</code>
-                            </td>
+                                <code>npx tsc --init</code></td>
                         </tr>
                         <tr>
                             <td>strict: true</td>
@@ -1030,8 +1049,7 @@ npx ts-node src/index.ts</code></pre>
                         <tr>
                             <td>void vs. never</td>
                             <td><code>void</code> = returns nothing;
-                                <code>never</code> = never returns at all
-                            </td>
+                                <code>never</code> = never returns at all</td>
                         </tr>
                     </tbody>
                 </table>
