@@ -565,7 +565,7 @@
             </ol>
 
             <div class="tip-box">
-                During development you can use <code>ts-node</code> or <code>tsx</code> to run <code>.ts</code> files directly without a separate compile step. This is common in Node.js projects.
+                During development, modern Node.js (22.18+ / 23.6+) can run <code>.ts</code> files directly with plain <code>node file.ts</code> &mdash; no separate compile step needed. See the note in "Running Your Code" below for how this works and what it doesn't do.
             </div>
 
             <h3>TypeScript Version</h3>
@@ -578,7 +578,7 @@
             <p>Since you already have Node.js installed, setting up TypeScript is straightforward:</p>
 
             <pre><code><span class="comment"># Install TypeScript locally in your project (recommended)</span>
-npm install --save-dev typescript ts-node
+npm install --save-dev typescript
 
 <span class="comment"># Verify the installation</span>
 npx tsc --version</code></pre>
@@ -597,7 +597,8 @@ npx tsc --version</code></pre>
             <pre><code>{
   <span class="string">"compilerOptions"</span>: {
     <span class="string">"target"</span>: <span class="string">"ES2022"</span>,          <span class="comment">// Which JS version to output</span>
-    <span class="string">"module"</span>: <span class="string">"commonjs"</span>,        <span class="comment">// Module system (CommonJS for Node.js)</span>
+    <span class="string">"module"</span>: <span class="string">"nodenext"</span>,        <span class="comment">// Module system (modern ES modules in Node.js)</span>
+    <span class="string">"rewriteRelativeImportExtensions"</span>: <span class="keyword">true</span>, <span class="comment">// Lets imports use .ts extensions (see below)</span>
     <span class="string">"outDir"</span>: <span class="string">"./dist"</span>,          <span class="comment">// Where compiled .js files go</span>
     <span class="string">"rootDir"</span>: <span class="string">"./src"</span>,          <span class="comment">// Where your .ts source files live</span>
     <span class="string">"strict"</span>: <span class="keyword">true</span>,               <span class="comment">// Enable all strict type checks (recommended)</span>
@@ -612,6 +613,13 @@ npx tsc --version</code></pre>
                 Always enable <code>"strict": true</code>. It turns on a set of stricter checks (like <code>strictNullChecks</code> and <code>noImplicitAny</code>) that catch the most common bugs. Starting strict is much easier than adding it later.
             </div>
 
+            <div class="highlight-box">
+                <h4>Using ES Modules</h4>
+                <p>With <code>"module": "nodenext"</code>, Node decides between ES modules and CommonJS based on your <code>package.json</code>. To use modern <code>import</code>/<code>export</code> syntax, add this line to your <code>package.json</code>:</p>
+                <pre><code><span class="string">"type"</span>: <span class="string">"module"</span></code></pre>
+                <p style="margin-bottom: 0;">One habit to build: in ES modules, always include the file extension in your imports &mdash; write <code>import { helper } from './utils.ts'</code>. Thanks to <code>rewriteRelativeImportExtensions</code>, this works in both workflows: Node can run the <code>.ts</code> file directly, and <code>tsc</code> automatically rewrites <code>.ts</code> to <code>.js</code> in the compiled output.</p>
+            </div>
+
             <h3>Running Your Code</h3>
             <pre><code><span class="comment"># Compile once</span>
 npx tsc
@@ -619,8 +627,16 @@ npx tsc
 <span class="comment"># Compile and watch for changes</span>
 npx tsc --watch
 
-<span class="comment"># Run a .ts file directly with ts-node (great for development)</span>
-npx ts-node src/index.ts</code></pre>
+<span class="comment"># Run a .ts file directly with Node (Node 22.18+ / 23.6+ - great for development)</span>
+node src/index.ts</code></pre>
+
+            <div class="success-box">
+                <strong>Modern Node.js runs TypeScript directly.</strong> Since Node 22.18 / 23.6, you can run a <code>.ts</code> file with plain <code>node file.ts</code> &mdash; no extra tools like <code>ts-node</code> or <code>tsx</code> needed. Node does this by <em>stripping</em> the type annotations and running what's left as JavaScript.
+            </div>
+
+            <div class="warning-box">
+                <strong>Type stripping is not type checking.</strong> When Node runs a <code>.ts</code> file, it deletes the types without checking them &mdash; code with type errors will still run! You still need <code>npx tsc</code> (or your editor's red squiggles) to actually catch mistakes. Node also can't run the few TypeScript features that generate JavaScript code, such as <code>enum</code> and constructor parameter properties (see the Classes and Practical Patterns sections) &mdash; those still require compiling with <code>tsc</code> first.
+            </div>
 
             <h3>Project Structure</h3>
             <p>A typical TypeScript Node.js project looks like this:</p>

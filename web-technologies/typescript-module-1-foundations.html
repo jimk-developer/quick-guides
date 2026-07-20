@@ -684,12 +684,6 @@
                 </div>
             </div>
 
-            <div class="assessment-box">
-                <strong>Assessment:</strong> A Module 1 test and assignment
-                covering this material will be provided separately by your
-                instructor.
-            </div>
-
             <!-- ===================== SECTION 1 ===================== -->
             <h2 id="section-intro">🔷 Getting Started with TypeScript</h2>
 
@@ -717,7 +711,8 @@
             <p>JavaScript has no way to know that <code>user.naem</code> is a
                 typo. You'll only discover the bug when you run the code and see
                 <code>'Hello, undefined'</code> in your output. Now compare the
-                TypeScript version:</p>
+                TypeScript version:
+            </p>
 
             <pre><code><span class="comment">// TypeScript - types catch the typo immediately</span>
 <span class="keyword">interface</span> <span class="type">User</span> {
@@ -788,7 +783,8 @@ npx tsc --version</code></pre>
             <h3>The tsconfig.json File</h3>
             <p>Every TypeScript project is configured by a
                 <code>tsconfig.json</code> file in the project root. Create one
-                with:</p>
+                with:
+            </p>
 
             <pre><code>npx tsc --init</code></pre>
 
@@ -799,7 +795,8 @@ npx tsc --version</code></pre>
             <pre><code>{
   <span class="string">"compilerOptions"</span>: {
     <span class="string">"target"</span>: <span class="string">"ES2022"</span>,          <span class="comment">// Which JS version to output</span>
-    <span class="string">"module"</span>: <span class="string">"commonjs"</span>,        <span class="comment">// Module system (CommonJS for Node.js)</span>
+    <span class="string">"module"</span>: <span class="string">"nodenext"</span>,        <span class="comment">// Module system (modern ES modules in Node.js)</span>
+    <span class="string">"rewriteRelativeImportExtensions"</span>: <span class="keyword">true</span>, <span class="comment">// Lets imports use .ts extensions (see below)</span>
     <span class="string">"outDir"</span>: <span class="string">"./dist"</span>,          <span class="comment">// Where compiled .js files go</span>
     <span class="string">"rootDir"</span>: <span class="string">"./src"</span>,          <span class="comment">// Where your .ts source files live</span>
     <span class="string">"strict"</span>: <span class="keyword">true</span>,               <span class="comment">// Enable all strict type checks (recommended)</span>
@@ -815,6 +812,25 @@ npx tsc --version</code></pre>
                 stricter checks (like <code>strictNullChecks</code> and
                 <code>noImplicitAny</code>) that catch the most common bugs.
                 Starting strict is much easier than adding it later.
+            </div>
+
+            <div class="highlight-box">
+                <h4>Using ES Modules</h4>
+                <p>With <code>"module": "nodenext"</code>, Node decides between
+                    ES modules and CommonJS based on your
+                    <code>package.json</code>. To use modern
+                    <code>import</code>/<code>export</code> syntax, add this
+                    line to your <code>package.json</code>:
+                </p>
+                <pre><code><span class="string">"type"</span>: <span class="string">"module"</span></code></pre>
+                <p style="margin-bottom: 0;">One habit to build: in ES modules,
+                    always include the file extension in your imports &mdash;
+                    write <code>import { helper } from './utils.ts'</code>.
+                    Thanks to <code>rewriteRelativeImportExtensions</code>, this
+                    works in both workflows: Node can run the <code>.ts</code>
+                    file directly, and <code>tsc</code> automatically rewrites
+                    <code>.ts</code> to <code>.js</code> in the compiled output.
+                </p>
             </div>
 
             <h3>Running Your Code</h3>
@@ -980,7 +996,8 @@ node src/index.ts</code></pre>
             <h3>null and undefined</h3>
             <p>With strict mode enabled (which you should have on), TypeScript
                 distinguishes between a value that exists and one that is
-                <code>null</code> or <code>undefined</code>.</p>
+                <code>null</code> or <code>undefined</code>.
+            </p>
 
             <pre><code><span class="comment">// Without strictNullChecks (bad practice)</span>
 <span class="keyword">let</span> <span class="var">name</span>: <span class="type">string</span> = <span class="keyword">null</span>;               <span class="comment">// would be allowed</span>
@@ -1019,7 +1036,8 @@ node src/index.ts</code></pre>
                         <tr>
                             <td>tsconfig.json</td>
                             <td>Configures the compiler; created with
-                                <code>npx tsc --init</code></td>
+                                <code>npx tsc --init</code>
+                            </td>
                         </tr>
                         <tr>
                             <td>strict: true</td>
@@ -1049,7 +1067,8 @@ node src/index.ts</code></pre>
                         <tr>
                             <td>void vs. never</td>
                             <td><code>void</code> = returns nothing;
-                                <code>never</code> = never returns at all</td>
+                                <code>never</code> = never returns at all
+                            </td>
                         </tr>
                     </tbody>
                 </table>
