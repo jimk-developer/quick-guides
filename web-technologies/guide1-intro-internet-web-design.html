@@ -527,11 +527,11 @@
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>🔘 Node</h4>
-                    <p>Any device connected to a network, such as a computer, phone, printer, or smart thermostat.</p>
+                    <p>Any device connected to a network, such as a computer, tablet, smartphone, printer, or smart thermostat.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🕸️ Network</h4>
-                    <p>A group of nodes connected so they can share resources and communicate.</p>
+                    <p>A collection of two or more computers (nodes) linked together to share resources and information.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🔌 Data Lines</h4>
@@ -547,7 +547,7 @@
                 </div>
                 <div class="concept-card">
                     <h4>📡 Internet of Things (IoT)</h4>
-                    <p>Everyday objects (appliances, vehicles, wearables) equipped with sensors and Internet connections.</p>
+                    <p>The term for the ever-growing number of everyday devices that connect to a network, such as televisions, appliances, vehicles, and wearables.</p>
                 </div>
             </div>
 
@@ -571,15 +571,19 @@
                     </tr>
                     <tr>
                         <td><strong>Website</strong></td>
-                        <td>A group of related webpages stored under one domain.</td>
+                        <td>A related collection of webpages created and maintained by a person, company, educational institution, or other organization. (Remember: a website is made of webpages, not the other way around.)</td>
                     </tr>
                     <tr>
                         <td><strong>Home page</strong></td>
-                        <td>The default introductory page of a website, usually named <code>index</code>.</td>
+                        <td>The main introductory page of a website, usually named <code>index</code>. It typically explains the website's purpose and content, often with a list of links to the site's other webpages.</td>
                     </tr>
                     <tr>
                         <td><strong>Hyperlink</strong></td>
-                        <td>Clickable text, image, or region that jumps to another resource on the web.</td>
+                        <td>Also called a link. An element (text, image, or region) that connects one webpage to another webpage on the same server or on any other web server in the world.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Web browser</strong></td>
+                        <td>Also called a browser. A program that interprets and displays webpages so users can view and interact with them. Examples include Chrome, Edge, Firefox, and Safari.</td>
                     </tr>
                 </tbody>
             </table>
@@ -587,7 +591,7 @@
             <!-- Protocols -->
             <h2>📜 Internet Protocols</h2>
 
-            <p>A <strong>protocol</strong> is a set of rules that computers follow to talk to each other. Without agreed-upon protocols, a laptop in Missouri and a server in Tokyo would have no way to exchange data reliably.</p>
+            <p>A <strong>protocol</strong> is a set of rules that defines how a client workstation can communicate with a server. Without agreed-upon protocols, a laptop in Missouri and a server in Tokyo would have no way to exchange data reliably.</p>
 
             <table>
                 <thead>
@@ -601,7 +605,7 @@
                     <tr>
                         <td><strong>HTTP</strong></td>
                         <td>Hypertext Transfer Protocol</td>
-                        <td>Rules for transferring webpages, images, video, and other web content between browsers and web servers.</td>
+                        <td>The fundamental protocol of the web. A set of rules for exchanging text, graphic, sound, video, and other multimedia files between browsers and web servers.</td>
                     </tr>
                     <tr>
                         <td><strong>HTTPS</strong></td>
@@ -611,18 +615,31 @@
                     <tr>
                         <td><strong>FTP</strong></td>
                         <td>File Transfer Protocol</td>
-                        <td>Rules for uploading and downloading files between a client and a server.</td>
+                        <td>Rules for uploading and downloading files between a client and a server. Its sole purpose is exchanging files. FTP does <em>not</em> provide a way to view a webpage, and it does <em>not</em> match domain names to IP addresses (that is DNS's job).</td>
                     </tr>
                     <tr>
                         <td><strong>TCP/IP</strong></td>
                         <td>Transmission Control Protocol / Internet Protocol</td>
-                        <td>The foundational protocol suite that breaks data into packets, routes them, and reassembles them on arrival.</td>
+                        <td>The pair of protocols that transfers data efficiently over the Internet by breaking it into packets and routing it to its destination. Each half has its own job (see below).</td>
                     </tr>
                 </tbody>
             </table>
 
+            <h3>TCP and IP: Two Jobs</h3>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>🤝 TCP (Transmission Control Protocol)</h4>
+                    <p>Oversees the network connection between the data source and the destination and micromanages the data: it splits data into packets, checks that every packet arrives, and puts them back in order.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📍 IP (Internet Protocol)</h4>
+                    <p>Handles addressing and routing. It makes sure each packet is sent to the correct location, using the destination's IP address.</p>
+                </div>
+            </div>
+
             <div class="tip-box">
-                <strong>Think of TCP/IP like the postal system.</strong> A large package (your data) gets split into smaller envelopes (packets). Each envelope is addressed, routed independently, and reassembled when they all arrive at the destination.
+                <strong>Think of TCP/IP like the postal system.</strong> A large package (your data) gets split into smaller envelopes (packets). IP is the address on each envelope and the route it takes. TCP is the shipping manager who tracks every envelope, resends any that get lost, and reassembles the package at the destination.
             </div>
 
             <!-- Servers and DNS -->
@@ -630,7 +647,11 @@
 
             <h3>The Client–Server Model</h3>
 
-            <p>The web runs on a simple pattern called <strong>client–server</strong>. A <strong>client</strong> (usually a web browser) sends a request. A <strong>server</strong> receives the request, looks up or builds a response, and sends it back.</p>
+            <p>The web runs on a simple pattern called <strong>client–server</strong>. A <strong>client</strong> is the computer or device making the request; on the web, the client uses a web browser to send it. A <strong>server</strong> is a host computer that stores resources and files for websites. It receives the request, looks up or builds a response, and sends it back.</p>
+
+            <div class="tip-box">
+                <strong>Client vs. browser:</strong> The <em>client</em> is the requesting computer. The <em>web browser</em> is the program on that computer that interprets and displays the webpage. If a question asks which <em>program</em> displays webpages, the answer is the browser.
+            </div>
 
             <div class="diagram">
                 <div class="diag-row">
@@ -648,13 +669,15 @@
 
             <h3>Domain Name System (DNS)</h3>
 
-            <p>Every device on the Internet has a numeric address called an <strong>IP address</strong> (for example, <code>142.250.72.110</code>). Humans find numbers hard to remember, so we use <strong>domain names</strong> like <code>ranken.edu</code> instead.</p>
+            <p>Every device on the Internet has a numeric address called an <strong>Internet Protocol (IP) address</strong>. An IP address is four numbers separated by periods, such as <code>192.168.1.5</code> or <code>142.250.72.110</code>. Humans find numbers hard to remember, so we use <strong>domain names</strong> like <code>ranken.edu</code> instead.</p>
 
-            <p>The <strong>Domain Name System (DNS)</strong> is the Internet's phonebook. When you type a domain name into your browser, DNS translates it into the correct IP address so your computer knows where to send its request.</p>
+            <p>A <strong>domain</strong> is an area of the Internet that a particular organization or person manages. Its <strong>domain name</strong> is the text version of the address, such as <code>ranken.edu</code> or <code>microsoft.com</code>.</p>
+
+            <p>The <strong>Domain Name System (DNS)</strong> was created to solve the difficulty of remembering and using IP addresses to reach websites. DNS is the Internet's phonebook: it associates each IP address with a domain name. When you type a domain name into your browser, DNS translates it into the correct IP address so your computer knows where to send its request.</p>
 
             <h3>Anatomy of a URL</h3>
 
-            <p>A <strong>URL</strong> (Uniform Resource Locator) is the full web address of a resource. Every URL has several parts that each tell the browser something different:</p>
+            <p>A <strong>URL</strong> (Uniform Resource Locator), also called a web address, is the full address of a document or other file on the Internet, as it appears in the browser's address bar. For example, <code>http://www.cengagebrain.com/shop/index.html</code> is a URL. Every URL has several parts that each tell the browser something different:</p>
 
             <div class="url-anatomy">
                 <div class="url-line">
@@ -681,15 +704,26 @@
                 </div>
                 <div class="concept-card">
                     <h4>🏢 Intranet</h4>
-                    <p>A private network inside an organization. Accessible only to employees, it typically hosts internal resources like HR policies and directories.</p>
+                    <p>A private network within an organization that can be limited to sharing information among members of a particular group, such as a company's employees or the students and faculty of a college. It typically hosts internal resources like HR policies, directories, course lists, and class materials.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🤝 Extranet</h4>
-                    <p>An extension of an intranet that gives limited access to trusted outsiders such as suppliers, partners, or key customers.</p>
+                    <p>An extension of an intranet that gives limited access to trusted outsiders such as suppliers, vendors, partners, or key customers. For example, vendors can submit bills online and check whether they've been paid, or retailers can buy inventory directly from suppliers.</p>
                 </div>
             </div>
 
-            <p>Within those categories, websites serve many purposes: commercial (e-commerce), informational, educational (including Learning Management Systems), entertainment, news, personal/portfolio, blogs, and social networking.</p>
+            <div class="tip-box">
+                <strong>Intranet or extranet?</strong> Ask who needs access. If only people <em>inside</em> the organization (employees, students) need it, use an intranet. If trusted <em>outsiders</em> (vendors, suppliers, partners) need it, use an extranet.
+            </div>
+
+            <h3>Website Purposes</h3>
+
+            <p>Within those categories, websites serve many purposes: commercial, informational, educational, entertainment, news, personal/portfolio, blogs, and social networking. Two purposes are worth knowing in detail:</p>
+
+            <ul>
+                <li><strong>E-commerce:</strong> Using e-commerce technologies, websites let customers browse product catalogs, compare products and services, and order goods online.</li>
+                <li><strong>Learning Management System (LMS):</strong> Instructors use an LMS (such as Canvas, Blackboard, or Moodle) to communicate announcements, post questions on reading material, list contact information, and provide access to lecture slides and videos.</li>
+            </ul>
 
             <!-- Planning a Website -->
             <h2>🗺️ Planning a Website</h2>
@@ -700,7 +734,7 @@
                 <h4>The Three Planning Questions</h4>
                 <ol>
                     <li><strong>What is the purpose?</strong> Sell a product? Raise awareness? Entertain? The purpose often comes from the organization's mission statement.</li>
-                    <li><strong>Who is the audience?</strong> Age, technical skill, devices they use, and what they want from your site.</li>
+                    <li><strong>Who is the audience?</strong> Age, technical skill, devices they use, and what they want from your site. A web designer should always create pages for a diverse audience, including people with physical impairments and global users.</li>
                     <li><strong>What does success look like?</strong> Purchases, sign-ups, downloads, time on site, or something else.</li>
                 </ol>
             </div>
@@ -710,11 +744,11 @@
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>📐 Wireframe</h4>
-                    <p>A simple sketch of a single page's layout showing where the header, navigation, content, and footer go. Wireframes focus on structure, not colors or final graphics.</p>
+                    <p>A simple, visual guide that clearly identifies the location of a page's main elements, such as the navigation area, organization logo, content areas, and images. Wireframes focus on structure, not colors or final graphics.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🗂️ Site Map</h4>
-                    <p>A diagram showing all the pages in a site and how they link together. The site map gives you the big-picture view before you build.</p>
+                    <p>A planning tool that lists or displays all the pages on a website and indicates how they are related to each other. The site map gives you the big-picture view before you build.</p>
                 </div>
             </div>
 
@@ -739,7 +773,7 @@
                         <line x1="200" y1="70" x2="220" y2="70" stroke="#888" stroke-width="2" marker-end="url(#arrow1)"/>
                         <defs><marker id="arrow1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><polygon points="0 0, 8 4, 0 8" fill="#888"/></marker></defs>
                     </svg>
-                    <p>Pages are connected in a straight sequence. Best when visitors should read in a specific order, such as tutorials, onboarding steps, or a multi-page article.</p>
+                    <p>Pages are connected in a straight sequence. Best when visitors should view pages in a specific order, such as training material where users must complete Module 1 before Module 2, tutorials, or a multi-page article.</p>
                 </div>
                 <div class="structure-card">
                     <h4>🌳 Hierarchical</h4>
@@ -752,7 +786,7 @@
                         <line x1="130" y1="40" x2="130" y2="90" stroke="#888" stroke-width="2"/>
                         <line x1="130" y1="40" x2="215" y2="90" stroke="#888" stroke-width="2"/>
                     </svg>
-                    <p>A treelike structure with a home/index page at the top linking to sub-pages. Best for sites with distinct categories. It is the most common structure on the web.</p>
+                    <p>Connects pages in a treelike structure. Works well on a site with a main index or table of contents page that links to all other pages. Best for sites with distinct categories.</p>
                 </div>
                 <div class="structure-card">
                     <h4>🕸️ Webbed</h4>
@@ -770,8 +804,16 @@
                         <line x1="70" y1="115" x2="190" y2="115" stroke="#888" stroke-width="2"/>
                         <line x1="45" y1="50" x2="45" y2="100" stroke="#888" stroke-width="2"/>
                     </svg>
-                    <p>No set order, so visitors can jump between any pages. Best for reference sites, encyclopedias, and sites where content isn't meant to be read sequentially.</p>
+                    <p>Has no set organization, so visitors can navigate among pages in any order they choose. Best for reference sites, encyclopedias, and sites where content isn't meant to be read sequentially.</p>
                 </div>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Two facts to remember about structures</h4>
+                <ul>
+                    <li><strong>The web itself uses a webbed structure.</strong> Because any page can link to any other page anywhere, users can move around the web in any order they choose.</li>
+                    <li><strong>Most websites combine all three.</strong> A real site often mixes linear, hierarchical, and webbed structures. For example, a hierarchical menu might lead to a linear checkout process, while related articles link to each other in a web.</li>
+                </ul>
             </div>
 
             <!-- Design Principles -->
@@ -802,11 +844,12 @@
 
             <div class="highlight-box">
                 <h4>Active vs. Passive White Space</h4>
-                <p><strong>White space</strong> (sometimes called negative space) is the empty area around elements on a page. It isn't wasted. It helps the eye rest and guides attention.</p>
+                <p><strong>White space</strong> (sometimes called negative space) is the empty area around elements on a page. It isn't wasted. It helps the eye rest and guides attention. You can plan both kinds of white space in a wireframe.</p>
                 <ul>
-                    <li><strong>Active white space:</strong> Deliberate empty area used to emphasize an element or group related items.</li>
-                    <li><strong>Passive white space:</strong> Small gaps between letters, lines, and paragraphs that make text easier to read.</li>
+                    <li><strong>Active white space:</strong> An area on the page that is <em>intentionally</em> left blank. Designers use it to emphasize an element or to help balance the design of an asymmetrical page.</li>
+                    <li><strong>Passive white space:</strong> The space <em>between</em> content areas, such as the gaps between columns, sections, lines, and paragraphs.</li>
                 </ul>
+                <p><strong>Memory trick:</strong> <em>Active</em> white space is a deliberate design choice. <em>Passive</em> white space happens naturally between content areas.</p>
             </div>
 
             <!-- Responsive Design -->
@@ -814,7 +857,9 @@
 
             <p>Visitors arrive on desktops, laptops, tablets, phones, and even smart TVs. A website that works well on one screen size but breaks on another fails a large part of its audience.</p>
 
-            <p><strong>Responsive design</strong> is an approach where a single website adapts its layout to fit the size of the visitor's screen. Images resize, columns stack, and navigation collapses into a menu, all automatically.</p>
+            <p><strong>Responsive design</strong> lets you create <em>one</em> website that provides an optimal viewing experience across a wide range of devices. The single site's layout adapts fluidly to the visitor's screen: images resize, columns stack, and navigation collapses into a menu, all automatically.</p>
+
+            <p>Don't confuse it with <strong>adaptive design</strong>, which builds several fixed layouts and serves whichever one matches a specific screen size.</p>
 
             <div class="tip-box">
                 <strong>Mobile-first thinking:</strong> More than half of all web traffic now comes from phones. Designing for the smallest screen first forces you to prioritize what matters most, and the desktop version tends to come out cleaner as a result.
@@ -825,7 +870,7 @@
 
             <p>The web should work for everyone, including people with visual, hearing, motor, or cognitive impairments. Good accessibility practice also benefits users on slow connections, older devices, or in bright sunlight.</p>
 
-            <p>The <strong>World Wide Web Consortium (W3C)</strong> publishes the Web Content Accessibility Guidelines. They are built around four principles. Web content should be:</p>
+            <p>The <strong>World Wide Web Consortium (W3C)</strong> develops and maintains web standards, language specifications (such as HTML), and accessibility recommendations. Its Web Content Accessibility Guidelines (WCAG) are built around four principles. Web content should be:</p>
 
             <table>
                 <thead>
@@ -861,7 +906,7 @@
             <!-- HTML Fundamentals -->
             <h2>🏷️ HTML Fundamentals</h2>
 
-            <p><strong>HTML</strong> stands for <strong>Hypertext Markup Language</strong>. It is the standard language for creating webpages. HTML is a <em>markup language</em>, not a programming language. It uses tags to describe the structure and meaning of content rather than instructions for a computer to execute.</p>
+            <p><strong>HTML</strong> stands for <strong>Hypertext Markup Language</strong>. It is an authoring language used to create documents for the web, and the standard language for creating webpages. HTML is a <em>markup language</em>, not a programming language. It uses tags to describe the structure and meaning of content rather than instructions for a computer to execute.</p>
 
             <h3>Tags, Elements, and Attributes</h3>
 
@@ -872,11 +917,11 @@
                 </div>
                 <div class="concept-card">
                     <h4>🧩 Element</h4>
-                    <p>A complete unit made up of a <strong>start tag</strong>, <strong>content</strong>, and an <strong>end tag</strong>. The element is what you actually place in the document.</p>
+                    <p>A complete unit you place in the document. Most elements are made up of a <strong>start tag</strong>, <strong>content</strong>, and an <strong>end tag</strong>. Void elements (below) have only a start tag.</p>
                 </div>
                 <div class="concept-card">
                     <h4>⚙️ Attribute</h4>
-                    <p>An extra piece of information inside a tag that configures how it behaves. Examples include the language of a page or the source of an image.</p>
+                    <p>Defines additional characteristics, or properties, of an element. It goes inside the start tag. Examples include the width and height of an image, the source of an image, or the language of a page.</p>
                 </div>
             </div>
 
@@ -894,18 +939,22 @@
                     <tr>
                         <td><strong>Paired tag</strong></td>
                         <td>Has a start tag and a matching end tag that wraps around content.</td>
-                        <td>Paragraphs, headings, links, lists</td>
+                        <td>Paragraphs (<code>p</code>), headings (<code>h1</code>), links (<code>a</code>), lists (<code>ul</code>)</td>
                     </tr>
                     <tr>
                         <td><strong>Empty (void) tag</strong></td>
                         <td>Has no end tag because it has no content. It just marks a location or inserts something.</td>
-                        <td>Line break, horizontal rule, image, meta tag</td>
+                        <td>Line break (<code>br</code>), thematic break (<code>hr</code>), image (<code>img</code>), meta tag (<code>meta</code>)</td>
                     </tr>
                 </tbody>
             </table>
 
+            <div class="tip-box">
+                <strong>The <code>hr</code> tag:</strong> Before HTML 5, <code>hr</code> stood for "horizontal rule" because it drew a line across the page. In HTML 5 it is called a <strong>thematic break</strong>, and it is used to separate different topics on a single webpage.
+            </div>
+
             <div class="warning-box">
-                <strong>Use lowercase.</strong> HTML 5 convention and the current W3C standard is to write all tags in lowercase letters. Mixing uppercase and lowercase still works in browsers, but lowercase is the professional standard.
+                <strong>Use lowercase.</strong> HTML 5 convention and the current W3C standard is to write all tags in lowercase letters, not uppercase. Mixing uppercase and lowercase still works in browsers, but lowercase is the professional standard.
             </div>
 
             <h3>HTML Versions</h3>
@@ -923,11 +972,11 @@
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>📦 XML</h4>
-                    <p><strong>Extensible Markup Language</strong> is a companion to HTML designed to transport and store data rather than display it.</p>
+                    <p><strong>Extensible Markup Language</strong>, introduced by the W3C in 1998, is designed to exchange and transport data rather than display it.</p>
                 </div>
                 <div class="concept-card">
                     <h4>📋 XHTML</h4>
-                    <p><strong>Extensible Hypertext Markup Language</strong> is a stricter version of HTML written using XML rules.</p>
+                    <p><strong>Extensible Hypertext Markup Language</strong> is a stricter version of HTML written using XML rules. It was created to work with XML-based user agents (browsers and other software that read XML).</p>
                 </div>
             </div>
 
@@ -953,7 +1002,7 @@
                     <tr>
                         <td><strong>JavaScript</strong></td>
                         <td>Browser (client-side)</td>
-                        <td>Adds interactivity: popups, form validation, dynamic content, animations.</td>
+                        <td>A popular scripting language used to create interactivity within a web browser: popups, form validation, dynamic content, animations.</td>
                     </tr>
                     <tr>
                         <td><strong>jQuery</strong></td>
@@ -963,18 +1012,18 @@
                     <tr>
                         <td><strong>PHP</strong></td>
                         <td>Web server</td>
-                        <td>An open-source server-side language used heavily for database-driven sites. Files end in <code>.php</code>.</td>
+                        <td><strong>PHP (Hypertext Preprocessor)</strong> is an open-source, server-side scripting language used for common tasks such as writing to or querying a database located on a central server. Files end in <code>.php</code>.</td>
                     </tr>
                     <tr>
                         <td><strong>ASP / ASP.NET</strong></td>
                         <td>Web server</td>
-                        <td>Microsoft's server-side technology. Traditional ASP files end in <code>.asp</code>.</td>
+                        <td><strong>ASP (Active Server Pages)</strong> is a server-side scripting technology from Microsoft that handles many of the same server-side processing tasks as PHP. Traditional ASP files end in <code>.asp</code>.</td>
                     </tr>
                 </tbody>
             </table>
 
             <div class="tip-box">
-                <strong>Client-side vs. server-side:</strong> Client-side code runs inside the visitor's browser. Server-side code runs on the web server, and the visitor only ever sees the HTML it produces.
+                <strong>Client-side vs. server-side:</strong> Client-side code (like JavaScript) runs inside the visitor's browser. Server-side code (like PHP or ASP) is processed at the web server, and the result is an HTML webpage that is sent back to the client. The visitor only ever sees that HTML.
             </div>
 
             <!-- Web Authoring Tools -->
@@ -985,7 +1034,7 @@
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>📝 Text Editor</h4>
-                    <p>A plain program that lets you enter, change, save, and print text, including HTML tags. Simple and fast, but lacks advanced features.</p>
+                    <p>A plain program that lets you enter, change, save, and print text, including HTML tags. You start with a blank page and type every tag yourself; you can't drag elements onto the page. Simple and fast, but lacks advanced features.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🖋️ HTML Editor</h4>
@@ -993,7 +1042,7 @@
                 </div>
                 <div class="concept-card">
                     <h4>🎨 WYSIWYG Editor</h4>
-                    <p><strong>What You See Is What You Get</strong>. It is a visual editor where you drag and arrange elements and the software writes the code for you.</p>
+                    <p><strong>What You See Is What You Get</strong>. It provides a graphical user interface for designing a webpage, instead of the blank page of a text editor. You drag and arrange elements, and the software writes the code for you.</p>
                 </div>
                 <div class="concept-card">
                     <h4>☁️ Online Code Editor</h4>
@@ -1023,19 +1072,14 @@
                         <td>Free, cross-platform. Industry favorite.</td>
                     </tr>
                     <tr>
-                        <td>Atom</td>
+                        <td>Phoenix Code (formerly Brackets)</td>
                         <td>HTML editor</td>
-                        <td>Free, open-source, cross-platform.</td>
-                    </tr>
-                    <tr>
-                        <td>Brackets</td>
-                        <td>HTML editor</td>
-                        <td>Open-source editor built specifically for web design.</td>
+                        <td>Free, open-source editor built specifically for web design, with live preview. Adobe ended support for Brackets in 2021, and its developers continue it as Phoenix Code.</td>
                     </tr>
                     <tr>
                         <td>Adobe Dreamweaver</td>
                         <td>WYSIWYG</td>
-                        <td>Commercial product. Visual and code modes.</td>
+                        <td>A popular WYSIWYG editor used by many people and businesses around the world. Commercial product with visual and code modes.</td>
                     </tr>
                 </tbody>
             </table>
@@ -1080,7 +1124,7 @@
                 <tbody>
                     <tr>
                         <td><code>&lt;!DOCTYPE html&gt;</code></td>
-                        <td>Must be the very first line. Tells the browser this is an HTML 5 document so it renders the page correctly.</td>
+                        <td>All HTML 5 webpages must begin with <code>&lt;!DOCTYPE html&gt;</code> on the very first line. It tells the browser this is an HTML 5 document so it renders the page correctly. (Technically it is a <em>declaration</em>, but it's often called the first element of a page.)</td>
                     </tr>
                     <tr>
                         <td><code>&lt;html&gt;</code></td>
@@ -1107,7 +1151,7 @@
 
             <h3>UTF-8 Character Encoding</h3>
 
-            <p><strong>UTF</strong> stands for <strong>Unicode Transformation Format</strong>. It is a standard that allows computers to display text from any language (English, Arabic, Chinese, emoji, mathematical symbols) using a single encoding system.</p>
+            <p><strong>UTF</strong> stands for <strong>Unicode Transformation Format</strong>. It is a compressed format that allows computers to display and manipulate text from any language (English, Arabic, Chinese, emoji, mathematical symbols) using a single encoding system. Older ASCII encoding covers only basic English letters, numbers, and symbols.</p>
 
             <p><strong>UTF-8</strong> is the recommended encoding for HTML 5. Declaring UTF-8 in the meta section prevents strange characters (mojibake) from appearing when your page includes anything outside basic English letters.</p>
 
@@ -1126,7 +1170,7 @@
                     <li><strong>Always close paired tags.</strong> Unclosed tags cause layout bugs that are hard to track down.</li>
                     <li><strong>Give every image meaningful alt text.</strong> Screen readers depend on it, and so does search engine optimization.</li>
                     <li><strong>Save your home page as <code>index.html</code>.</strong> Servers look for this filename by default.</li>
-                    <li><strong>Test in more than one browser.</strong> Most pages look the same everywhere, but edge cases show up in testing.</li>
+                    <li><strong>Test in more than one browser.</strong> Browsers do not all display webpages identically, so check your pages in several of them.</li>
                     <li><strong>Check on a phone.</strong> Mobile traffic is the majority, so don't ship a site you haven't seen on a small screen.</li>
                 </ul>
             </div>
@@ -1157,12 +1201,28 @@
                             <td>Protocols for transferring web content (HTTPS is encrypted)</td>
                         </tr>
                         <tr>
-                            <td>TCP/IP</td>
-                            <td>The foundational protocols that route data on the Internet</td>
+                            <td>TCP</td>
+                            <td>Oversees the connection between source and destination and micromanages the data</td>
+                        </tr>
+                        <tr>
+                            <td>IP / IP address</td>
+                            <td>Routes data to the correct location / numeric address such as 192.168.1.5</td>
+                        </tr>
+                        <tr>
+                            <td>FTP</td>
+                            <td>Exchanges files only; cannot display webpages</td>
+                        </tr>
+                        <tr>
+                            <td>Server / Browser</td>
+                            <td>Host computer that stores website files / program that displays webpages</td>
+                        </tr>
+                        <tr>
+                            <td>Domain</td>
+                            <td>Area of the Internet managed by one organization or person</td>
                         </tr>
                         <tr>
                             <td>DNS</td>
-                            <td>Translates domain names into IP addresses</td>
+                            <td>Associates domain names with IP addresses</td>
                         </tr>
                         <tr>
                             <td>URL</td>
@@ -1170,7 +1230,7 @@
                         </tr>
                         <tr>
                             <td>Intranet / Extranet</td>
-                            <td>Private / partner-accessible networks within an organization</td>
+                            <td>Private network for insiders / extension that gives trusted outsiders (vendors, suppliers) access</td>
                         </tr>
                         <tr>
                             <td>Wireframe</td>
@@ -1181,8 +1241,16 @@
                             <td>Diagram of all pages in a site and their connections</td>
                         </tr>
                         <tr>
+                            <td>Linear / Hierarchical / Webbed</td>
+                            <td>Specific order / treelike / no set organization (the web itself is webbed; most sites combine all three)</td>
+                        </tr>
+                        <tr>
+                            <td>Active / Passive white space</td>
+                            <td>Intentionally left blank / space between content areas</td>
+                        </tr>
+                        <tr>
                             <td>Responsive design</td>
-                            <td>Layout adapts automatically to screen size</td>
+                            <td>One website that provides an optimal viewing experience across a wide range of devices</td>
                         </tr>
                         <tr>
                             <td>HTML</td>
@@ -1190,15 +1258,27 @@
                         </tr>
                         <tr>
                             <td>Tag / Element / Attribute</td>
-                            <td>Keyword in brackets / start-end-content unit / tag configuration</td>
+                            <td>Keyword in brackets / start-content-end unit / additional property such as an image's width and height</td>
                         </tr>
                         <tr>
                             <td>Paired vs. void tag</td>
                             <td>Has an end tag / does not</td>
                         </tr>
                         <tr>
+                            <td><code>hr</code></td>
+                            <td>Thematic break (formerly "horizontal rule") that separates topics on a page</td>
+                        </tr>
+                        <tr>
+                            <td>XML / XHTML</td>
+                            <td>Exchanges and transports data / stricter HTML created to work with XML-based user agents</td>
+                        </tr>
+                        <tr>
+                            <td>PHP / ASP</td>
+                            <td>Open-source server-side scripting language / Microsoft's server-side scripting technology</td>
+                        </tr>
+                        <tr>
                             <td>W3C</td>
-                            <td>World Wide Web Consortium, publishes web standards</td>
+                            <td>World Wide Web Consortium; develops web standards, language specifications, and accessibility recommendations</td>
                         </tr>
                         <tr>
                             <td>WYSIWYG</td>
