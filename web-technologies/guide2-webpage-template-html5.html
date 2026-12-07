@@ -284,12 +284,23 @@
             transform: translateY(-3px);
         }
 
+        .concept-card h3,
         .concept-card h4 {
             margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
             color: var(--primary-dark);
             display: flex;
             align-items: center;
             gap: 10px;
+        }
+
+        .highlight-box h3 {
+            margin: 0 0 12px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
         }
 
         .concept-card p {
@@ -566,35 +577,35 @@
 
             <div class="concept-grid">
                 <div class="concept-card">
-                    <h4>🗂️ Organize Files</h4>
+                    <h3>🗂️ Organize Files</h3>
                     <p>Set up a root folder, subfolders, and naming conventions for a website project.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>🧱 Use Semantic Elements</h4>
+                    <h3>🧱 Use Semantic Elements</h3>
                     <p>Recognize and use <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>aside</code>, and <code>footer</code>.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>📐 Build a Semantic Wireframe</h4>
+                    <h3>📐 Build a Semantic Wireframe</h3>
                     <p>Map page regions to HTML 5 semantic elements before writing code.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>📄 Create a Reusable Template</h4>
+                    <h3>📄 Create a Reusable Template</h3>
                     <p>Produce a starter HTML file that every page in the site can be cloned from.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>💬 Write Helpful Comments</h4>
+                    <h3>💬 Write Helpful Comments</h3>
                     <p>Add comments that explain your markup without affecting what the visitor sees.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>🔣 Insert Symbol Entities</h4>
+                    <h3>🔣 Insert Symbol Entities</h3>
                     <p>Use HTML entity names and numbers to display special characters safely.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>🔖 Use Heading Elements</h4>
+                    <h3>🔖 Use Heading Elements</h3>
                     <p>Pick the right heading level (h1 through h6) for the content hierarchy.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>✅ Validate HTML</h4>
+                    <h3>✅ Validate HTML</h3>
                     <p>Run your pages through the W3C validator and correct common errors.</p>
                 </div>
             </div>
@@ -605,7 +616,7 @@
             <p>Before writing any markup, a web designer takes a few planning steps. This keeps the website consistent across every page and prevents surprises later.</p>
 
             <div class="highlight-box">
-                <h4>The Template Workflow</h4>
+                <h3>The Template Workflow</h3>
                 <ol>
                     <li><strong>Articulate the purpose</strong> of the website and identify the target audience.</li>
                     <li><strong>Create a site map</strong> showing how pages relate to each other.</li>
@@ -626,13 +637,30 @@
                     <p><strong>Scope:</strong> Whole website</p>
                     <p><strong>Shows:</strong> How many pages exist and how they link to each other</p>
                     <p><strong>Answers:</strong> "How does someone get from the home page to Contact Us?"</p>
+                    <p><strong>Prerequisite:</strong> You must know how many pages the website will include before you can draw its site map.</p>
                 </div>
                 <div class="comparison-item good">
                     <h4>📐 Wireframe</h4>
                     <p><strong>Scope:</strong> A single page</p>
                     <p><strong>Shows:</strong> Where the header, navigation, main content, and footer sit on the page</p>
                     <p><strong>Answers:</strong> "What goes where on this page?"</p>
+                    <p><strong>Does not show:</strong> How pages relate to each other. That is the site map's job.</p>
                 </div>
+            </div>
+
+            <h3>A Typical Page Layout</h3>
+
+            <p>Most webpages follow the same top-to-bottom pattern, and your wireframe will usually show these four areas:</p>
+
+            <ul>
+                <li><strong>Header:</strong> located at the top of the page. It identifies the site, often by displaying the business name or logo.</li>
+                <li><strong>Navigation area:</strong> appears below the header. This is where the <strong>page links</strong> to the other pages in the site are placed.</li>
+                <li><strong>Main content area:</strong> the content that is unique to this page.</li>
+                <li><strong>Footer:</strong> located at the bottom of the page. The footer area contains the <strong>copyright and contact information</strong>.</li>
+            </ul>
+
+            <div class="tip-box">
+                <strong>Consistency matters.</strong> The navigation bar should appear in the same position on every page and use the same colors, fonts, and font styles. Visitors learn where to find it once and expect it to stay put.
             </div>
 
             <!-- File Management -->
@@ -674,7 +702,14 @@
             <!-- Semantic Elements -->
             <h2>🧱 HTML 5 Semantic Elements</h2>
 
-            <p>A <strong>semantic element</strong> is an HTML tag whose name describes the meaning of its content, not just its appearance. Semantic elements are also called <strong>structural elements</strong> because they define the structure of a webpage.</p>
+            <p>A <strong>semantic element</strong> is an HTML element that provides meaning about its content, not just its appearance. The name of each HTML 5 semantic element's tag reflects the purpose of the element: <code>&lt;header&gt;</code> holds a header, <code>&lt;nav&gt;</code> holds navigation, and so on. Elements such as <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code> are also called <strong>structural elements</strong> because they define the structure of a webpage.</p>
+
+            <div class="highlight-box">
+                <h3>Tags, Elements, and Content</h3>
+                <p>Most elements are written as a start tag, some content, and an end tag:</p>
+                <pre><span class="tag">&lt;footer&gt;</span><span class="text">&amp;copy; 2026 Prairie Bakery</span><span class="tag">&lt;/footer&gt;</span></pre>
+                <p style="margin-bottom: 0;"><strong>Content</strong> is the text or other item (such as an image) that is displayed in the browser. The tags themselves are not displayed. They tell the browser what the content is.</p>
+            </div>
 
             <h3>Why Semantic Elements Matter</h3>
 
@@ -685,7 +720,7 @@
                 </div>
                 <div class="concept-card">
                     <h4>🔍 Search Engines</h4>
-                    <p>Search engines give more weight to content inside <code>main</code> and <code>article</code> than content in headers or footers.</p>
+                    <p>Semantic tags help search engines and other software tell which part of the page holds the main content and which parts are navigation or footers.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🧹 Readability</h4>
@@ -699,9 +734,11 @@
 
             <h3>The div Element</h3>
 
-            <p>Before HTML 5, web designers used the generic <code>div</code> element to divide a page into sections. The <code>div</code> element has no meaning of its own. It is just a container. Each <code>div</code> typically needed a unique name (given by an <code>id</code> or <code>class</code> attribute) to distinguish it from other divs.</p>
+            <p>Before HTML 5, web designers used the generic <code>div</code> element to split a page into separate sections. Your textbook credits <strong>HTML 4.01</strong> with introducing the <code>div</code> element for this purpose. (Strictly speaking, <code>div</code> first appeared in HTML 3.2, but HTML 4.01 is the version that made div-based page layouts the standard approach.)</p>
 
-            <p>HTML 5 added semantic elements so that common page regions have descriptive tag names. Many professional designers prefer these semantic tags over generic <code>div</code> elements whenever possible. You will still see <code>div</code> in modern code, but it is typically reserved for grouping content that doesn't fit any semantic tag.</p>
+            <p>The <code>div</code> element is <strong>not</strong> a semantic element. It has no meaning of its own. It is just a container. Each <code>div</code> typically needed a unique name (given by an <code>id</code> or <code>class</code> attribute) to distinguish it from other divs.</p>
+
+            <p>HTML 5 added semantic elements, such as <code>main</code>, so that common page regions have descriptive tag names. Many professional designers prefer these semantic tags over generic <code>div</code> elements whenever possible. You will still see <code>div</code> in modern code, but it is typically reserved for grouping content that doesn't fit any semantic tag.</p>
 
             <h3>Common Semantic Elements</h3>
 
@@ -717,21 +754,21 @@
                     <tr>
                         <td><code>&lt;header&gt;</code></td>
                         <td>Identifies the top region of a page or section</td>
-                        <td>Site name, logo, tagline</td>
+                        <td>Business name or logo that identifies the site, tagline</td>
                     </tr>
                     <tr>
                         <td><code>&lt;nav&gt;</code></td>
-                        <td>Contains navigation links</td>
-                        <td>Menu of page links to other parts of the site</td>
+                        <td>Contains hyperlinks to other webpages within the website</td>
+                        <td>Menu of page links. Does <strong>not</strong> hold copyright information (that belongs in the footer).</td>
                     </tr>
                     <tr>
                         <td><code>&lt;main&gt;</code></td>
-                        <td>The primary, unique content of the page</td>
+                        <td>The primary content of the page. Each page can have <strong>only one</strong> <code>main</code> element because its content should be unique to that page.</td>
                         <td>Article text, product listing, form, or whatever the page is <em>about</em></td>
                     </tr>
                     <tr>
                         <td><code>&lt;section&gt;</code></td>
-                        <td>A thematic grouping of content inside <code>main</code></td>
+                        <td>A thematic grouping of content, usually inside <code>main</code></td>
                         <td>Distinct topic areas, each with its own heading</td>
                     </tr>
                     <tr>
@@ -747,7 +784,7 @@
                     <tr>
                         <td><code>&lt;footer&gt;</code></td>
                         <td>Identifies the bottom region of a page or section</td>
-                        <td>Copyright, contact info, page links, social icons</td>
+                        <td>Copyright information (including credits for images used on the site), contact info, social media links, policy links</td>
                     </tr>
                 </tbody>
             </table>
@@ -755,7 +792,7 @@
             <div class="warning-box">
                 <strong>Head vs. header vs. heading.</strong> These three words sound similar but mean different things.
                 <ul>
-                    <li><code>&lt;head&gt;</code> is the section of the document that holds meta information, such as the title, character encoding, and stylesheet links. The visitor never sees it directly.</li>
+                    <li><code>&lt;head&gt;</code> is the section of the document that holds meta information, such as the title, character encoding, and stylesheet links. The visitor never sees it directly. (The document title goes between the <code>&lt;title&gt;</code> and <code>&lt;/title&gt;</code> tags inside the head, <strong>not</strong> between header tags.)</li>
                     <li><code>&lt;header&gt;</code> is a semantic element for the top of the visible page or section, such as a banner with your logo.</li>
                     <li><strong>Heading</strong> refers to <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, the six levels of titled text that organize content.</li>
                 </ul>
@@ -781,7 +818,55 @@
             <!-- Templates -->
             <h2>📄 Creating a Webpage Template</h2>
 
-            <p>A <strong>template</strong> is a predefined HTML document containing the shared structure of every page in a website. Instead of rewriting the same header, navigation, and footer for each page, you write them once in the template and reuse it.</p>
+            <p>A <strong>template</strong> is a predefined webpage that contains a specific HTML structure to be used by all pages within the website. Instead of rewriting the same header, navigation, and footer for each page, you write them once in the template and reuse it.</p>
+
+            <p>A template for a website:</p>
+            <ul>
+                <li><strong>Ensures consistency</strong> across the website</li>
+                <li><strong>Saves time</strong></li>
+                <li><strong>Eliminates re-creating</strong> repeating elements such as navigation bars on every page</li>
+            </ul>
+
+            <p>To create a webpage template, you create an HTML document containing the HTML elements that define the webpage structure, then save it to use as the starting point for every page.</p>
+
+            <h3>The Basic Required HTML Elements</h3>
+
+            <p>Every HTML document starts with the same basic required elements. A template must include all of them:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;!DOCTYPE html&gt;</code></td>
+                        <td>Declares the document as HTML 5 (a declaration, not an element)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;html&gt;</code></td>
+                        <td>Wraps the entire document</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;head&gt;</code></td>
+                        <td>Holds information about the page, such as the character set and title</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;title&gt;</code></td>
+                        <td>The document title, displayed in the browser tab. The W3C validator reports an error if it is missing.</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;body&gt;</code></td>
+                        <td>Holds everything that is displayed on the page</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <strong>Semantic elements are not required elements.</strong> Elements such as <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code> are recommended, but they are <strong>not</strong> basic required HTML elements. When you use them, the HTML elements that define the structure of the webpage must be placed <strong>within the <code>body</code> element</strong>.
+            </div>
 
             <h3>What Goes in a Template</h3>
 
@@ -789,8 +874,8 @@
                 <li>The DOCTYPE declaration and the <code>&lt;html&gt;</code> wrapper</li>
                 <li>A complete <code>&lt;head&gt;</code> section (character encoding, viewport, title placeholder)</li>
                 <li>The semantic structure: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></li>
-                <li>Static content that appears on every page, such as the logo, navigation links, and copyright notice</li>
-                <li>Comments marking where each section ends and where unique page content will be added</li>
+                <li>Static content that appears on every page, such as the logo, navigation links, and copyright notice. Adding static content to the template <strong>saves time</strong>, because you type it once instead of on every page.</li>
+                <li>Comments that give instructions on how to use the template, mark where unique page content will be added, or identify the author of the website</li>
             </ul>
 
             <h3>A Basic Template Skeleton</h3>
@@ -829,6 +914,8 @@
 <span class="tag">&lt;/body&gt;</span>
 <span class="tag">&lt;/html&gt;</span></pre>
 
+            <p>Notice that the page names in the <code>nav</code> element are plain-text placeholders for now. In a finished site they become hyperlinks, created with the <code>&lt;a&gt;</code> element, which you will learn in a later chapter.</p>
+
             <div class="tip-box">
                 <strong>Save your work often.</strong> Web development involves small, frequent changes. Save after each edit so you never lose more than a minute of work if something goes wrong.
             </div>
@@ -836,7 +923,7 @@
             <!-- Comments -->
             <h2>💬 HTML Comments</h2>
 
-            <p>A <strong>comment</strong> is a note you leave inside an HTML document for yourself or other developers. Comments are ignored by the browser. They appear nowhere on the rendered page. They exist purely to explain the code.</p>
+            <p>A <strong>comment</strong> is a note you leave inside an HTML document for yourself or other developers. Comments are ignored by the browser and do not appear on the rendered page. They exist purely to explain the code. (Comments are still visible to anyone who views the page's source code, so never put passwords or private notes in them.)</p>
 
             <h3>Comment Syntax</h3>
 
@@ -845,11 +932,18 @@
                 <pre><span class="comment">&lt;!-- This is a comment --&gt;</span></pre>
             </div>
 
-            <p>Comments start with <code>&lt;!--</code> and end with <code>--&gt;</code>. Anything between those markers is a comment, even if it spans multiple lines.</p>
+            <p>Like HTML tags, the comment syntax uses angle brackets. A comment:</p>
+            <ul>
+                <li><strong>Opens</strong> with an opening angle bracket, an exclamation mark, and two dashes: <code>&lt;!--</code></li>
+                <li><strong>Closes</strong> with two dashes followed by a closing angle bracket: <code>--&gt;</code></li>
+            </ul>
+            <p>The exclamation mark appears only at the start. Do <strong>not</strong> put one at the end (<code>--!&gt;</code> is incorrect). Anything between the opening and closing markers is a comment, even if it spans multiple lines.</p>
 
             <h3>Why Use Comments</h3>
 
             <ul>
+                <li><strong>Give instructions</strong> on how to use a template.</li>
+                <li><strong>Identify the author</strong> of the website.</li>
                 <li><strong>Label sections</strong> so you can find them quickly when scrolling through long files.</li>
                 <li><strong>Explain decisions</strong> that aren't obvious from the code alone.</li>
                 <li><strong>Leave reminders</strong> for yourself or teammates about work still to do.</li>
@@ -874,12 +968,22 @@
                 </div>
             </div>
 
-            <h3>Word Wrap in Your Editor</h3>
+            <h3>Working in Your Text Editor</h3>
 
-            <p>When an HTML line is long, it can run off the right edge of the editor window and become hard to read. <strong>Word wrap</strong> is a feature that causes text lines to break at the right edge of the window so the entire line stays visible. Word wrap only changes how the text looks in your editor. It does not change the file itself or affect the browser.</p>
+            <h4>Word Wrap</h4>
 
-            <div class="warning-box">
-                <strong>Blank lines in HTML are harmless.</strong> Browsers ignore blank lines when interpreting the page. You can add blank lines between sections of your HTML to make the source easier to read without changing how the page renders.
+            <p>When an HTML line is long, it can run off the right edge of the editor window and become hard to read. In Notepad++, the text you enter scrolls continuously to the right unless you turn on the <strong>word wrap</strong> feature (View &gt; Word wrap). Word wrap causes text lines to break at the right edge of the window so the entire line stays visible.</p>
+
+            <p>Word wrap only changes how the text looks on screen in your editor. It does <strong>not</strong> change the file itself, does <strong>not</strong> affect how the text prints, and does <strong>not</strong> affect the browser.</p>
+
+            <h4>Indenting Lines</h4>
+
+            <p>Indenting nested elements makes HTML much easier to read. Press <strong>TAB</strong> to indent a line (or several selected lines). To stop indenting and move lines back to the left, press <strong>SHIFT+TAB</strong>.</p>
+
+            <h4>Blank Lines</h4>
+
+            <div class="success-box">
+                <strong>Blank lines between HTML elements are a good design practice.</strong> Inserting blank lines before or after HTML elements does not affect the structure of the webpage, because browsers ignore them. They simply make the source code easier to read.
             </div>
 
             <!-- Headings -->
@@ -907,27 +1011,32 @@
 
             <h3>Static Content</h3>
 
-            <p><strong>Static content</strong> is the fixed text, images, and markup that doesn't change between visits to the page. A site logo, navigation menu, copyright notice, and page title are all static content. Static content is typically placed directly into a template so it appears on every page automatically.</p>
+            <p><strong>Static content</strong> is the fixed text, images, and markup that doesn't change between visits to the page. A site logo, navigation menu, copyright notice, and page title are all static content. Static content is typically placed directly into a template so it appears on every page automatically. Adding static content to a template saves time.</p>
 
             <!-- Symbol Entities -->
             <h2>🔣 Symbol Entities</h2>
 
-            <p>Some characters cannot be typed directly into an HTML document. Either they have a special meaning in HTML (like the less-than sign, which starts a tag), or they are not on a standard keyboard (like the copyright symbol or an arrow).</p>
+            <p>Some characters cannot be typed directly into an HTML document. Either they are <strong>reserved characters</strong> with a special meaning in HTML (like the less-than sign, which starts a tag), or they are not on a standard keyboard (like the copyright symbol or an arrow).</p>
 
-            <p>To display these characters, HTML provides <strong>character entities</strong>. Every entity starts with an ampersand (<code>&amp;</code>) and ends with a semicolon (<code>;</code>).</p>
+            <p>To display these characters, you insert an <strong>HTML character entity</strong> in your code. The browser displays the reserved character or symbol on the webpage in its place.</p>
+
+            <ul>
+                <li>All character entities <strong>start with an ampersand</strong> (<code>&amp;</code>).</li>
+                <li>All character entities <strong>end with a semicolon</strong> (<code>;</code>). The semicolon signals the browser that everything between the ampersand and the semicolon is an entity representing a symbol.</li>
+            </ul>
 
             <h3>Two Ways to Write an Entity</h3>
 
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>🔤 Entity Name</h4>
-                    <p>A short memorable word between the ampersand and semicolon. Easier to read but not every character has a name.</p>
-                    <p><strong>Example:</strong> <code>&amp;copy;</code> displays the copyright symbol.</p>
+                    <p>A short memorable word between the ampersand and semicolon. Easier to read but not every character has a name. You can add a reserved symbol to a webpage by inserting its HTML entity name.</p>
+                    <p><strong>Example:</strong> <code>&amp;copy;</code> displays the copyright symbol. (Watch for look-alikes: <code>&amp;cprt</code> is <strong>not</strong> a real entity.)</p>
                 </div>
                 <div class="concept-card">
                     <h4>🔢 Entity Number</h4>
-                    <p>A numeric code preceded by a hash sign. Works for every Unicode character, but harder to remember.</p>
-                    <p><strong>Example:</strong> <code>&amp;#169;</code> also displays the copyright symbol.</p>
+                    <p>A combination of the pound sign (<code>#</code>) and a numeric code, written between the ampersand and semicolon. Works for every Unicode character, but harder to remember.</p>
+                    <p><strong>Example:</strong> <code>&amp;#169;</code> also displays the copyright symbol. The order is always ampersand, pound sign, number, semicolon.</p>
                 </div>
             </div>
 
@@ -1008,7 +1117,7 @@
 
             <h3>The Nonbreaking Space</h3>
 
-            <p>The <strong>nonbreaking space</strong> entity, written as <code>&amp;nbsp;</code>, forces the browser to display a blank space. It is useful in two situations:</p>
+            <p>The <strong>nonbreaking space</strong> entity, written as <code>&amp;nbsp;</code>, forces the browser to display a nonbreaking blank space. It is useful in two situations:</p>
 
             <ul>
                 <li>When you want extra space between items, because browsers collapse multiple regular spaces into one.</li>
@@ -1022,12 +1131,12 @@
 <span class="tag">&lt;/nav&gt;</span></pre>
             </div>
 
-            <p>UTF-8 encoding (declared with <code>&lt;meta charset="UTF-8"&gt;</code>) covers nearly every character in every language, which reduces the need for entity codes. You still need entities for HTML's special characters (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>), but most symbols can simply be typed or copy-pasted into the document.</p>
+            <p><strong>Unicode Transformation Format (UTF)-8</strong> is the preferred character set for several types of web programming languages, such as HTML, JavaScript, and XML. UTF-8 encoding (declared with <code>&lt;meta charset="UTF-8"&gt;</code>) covers nearly every character in every language, which reduces the need for entity codes. You still need entities for HTML's special characters (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>), but most symbols can simply be typed or copy-pasted into the document.</p>
 
             <!-- Validation -->
             <h2>✅ Validating HTML Documents</h2>
 
-            <p><strong>Validation</strong> is the process of checking your HTML against the W3C standard. A validator reads your file, compares it to the official rules, and reports any mistakes it finds.</p>
+            <p><strong>Validation</strong> is the process of checking your HTML against the W3C standard. When an HTML document is <strong>validated</strong>, it confirms that all of the code is correct and follows the established rules set by the World Wide Web Consortium (W3C), the organization that sets the standards for HTML. A validator reads your file, compares it to the official rules, and reports any mistakes it finds.</p>
 
             <h3>Why Validate</h3>
 
@@ -1046,7 +1155,7 @@
                 </div>
                 <div class="concept-card">
                     <h4>🏆 Professional Quality</h4>
-                    <p>Validated pages are a hallmark of careful, professional work. They also rank better in search results.</p>
+                    <p>Validated pages are a hallmark of careful, professional work, and clean markup is easier for you and others to maintain.</p>
                 </div>
             </div>
 
@@ -1111,20 +1220,48 @@
             <p>Once you have a validated template, creating the rest of the site is quick. The process looks like this:</p>
 
             <div class="highlight-box">
-                <h4>From Template to Home Page</h4>
+                <h3>From Template to Home Page</h3>
                 <ol>
                     <li><strong>Open the template file</strong> in your editor.</li>
                     <li><strong>Save it with a new name</strong> using "Save As". For the home page, use <code>index.html</code>. Save it in the root folder.</li>
-                    <li><strong>Update the title</strong> inside the <code>&lt;title&gt;</code> tag so the browser tab shows the name of this specific page.</li>
+                    <li><strong>Update the title</strong> by typing the title text between the starting <code>&lt;title&gt;</code> and ending <code>&lt;/title&gt;</code> tags. When the page is displayed in a browser, the browser tab displays this document title.</li>
                     <li><strong>Add unique content</strong> inside the <code>&lt;main&gt;</code> element. This is what makes this page different from all the others.</li>
                     <li><strong>Save the file</strong> and open it in a browser to preview.</li>
                     <li><strong>Validate</strong> the new page using the W3C validator.</li>
                 </ol>
             </div>
 
-            <h3>Adding Paragraphs to the Main Section</h3>
+            <h3>Paragraphs, Line Breaks, and White Space</h3>
 
-            <p>The <code>&lt;p&gt;</code> element defines a paragraph. Browsers automatically add space above and below each paragraph so blocks of text are visually separated.</p>
+            <p>The <code>&lt;p&gt;</code> element defines a paragraph. Browsers automatically add space before and after each paragraph element so blocks of text are visually separated.</p>
+
+            <p>The <code>&lt;br&gt;</code> element creates a <strong>line break</strong>: the text after it starts on a new line. Unlike a paragraph, browsers do <strong>not</strong> add extra space before or after a line break. Use <code>&lt;br&gt;</code> for things like the lines of an address, where you want a new line without a gap.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>Starts a new line?</th>
+                        <th>Adds space before and after?</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;p&gt;</code> paragraph</td>
+                        <td>Yes</td>
+                        <td>Yes</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;br&gt;</code> line break</td>
+                        <td>Yes</td>
+                        <td>No</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="warning-box">
+                <strong>Browsers ignore extra white space.</strong> When a browser displays a webpage, it treats multiple spaces, indents, and paragraph breaks (pressing Enter) in your source code as a single space. To force extra space, use <code>&amp;nbsp;</code>. To start a new line, use <code>&lt;br&gt;</code> or a new <code>&lt;p&gt;</code> element.
+            </div>
 
             <div class="syntax-box">
                 <h4>Adding Content Inside main</h4>
@@ -1137,14 +1274,14 @@
             </div>
 
             <div class="tip-box">
-                <strong>Uploading to a web server.</strong> To publish a site so the world can see it, you <strong>upload</strong> the files from your computer to a web server. Most hosting providers offer a web-based file manager or accept FTP. Once the files are on the server and the server is reachable through a domain name, your site is live.
+                <strong>Uploading to a web server.</strong> To publish a site so the world can see it, you <strong>upload</strong> the files from your computer to a web server. Most hosting providers offer a web-based file manager or accept uploads through SFTP or FTP. Once the files are on the server and the server is reachable through a domain name, your site is live.
             </div>
 
             <!-- Best Practices -->
             <h2>✨ Best Practices</h2>
 
             <div class="highlight-box">
-                <h4>Habits that make template-based development smooth</h4>
+                <h3>Habits that make template-based development smooth</h3>
                 <ul>
                     <li><strong>Build the template first.</strong> Don't start coding individual pages until the template is finished and validated.</li>
                     <li><strong>Use semantic tags whenever possible.</strong> Reach for <code>&lt;div&gt;</code> only when no semantic tag fits.</li>
@@ -1171,7 +1308,15 @@
                     <tbody>
                         <tr>
                             <td>Template</td>
-                            <td>A predefined HTML document that contains the shared structure of every page in a website</td>
+                            <td>A predefined webpage that contains a specific HTML structure to be used by all pages within the website</td>
+                        </tr>
+                        <tr>
+                            <td>Basic required elements</td>
+                            <td><code>html</code>, <code>head</code>, <code>title</code>, and <code>body</code>, preceded by the DOCTYPE. Semantic elements such as <code>nav</code> are not required.</td>
+                        </tr>
+                        <tr>
+                            <td>Content</td>
+                            <td>The text or other item that is displayed in a browser</td>
                         </tr>
                         <tr>
                             <td>Root folder</td>
@@ -1199,11 +1344,11 @@
                         </tr>
                         <tr>
                             <td><code>nav</code></td>
-                            <td>Semantic element for a group of navigation links</td>
+                            <td>Semantic element containing hyperlinks to other webpages within the website</td>
                         </tr>
                         <tr>
                             <td><code>main</code></td>
-                            <td>Semantic element for the unique, primary content of the page</td>
+                            <td>Semantic element for the unique, primary content of the page (only one per page)</td>
                         </tr>
                         <tr>
                             <td><code>footer</code></td>
@@ -1211,7 +1356,11 @@
                         </tr>
                         <tr>
                             <td><code>div</code></td>
-                            <td>Generic container element with no semantic meaning</td>
+                            <td>Generic container element with no semantic meaning, used to split a page into sections (credited to HTML 4.01)</td>
+                        </tr>
+                        <tr>
+                            <td><code>br</code></td>
+                            <td>Line break element. Starts a new line without adding space before or after it</td>
                         </tr>
                         <tr>
                             <td>Comment</td>
@@ -1235,11 +1384,19 @@
                         </tr>
                         <tr>
                             <td>Entity number</td>
-                            <td>The numeric version of an entity, such as <code>&amp;#169;</code></td>
+                            <td>The pound sign (<code>#</code>) plus a numeric code, such as <code>&amp;#169;</code></td>
+                        </tr>
+                        <tr>
+                            <td>Nonbreaking space</td>
+                            <td><code>&amp;nbsp;</code>, which forces the browser to display a blank space</td>
+                        </tr>
+                        <tr>
+                            <td>UTF-8</td>
+                            <td>Unicode Transformation Format-8, the preferred character set for HTML, JavaScript, and XML</td>
                         </tr>
                         <tr>
                             <td>Validate</td>
-                            <td>To check HTML against the official W3C standard</td>
+                            <td>To confirm that all HTML code is correct and follows the rules set by the W3C</td>
                         </tr>
                         <tr>
                             <td>Upload</td>
@@ -1247,7 +1404,7 @@
                         </tr>
                         <tr>
                             <td>Word wrap</td>
-                            <td>An editor feature that breaks long lines at the window edge for readability</td>
+                            <td>An editor feature that breaks long lines at the window edge for readability. Does not affect printing or the browser</td>
                         </tr>
                     </tbody>
                 </table>
