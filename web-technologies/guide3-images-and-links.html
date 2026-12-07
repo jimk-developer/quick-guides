@@ -593,7 +593,9 @@
 
             <h3>Pixels and Image Size</h3>
 
-            <p>A <strong>pixel</strong> is the smallest unit of light or color on a screen. Digital images are grids of pixels arranged in rows and columns. An image listed as 800 by 600 has 800 pixels across and 600 pixels down, for a total of 480,000 pixels.</p>
+            <p>A <strong>pixel</strong> (short for "picture element") is the smallest element of light or color on a device displaying images. Digital images are grids of pixels arranged in rows and columns. An image listed as 800 by 600 has 800 pixels across and 600 pixels down, for a total of 480,000 pixels.</p>
+
+            <p><strong>Screen resolution</strong> is the number of pixels a monitor displays, such as 1920 by 1080. The <strong>higher</strong> the screen resolution, the <strong>sharper</strong> text and images appear, because more pixels fill the same screen area. A lower resolution uses fewer, larger pixels, so text and images look less sharp.</p>
 
             <p>Two different measurements matter when you add an image to a webpage:</p>
 
@@ -609,7 +611,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Smaller dimensions don't shrink the file.</strong> Setting <code>width="400"</code> in your HTML makes a large image display smaller, but the browser still downloads the full original file. To actually speed up page loading, resize the image in a photo editor before uploading it.
+                <strong>Smaller dimensions don't shrink the file.</strong> Setting <code>width="400"</code> in your HTML makes a large image display smaller, but the browser still downloads the full original file. To actually speed up page loading, resize the image in a photo editor before uploading it, then use the image's new <em>actual</em> dimensions in the <code>width</code> and <code>height</code> attributes.
             </div>
 
             <h3>Image File Formats</h3>
@@ -632,13 +634,13 @@
                 <div class="fmt-card">
                     <span class="ext">.gif</span>
                     <strong>GIF</strong>
-                    <p class="pros">✓ Animation, small size</p>
+                    <p class="pros">✓ Animation, transparency, small size</p>
                     <p class="cons">✗ Limited to 256 colors</p>
                 </div>
                 <div class="fmt-card">
                     <span class="ext">.svg</span>
                     <strong>SVG</strong>
-                    <p class="pros">✓ Scales perfectly at any size</p>
+                    <p class="pros">✓ Scales perfectly at any size; supports animation</p>
                     <p class="cons">✗ Not ideal for photos</p>
                 </div>
             </div>
@@ -675,17 +677,42 @@
                         <td><strong>SVG</strong></td>
                         <td>Scalable Vector Graphics</td>
                         <td>XML-based, not pixels</td>
-                        <td>Logos, icons, charts, and any image that must stay sharp when resized</td>
+                        <td>Logos, icons, charts, shapes, animations, and any image that must stay sharp when resized</td>
                     </tr>
                 </tbody>
             </table>
+
+            <h3>Format Details</h3>
+
+            <div class="concept-grid">
+                <div class="concept-card">
+                    <h4>GIF</h4>
+                    <p><strong>GIF is the oldest web image format.</strong> It supports transparency and frame animation. GIF files are 8-bit images that can display up to <strong>256 colors</strong>, which keeps file sizes small. GIF uses <strong>lossless compression</strong>, which reduces file size while keeping the file's color information. Because of this small color palette, GIF works well for icons and line drawings but is <strong>not suitable for high-quality pictures or photos</strong>.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>PNG</h4>
+                    <p>PNG was <strong>designed to replace the GIF format</strong> for web graphics. It uses lossless compression and supports transparency. A standard PNG image is a still image: <strong>PNG supports transparency, but not animation</strong>. (An animated version called APNG exists and was added to the official PNG standard in 2025, but in this course treat PNG as a non-animated format and use GIF or SVG when you need animation.)</p>
+                </div>
+                <div class="concept-card">
+                    <h4>JPG / JPEG</h4>
+                    <p>JPG (also written JPEG) is a <strong>24-bit</strong> format that supports <strong>16.7 million colors</strong>. That is why it is used for digital photos and other pictures with a high level of detail or color complexity, such as shadows. JPEG is the <strong>standard format for digital camera photos</strong>. It uses <strong>lossy compression</strong>, made for digital photos, to reduce file size. JPEG does not support transparency or animation.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>SVG</h4>
+                    <p>SVG stands for <strong>Scalable Vector Graphics</strong>. Instead of storing pixels, an SVG file uses <strong>markup language</strong> (XML) to describe two-dimensional graphics, images, and <strong>animations</strong>. SVG is used to create <strong>shapes such as circles, squares, rectangles, and lines</strong>, and it stays sharp at any size.</p>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>GIF or SVG for animation?</strong> Both can animate. GIF animation is a series of pixel frames. SVG animation is written in markup language and stays sharp at any size. If a question mentions <em>markup language</em> or <em>two-dimensional graphics</em>, the answer is SVG.
+            </div>
 
             <h3>Lossy vs. Lossless Compression</h3>
 
             <div class="concept-grid">
                 <div class="concept-card">
                     <h4>🗜️ Lossy Compression</h4>
-                    <p>Discards some image data to make the file smaller. The result looks almost identical to the human eye. JPEG uses lossy compression, which is why it is great for photos but not for crisp graphics.</p>
+                    <p>To reduce file size, lossy compression discards some of the color information in the image, which reduces its original quality. The discarded data can't be recovered. At moderate settings the result looks almost identical to the human eye. JPEG uses lossy compression, which is why it is great for photos but not for crisp graphics.</p>
                 </div>
                 <div class="concept-card">
                     <h4>📦 Lossless Compression</h4>
@@ -695,14 +722,19 @@
 
             <h3>Optimizing Images for the Web</h3>
 
-            <p>To <strong>optimize</strong> an image means to reduce its file size as much as possible without making the image look noticeably worse. A photo or graphics editor such as Photoshop, GIMP, or an online tool can optimize images by:</p>
+            <p>To <strong>optimize</strong> an image means to reduce its file size and load time as much as possible without making the image look noticeably worse. High-resolution digital photos often have very large file sizes, so you should use a photo editor to optimize them before adding them to a website. A photo or graphics editor such as Photoshop, GIMP, or an online tool can optimize images by:</p>
 
             <ul>
+                <li><strong>Cropping</strong> away parts of the image you don't need.</li>
                 <li><strong>Resizing</strong> to the actual dimensions needed on the page.</li>
                 <li><strong>Compressing</strong> by saving at a lower quality setting (for JPEG).</li>
                 <li><strong>Stripping metadata</strong> such as camera info that the browser doesn't need.</li>
-                <li><strong>Choosing the right format</strong> for the content.</li>
+                <li><strong>Choosing the right format</strong> for the content, or converting the file to a better one.</li>
             </ul>
+
+            <div class="warning-box">
+                <strong>Don't over-compress.</strong> While optimizing an image, too much compression can degrade the quality of the image. Check how the image looks after each change.
+            </div>
 
             <div class="tip-box">
                 <strong>Aspect ratio matters.</strong> When you resize an image, turn on "Constrain proportions" or "Maintain aspect ratio" in your editor. This changes width and height together so the image doesn't get stretched or squashed.
@@ -737,15 +769,19 @@
                     <tr>
                         <td><code>width</code></td>
                         <td>Optional</td>
-                        <td>The display width in pixels.</td>
+                        <td>The width in pixels. Use the image's actual width.</td>
                     </tr>
                     <tr>
                         <td><code>height</code></td>
                         <td>Optional</td>
-                        <td>The display height in pixels.</td>
+                        <td>The height in pixels. Use the image's actual height.</td>
                     </tr>
                 </tbody>
             </table>
+
+            <div class="tip-box">
+                <strong>Use the actual dimensions.</strong> When you specify values for the <code>height</code> and <code>width</code> attributes, use the image's actual dimensions (for example, an image that is 800 by 450 pixels gets <code>width="800" height="450"</code>). The browser uses these values to reserve space for the image while the page loads, so the content doesn't jump around. If you need the image smaller, resize the file itself in a photo editor.
+            </div>
 
             <div class="syntax-box">
                 <h4>A Basic Image Tag</h4>
@@ -831,7 +867,11 @@
             </div>
 
             <div class="tip-box">
-                <strong>Why "container"?</strong> The word "container" is a convention. It describes the role of the <code>div</code> (it contains everything) rather than how it looks. Conventions like this make code easier to read because other developers recognize the pattern.
+                <strong>Why "container"?</strong> When a <code>div</code> element contains all of the webpage elements, it is commonly referred to as the <strong>container</strong> or the <strong>wrapper</strong>, because it contains or wraps around everything on the page. The name describes the role of the <code>div</code> rather than how it looks. Conventions like this make code easier to read because other developers recognize the pattern.
+            </div>
+
+            <div class="warning-box">
+                <strong>Attributes go only in the starting tag.</strong> A div that starts with <code>&lt;div id="container"&gt;</code> or <code>&lt;div id="menu"&gt;</code> always ends with a plain <code>&lt;/div&gt;</code>. Never repeat the attribute in the ending tag.
             </div>
 
             <h3>Fixed vs. Fluid Layouts</h3>
@@ -839,7 +879,7 @@
             <div class="comparison">
                 <div class="comparison-item good">
                     <h4>📏 Fixed Layout</h4>
-                    <p>Page width is a specific pixel value, such as 960 pixels. The layout stays the same size regardless of the visitor's screen width. Simple to design, but leaves wasted space on wide screens and requires horizontal scrolling on small ones.</p>
+                    <p>Page width is a specific pixel value, such as 960 pixels. The layout does not change when the browser window is resized or when the page is displayed at different screen resolutions. Simple to design, but leaves wasted space on wide screens and requires horizontal scrolling on small ones.</p>
                 </div>
                 <div class="comparison-item good">
                     <h4>💧 Fluid Layout</h4>
@@ -850,11 +890,13 @@
             <!-- Hyperlinks -->
             <h2>🔗 Adding Links to a Webpage</h2>
 
-            <p>Hyperlinks are the defining feature of the web. A <strong>hyperlink</strong> (or <strong>link</strong>) is text, image, or other content that a visitor can click to jump somewhere else. That somewhere might be another page on the same site, a page on a different site, a spot on the current page, an email address, or a phone number.</p>
+            <p>Hyperlinks are the defining feature of the web. To let visitors navigate a website and move from one page to another, web designers add <strong>hyperlinks</strong> (or <strong>links</strong>) to a webpage. A hyperlink is text, an image, or other content that a visitor can click to jump somewhere else. That somewhere might be another page on the same site, a page on a different site, a spot on the current page, a file, an email address, or a phone number.</p>
+
+            <p><strong>Text links</strong>, also called <strong>hypertext links</strong>, are the most common type of hyperlink. When you code text as a hyperlink, it usually appears as <strong>underlined text</strong> in a color different from the rest of the webpage text.</p>
 
             <h3>The Anchor Element</h3>
 
-            <p>All hyperlinks use the <strong>anchor element</strong>, written as <code>&lt;a&gt;</code>. The text or image between the opening and closing anchor tags becomes clickable. The destination is set with the <code>href</code> attribute (short for "hypertext reference").</p>
+            <p>All hyperlinks use the <strong>anchor element</strong>, which begins with an <code>&lt;a&gt;</code> tag and ends with an <code>&lt;/a&gt;</code> tag. The text or image between the opening and closing anchor tags becomes clickable. Include the <code>href</code> attribute (short for "hypertext reference") in the starting anchor tag to identify the webpage, email address, file, telephone number, or other content to access.</p>
 
             <div class="syntax-box">
                 <h4>Anchor Element Structure</h4>
@@ -880,7 +922,7 @@
                 </div>
                 <div class="l-row">
                     <span class="l-label">hover</span>
-                    <span class="l-hover">Mouse hovering over the link</span>
+                    <span class="l-hover">Mouse hovering over the link (browsers change the pointer, not the color; a hover color like this one comes from CSS)</span>
                 </div>
             </div>
 
@@ -914,13 +956,13 @@
 ├── 📁 <span class="folder">menu/</span>
 │   └── 📄 <span class="file">breakfast.html</span>  <span class="comment"># from index: href="menu/breakfast.html"</span>
 └── 📁 <span class="folder">images/</span>
-    └── 🖼️ <span class="file">logo.png</span>     <span class="comment"># from index: href="images/logo.png"</span>
+    └── 🖼️ <span class="file">logo.png</span>     <span class="comment"># from index: src="images/logo.png"</span>
             </div>
 
             <!-- Absolute Links -->
             <h4>2. Absolute Links</h4>
 
-            <p>An <strong>absolute link</strong> points to a page on a different website. The full URL including the protocol (<code>https://</code>) and domain name must be included.</p>
+            <p>An <strong>absolute link</strong> uses a full URL and is used to point to a page on a different website. When you assign the <code>href</code> value for an absolute link, begin with the <code>http://</code> text (or <code>https://</code>, the secure version). This references the HTTP protocol and indicates the webpage or other resource is located somewhere on the Internet. Then add the domain name and any path.</p>
 
             <div class="syntax-box">
                 <h4>Absolute Link Example</h4>
@@ -965,7 +1007,7 @@
             </div>
 
             <div class="warning-box">
-                <strong>Nesting rule.</strong> The image tag goes <em>inside</em> the anchor tag. The opening <code>&lt;a&gt;</code> comes first, then the <code>&lt;img&gt;</code>, then the closing <code>&lt;/a&gt;</code>.
+                <strong>Nesting rule.</strong> The image tag goes <em>inside</em> the anchor tag. The opening <code>&lt;a&gt;</code> comes first, then the <code>&lt;img&gt;</code>, then the closing <code>&lt;/a&gt;</code>. Elements placed inside other elements are called <strong>nested elements</strong>. To follow proper syntax with nested elements, close each tag in the reverse order that you opened it: the last tag opened is the first tag closed.
             </div>
 
             <!-- Email Links -->
@@ -989,13 +1031,27 @@
             <!-- Telephone Links -->
             <h4>6. Telephone Links</h4>
 
-            <p>A <strong>telephone link</strong> starts a phone call when tapped on a mobile device. Use <code>tel:</code> followed by the phone number. These links are especially useful on mobile-first websites.</p>
+            <p>A <strong>telephone link</strong> starts a phone call when tapped on a mobile device. In the <code>href</code> attribute, use <code>"tel:+1number"</code>, where <code>+1</code> is the international dialing prefix for the United States and Canada, followed by the phone number with no spaces or dashes. These links are especially useful on mobile-first websites.</p>
 
             <div class="syntax-box">
                 <h4>Telephone Link</h4>
                 <pre><span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"tel:+15555551234"</span><span class="tag">&gt;</span>
     Call (555) 555-1234
 <span class="tag">&lt;/a&gt;</span></pre>
+            </div>
+
+            <h3>Placing Navigation Links</h3>
+
+            <p>A site's main navigation links belong in a <strong>nav element</strong>. Place the <code>nav</code> element directly below the <code>header</code> element and insert the navigation links inside it. This keeps the links near the header, where visitors can find them easily.</p>
+
+            <div class="syntax-box">
+                <h4>Navigation Links in a nav Element</h4>
+                <pre><span class="tag">&lt;header&gt;</span> ... <span class="tag">&lt;/header&gt;</span>
+<span class="tag">&lt;nav&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"index.html"</span><span class="tag">&gt;</span>Home<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"about.html"</span><span class="tag">&gt;</span>About Us<span class="tag">&lt;/a&gt;</span>
+    <span class="tag">&lt;a</span> <span class="attr">href</span>=<span class="string">"contact.html"</span><span class="tag">&gt;</span>Contact<span class="tag">&lt;/a&gt;</span>
+<span class="tag">&lt;/nav&gt;</span></pre>
             </div>
 
             <h3>Writing Good Link Text</h3>
@@ -1057,7 +1113,7 @@
 
             <h3>Unordered Lists</h3>
 
-            <p>An <strong>unordered list</strong> displays items with bullets. Use it when the items are a group of equal peers and the order doesn't matter, such as features, ingredients, or navigation links.</p>
+            <p>An <strong>unordered list</strong> displays items with bullets. Use it when the items are a group of equal peers and the order doesn't matter, such as features, ingredients, or navigation links. In an unordered list, the bulleted items can appear in any sequence. Insert the <code>&lt;ul&gt;</code> tag at the start of the list and the <code>&lt;/ul&gt;</code> tag at the end.</p>
 
             <div class="list-columns">
                 <div>
@@ -1078,6 +1134,14 @@
                 </div>
             </div>
 
+            <h4>Bullet Styles</h4>
+
+            <p>If you use the <code>&lt;ul&gt;</code> start tag without specifying a type, the browser displays the default bullet type, a <strong>disc</strong> (a filled circle). The other bullet types are <strong>circle</strong> (hollow) and <strong>square</strong>.</p>
+
+            <div class="tip-box">
+                <strong>Changing the bullet.</strong> Older HTML used a <code>type</code> attribute, such as <code>&lt;ul type="square"&gt;</code>. That attribute is obsolete in HTML 5 and won't pass the validator. Use the CSS <code>list-style-type</code> property instead. Either way, the default is a disc.
+            </div>
+
             <h3>Description Lists</h3>
 
             <p>A <strong>description list</strong> pairs terms with their descriptions. Use it for glossaries, key/value pairs, or any content where each item has a label and an explanation.</p>
@@ -1089,6 +1153,8 @@
                 <li><code>&lt;dt&gt;</code> holds the term (the word being defined)</li>
                 <li><code>&lt;dd&gt;</code> holds the description of that term</li>
             </ul>
+
+            <p>For each item in a description list, the <code>dt</code> element must come <strong>before</strong> the <code>dd</code> element: the term first, then its description.</p>
 
             <div class="list-columns">
                 <div>
@@ -1116,7 +1182,7 @@
 
             <h3>Nested Lists</h3>
 
-            <p>Any list item can contain another complete list. This is useful for hierarchical content such as an outline or a multi-level menu.</p>
+            <p>Any list item can contain another complete list. This is useful for hierarchical content such as an outline or a multi-level menu. As with all nested elements, close each tag in the reverse order you opened it: the inner <code>&lt;/ul&gt;</code> closes before the <code>&lt;/li&gt;</code> that contains it.</p>
 
             <div class="syntax-box">
                 <h4>A Nested Unordered List</h4>
@@ -1222,7 +1288,27 @@
                     <tbody>
                         <tr>
                             <td>Pixel</td>
-                            <td>The smallest unit of light or color on a screen</td>
+                            <td>The smallest element of light or color on a device displaying images (short for "picture element")</td>
+                        </tr>
+                        <tr>
+                            <td>Screen resolution</td>
+                            <td>The number of pixels a screen displays; the higher the resolution, the sharper text and images appear</td>
+                        </tr>
+                        <tr>
+                            <td>GIF</td>
+                            <td>Oldest web format; 8-bit, up to 256 colors; lossless; supports transparency and animation; not for photos</td>
+                        </tr>
+                        <tr>
+                            <td>PNG</td>
+                            <td>Designed to replace GIF; lossless; supports transparency but not animation</td>
+                        </tr>
+                        <tr>
+                            <td>JPG / JPEG</td>
+                            <td>24-bit, 16.7 million colors; lossy; the standard format for digital photos</td>
+                        </tr>
+                        <tr>
+                            <td>SVG</td>
+                            <td>Scalable Vector Graphics; uses markup language for 2-D shapes, graphics, and animations</td>
                         </tr>
                         <tr>
                             <td>Lossy compression</td>
@@ -1250,11 +1336,23 @@
                         </tr>
                         <tr>
                             <td><code>width</code> / <code>height</code></td>
-                            <td>Display dimensions of an image in pixels</td>
+                            <td>Dimensions of an image in pixels; use the image's actual dimensions</td>
+                        </tr>
+                        <tr>
+                            <td>Fixed layout</td>
+                            <td>A layout that does not change when the browser window is resized or the screen resolution varies</td>
                         </tr>
                         <tr>
                             <td>Div element</td>
-                            <td>A generic container that groups content for layout or styling</td>
+                            <td>A generic container that defines an area or division of a webpage</td>
+                        </tr>
+                        <tr>
+                            <td>Container / wrapper</td>
+                            <td>A div (such as <code>&lt;div id="container"&gt;</code>) that wraps around all of the webpage elements</td>
+                        </tr>
+                        <tr>
+                            <td>Nested elements</td>
+                            <td>Elements placed inside other elements; close tags in the reverse order you opened them</td>
                         </tr>
                         <tr>
                             <td><code>id</code> attribute</td>
@@ -1266,7 +1364,11 @@
                         </tr>
                         <tr>
                             <td>Hyperlink / link</td>
-                            <td>Clickable content that jumps to another resource</td>
+                            <td>Clickable content that jumps to another resource; text (hypertext) links are the most common type</td>
+                        </tr>
+                        <tr>
+                            <td>Nav element</td>
+                            <td>Holds the main navigation links; placed directly below the header</td>
                         </tr>
                         <tr>
                             <td>Anchor element</td>
@@ -1282,7 +1384,7 @@
                         </tr>
                         <tr>
                             <td>Absolute link</td>
-                            <td>A link to a page on a different website, using a full URL</td>
+                            <td>A link to a page on a different website, using a full URL that begins with <code>http://</code> or <code>https://</code></td>
                         </tr>
                         <tr>
                             <td>Bookmark link</td>
@@ -1294,7 +1396,7 @@
                         </tr>
                         <tr>
                             <td>Telephone link</td>
-                            <td>A link using <code>tel:</code> that starts a phone call on mobile</td>
+                            <td>A link using <code>tel:+1number</code> that starts a phone call on mobile</td>
                         </tr>
                         <tr>
                             <td>Ordered list</td>
@@ -1302,11 +1404,11 @@
                         </tr>
                         <tr>
                             <td>Unordered list</td>
-                            <td>A bulleted list using <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code></td>
+                            <td>A bulleted list using <code>&lt;ul&gt;</code> and <code>&lt;li&gt;</code>; default bullet is a disc</td>
                         </tr>
                         <tr>
                             <td>Description list</td>
-                            <td>A list of term/description pairs using <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code></td>
+                            <td>A list of term/description pairs using <code>&lt;dl&gt;</code>, <code>&lt;dt&gt;</code>, <code>&lt;dd&gt;</code>; each <code>dt</code> comes before its <code>dd</code></td>
                         </tr>
                         <tr>
                             <td>Iframe</td>
