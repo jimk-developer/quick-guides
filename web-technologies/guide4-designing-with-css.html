@@ -271,6 +271,10 @@
             background: #F8F9FA;
         }
 
+        td code {
+            white-space: nowrap;
+        }
+
         tr:last-child td {
             border-bottom: none;
         }
@@ -635,7 +639,7 @@
 <body>
     <header>
         <h1>Guide 4: Designing Webpages with CSS</h1>
-        <p>Style Sheets, Selectors, the Box Model, Layout, ID and Class Selectors, and Validation</p>
+        <p>Style Sheets, Selectors, the Box Model, Layout, Lists, ID and Class Selectors, and Validation</p>
     </header>
 
     <div class="container">
@@ -674,6 +678,10 @@
                 <div class="concept-card">
                     <h4>🌊 Float and Clear</h4>
                     <p>Position elements with float and recover the normal flow with clear.</p>
+                </div>
+                <div class="concept-card">
+                    <h4>📋 Style Lists</h4>
+                    <p>Change bullets and numbers with <code>list-style-type</code>, use an image bullet, and control marker position.</p>
                 </div>
                 <div class="concept-card">
                     <h4>✅ Validate CSS</h4>
@@ -755,7 +763,7 @@
 
             <h3>1. Inline Styles</h3>
 
-            <p>An <strong>inline style</strong> is written directly on an HTML element using the <code>style</code> attribute. It affects only that one element.</p>
+            <p>An <strong>inline style</strong> is added to the start tag of an HTML element using the <code>style</code> attribute. It changes only the content marked up by that one pair of tags and does not affect anything else in the document.</p>
 
             <div class="syntax-box">
                 <h4>An Inline Style</h4>
@@ -764,7 +772,7 @@
 <span class="tag">&lt;/p&gt;</span></pre>
             </div>
 
-            <p>Inline styles are quick to write but rarely used in real projects. They mix style with content, can't be reused, and have to be edited everywhere if the design changes.</p>
+            <p>Inline styles are quick to write but rarely used in real projects. They defeat the purpose and advantages of separating style from content, can't be reused, and have to be edited everywhere if the design changes. Use them sparingly.</p>
 
             <h3>2. Embedded Styles</h3>
 
@@ -781,11 +789,18 @@
 <span class="tag">&lt;/head&gt;</span></pre>
             </div>
 
-            <p>Embedded styles are useful for one-off pages or for testing during development. They still mix design and structure, but at least the rules are reusable across the page.</p>
+            <p>Use an embedded style sheet when <strong>one page should look different from the rest of the website</strong>, for example a special page with its own background color. Embedded styles are also handy for testing during development. They still mix design and structure, but at least the rules are reusable across the page.</p>
 
             <h3>3. External Style Sheets</h3>
 
-            <p>An <strong>external style sheet</strong> (also called a <strong>linked style sheet</strong>) is a separate file with the <code>.css</code> extension that contains nothing but CSS rules. The file is linked from each HTML page that should use it.</p>
+            <p>An <strong>external style sheet</strong> (also called a <strong>linked style sheet</strong>) is a separate file with the <code>.css</code> extension that contains all of the styles you want to apply to more than one page in the website. It contains nothing but CSS rules: no HTML tags at all, not even <code>&lt;style&gt;</code>. The file is linked from each HTML page that should use it.</p>
+
+            <h4>Creating an External Style Sheet</h4>
+            <ol>
+                <li>Use a text editor to create a new document and save it with a <code>.css</code> extension (for example, <code>styles.css</code>).</li>
+                <li>Add your CSS rules to the file. Do not add any HTML tags.</li>
+                <li>Link the CSS file to every webpage that will use its styles (see <em>Linking an HTML Page to a CSS File</em> below).</li>
+            </ol>
 
             <div class="syntax-box">
                 <h4>An External CSS File: styles.css</h4>
@@ -808,7 +823,7 @@
 
             <h3>Style Precedence</h3>
 
-            <p>When multiple style sources target the same element, the closer the style is to the element, the higher its priority. Inline beats embedded, embedded beats external.</p>
+            <p>Style sheets are said to <strong>cascade</strong> because each type of style has a specified level of precedence (priority) in relationship to the others. When multiple style sources target the same element, the closer the style is to the element, the higher its priority. Inline beats embedded, embedded beats external.</p>
 
             <div class="highlight-box">
                 <h4>Order of Precedence (highest first)</h4>
@@ -819,6 +834,10 @@
                     <li><strong>Browser defaults</strong> for any property no one has set.</li>
                 </ol>
                 <p style="margin-top: 12px;">Two more rules apply when rules tie: more <strong>specific</strong> selectors win over general ones, and the rule that appears <strong>later</strong> in the file wins over earlier ones.</p>
+            </div>
+
+            <div class="tip-box">
+                <strong>In practice: embedded vs. external.</strong> The order above is the one to know for this course, and it holds when the <code>&lt;link&gt;</code> to the external file comes before the <code>&lt;style&gt;</code> block (the usual setup). Strictly speaking, browsers treat embedded and external rules as equals: the more specific selector wins, and if specificity ties, whichever rule appears later in the page wins. So if a page puts its <code>&lt;link&gt;</code> <em>after</em> its <code>&lt;style&gt;</code> block, an external rule can beat an embedded one. Inline styles still beat both. (A declaration marked <code>!important</code> can override even inline styles, but avoid it unless you truly need it.)
             </div>
 
             <h3>Inheritance</h3>
@@ -862,6 +881,12 @@
                     </tr>
                 </tbody>
             </table>
+
+            <div class="highlight-box">
+                <h4>What about <code>type="text/css"</code>?</h4>
+                <p>Older pages often include <code>type="text/css"</code> in the link element. With HTML5 the <code>type</code> attribute is <strong>not necessary</strong>: the W3C says its use in the link element is "purely advisory." The browser figures out that the file is CSS from <code>rel="stylesheet"</code>.</p>
+                <p style="margin-bottom: 0;"><strong>Templates save a step.</strong> If a website template is linked to a style sheet file, any new pages created from that template will already be linked to the style sheet. Otherwise, remember that <em>every</em> page must be linked, or the browser will not find and apply the external styles.</p>
+            </div>
 
             <div class="tip-box">
                 <strong>Confirm your styles loaded.</strong> If a page looks unstyled after you link a CSS file, the most common causes are: a typo in the <code>href</code>, the CSS file isn't in the path you specified, or a syntax error in the CSS file is preventing rules from being read.
@@ -920,7 +945,7 @@
 
             <h3>Descendant Selectors</h3>
 
-            <p>A <strong>descendant selector</strong> styles an element only when it appears inside another element. Write the parent selector, a space, and then the child selector.</p>
+            <p>A <strong>descendant selector</strong> styles an element only when it appears inside another element, at any depth. Write the outer (ancestor) selector, a space, and then the inner (descendant) selector. (This is different from the <em>child</em> selector, <code>main &gt; p</code>, which matches only elements directly inside the parent.)</p>
 
             <div class="syntax-box">
                 <h4>Descendant Selector</h4>
@@ -930,6 +955,20 @@
     <span class="property">font-size</span><span class="punct">:</span> <span class="value">1.1rem</span><span class="punct">;</span>
 <span class="punct">}</span></pre>
             </div>
+
+            <h3>Grouping Selectors</h3>
+
+            <p>When several elements need the same styles, you don't have to write the rule over and over. List the selectors separated by <strong>commas</strong>, and the declarations apply to every element in the list.</p>
+
+            <div class="syntax-box">
+                <h4>Grouped Selectors</h4>
+                <pre><span class="comment">/* Same font for the header, nav, and footer */</span>
+<span class="selector">header, nav, footer</span> <span class="punct">{</span>
+    <span class="property">font-family</span><span class="punct">:</span> <span class="value">Calibri, Arial, sans-serif</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <p>Don't confuse the comma with the space: <code>header, nav</code> means "header <em>and</em> nav," while <code>header nav</code> (a descendant selector) means "a nav <em>inside</em> a header."</p>
 
             <h3>ID vs. Class: When to Use Which</h3>
 
@@ -947,7 +986,7 @@
             </div>
 
             <div class="warning-box">
-                <strong>Class names have rules.</strong> Any word can be a class name as long as it doesn't contain spaces. Stick to lowercase letters, numbers, and hyphens for consistency. <code>call-to-action</code> is a typical class name; <code>Call To Action</code> is not.
+                <strong>Class names have rules.</strong> A class name can't contain spaces, and it should start with a letter: a name like <code>2col</code> won't work as a CSS selector without special escaping. Stick to lowercase letters, numbers, and hyphens for consistency. <code>call-to-action</code> is a typical class name; <code>Call To Action</code> is not.
             </div>
 
             <!-- Text and Color Properties -->
@@ -986,8 +1025,8 @@
                     </tr>
                     <tr>
                         <td><code>text-align</code></td>
-                        <td>Horizontal alignment of block content</td>
-                        <td><code>left</code>, <code>center</code>, <code>right</code>, <code>justify</code></td>
+                        <td>Horizontal alignment of the text and inline content inside a block element</td>
+                        <td><code>left</code> (the default), <code>center</code>, <code>right</code>, <code>justify</code></td>
                     </tr>
                     <tr>
                         <td><code>line-height</code></td>
@@ -1009,7 +1048,7 @@
 
             <h3>Font Stacks and Fallbacks</h3>
 
-            <p>Not every computer has every font. To handle this, the <code>font-family</code> property accepts a list of fonts called a <strong>font stack</strong>. The browser tries each font in order and uses the first one available. The last item should be a <strong>generic family</strong> (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>) that always works as a final fallback.</p>
+            <p>Not every computer has every font. To handle this, the <code>font-family</code> property accepts a list of fonts called a <strong>font stack</strong>. The browser tries each font in order and uses the first one available, so the <strong>first font listed is the primary font</strong>. When more than one value is provided, the additional values are called <strong>fallback values</strong>. The last item should be a <strong>generic family</strong> (<code>serif</code>, <code>sans-serif</code>, <code>monospace</code>) that always works as a final fallback. Put quotation marks around any font name that contains spaces, such as <code>"Times New Roman"</code>.</p>
 
             <div class="font-stack">
                 <div class="stack-item"><strong>1.</strong> Try <code>'Source Sans Pro'</code> (custom web font)</div>
@@ -1028,13 +1067,9 @@
 
             <h3>Color Values</h3>
 
-            <p>CSS accepts colors in several formats. All four below produce the same green color.</p>
+            <p>CSS accepts colors in several formats. The three cards below all describe this guide's green. There is no color <em>name</em> for this exact shade; named colors cover only a fixed set of about 140 colors. The closest, <code>darkgreen</code>, is a different color (<code>#006400</code>), shown in the fourth card for comparison.</p>
 
             <div class="color-grid">
-                <div class="color-card" style="background:#0E7C4A;">
-                    <div class="name">Named</div>
-                    <div class="code-line">darkgreen</div>
-                </div>
                 <div class="color-card" style="background:#0E7C4A;">
                     <div class="name">Hex</div>
                     <div class="code-line">#0E7C4A</div>
@@ -1045,7 +1080,11 @@
                 </div>
                 <div class="color-card" style="background:#0E7C4A;">
                     <div class="name">HSL</div>
-                    <div class="code-line">hsl(150,80%,27%)</div>
+                    <div class="code-line">hsl(153,80%,27%)</div>
+                </div>
+                <div class="color-card" style="background:#006400;">
+                    <div class="name">Named (different)</div>
+                    <div class="code-line">darkgreen = #006400</div>
                 </div>
             </div>
 
@@ -1068,18 +1107,61 @@
                 </div>
             </div>
 
+            <h4>Reading Color Codes</h4>
+
+            <p>In both hex and RGB, the values are listed in the same order: <strong>red, green, blue</strong>. All channels at zero is black (no light); all channels at maximum is white (full light). A color is "pure" when one channel is at maximum and the others are at zero.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        <th>Hex</th>
+                        <th>RGB</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Black</td>
+                        <td><code>#000000</code></td>
+                        <td><code>rgb(0,0,0)</code></td>
+                    </tr>
+                    <tr>
+                        <td>White</td>
+                        <td><code>#FFFFFF</code></td>
+                        <td><code>rgb(255,255,255)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Pure red</td>
+                        <td><code>#FF0000</code></td>
+                        <td><code>rgb(255,0,0)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Pure green</td>
+                        <td><code>#00FF00</code></td>
+                        <td><code>rgb(0,255,0)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Pure blue</td>
+                        <td><code>#0000FF</code></td>
+                        <td><code>rgb(0,0,255)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
             <!-- Block vs Inline -->
             <h2>🧱 Block Elements vs. Inline Elements</h2>
 
-            <p>Every HTML element is either a <strong>block element</strong> or an <strong>inline element</strong>. Knowing the difference is essential to layout and styling.</p>
+            <p>By default, most HTML elements display as either a <strong>block element</strong> or an <strong>inline element</strong>. Knowing the difference is essential to layout and styling.</p>
 
             <h3>Block Elements</h3>
 
             <p>A <strong>block element</strong> starts on a new line and stretches to fill the full width available. Stacking block elements creates the vertical structure of a page. Common examples: <code>div</code>, <code>p</code>, <code>h1</code> through <code>h6</code>, <code>header</code>, <code>nav</code>, <code>main</code>, <code>section</code>, <code>article</code>, <code>footer</code>, <code>ul</code>, <code>ol</code>, <code>li</code>.</p>
 
+            <p>Block elements can contain content, <strong>other block elements</strong>, and <strong>inline elements</strong>. For example, a <code>main</code> element can hold several <code>p</code> elements, and each <code>p</code> can hold <code>a</code> and <code>strong</code> elements.</p>
+
             <h3>Inline Elements</h3>
 
-            <p>An <strong>inline element</strong> flows along with the surrounding text. It takes only as much width as its content needs and does not start on a new line. Common examples: <code>span</code>, <code>a</code>, <code>img</code>, <code>strong</code>, <code>em</code>, <code>code</code>.</p>
+            <p>An <strong>inline element</strong> is displayed without line breaks, so it flows within the same line as the surrounding text. It takes only as much width as its content needs and does not start on a new line. Common examples: <code>span</code>, <code>a</code>, <code>img</code>, <code>strong</code>, <code>em</code>, <code>code</code>.</p>
 
             <div class="ib-demo">
                 <h5 style="margin-bottom: 10px; color: #2E7D32;">Block elements stack vertically:</h5>
@@ -1097,7 +1179,7 @@
 
             <h3>The span Element</h3>
 
-            <p>The <strong>span element</strong> is to inline elements what <code>div</code> is to block elements. It is a generic inline container with no meaning of its own. Use a <code>&lt;span&gt;</code> when you need to apply CSS to a piece of inline text but no semantic tag fits.</p>
+            <p>The <strong>span element</strong> is to inline elements what <code>div</code> is to block elements. It is a generic inline container with no meaning of its own, and it is the element you use to <strong>group inline elements</strong> together. (Don't confuse it with <code>nav</code>, which is a block element for navigation links.) Use a <code>&lt;span&gt;</code> when you need to apply CSS to a piece of inline text but no semantic tag fits.</p>
 
             <div class="syntax-box">
                 <h4>Highlighting Words with span</h4>
@@ -1148,7 +1230,7 @@
                     </tr>
                     <tr>
                         <td><strong>Border</strong></td>
-                        <td>A line drawn around the padding. Can have a width, style, color, and rounded corners.</td>
+                        <td>A line drawn around the padding. It separates the padding from the margin. Can have a width, style, color, and rounded corners.</td>
                     </tr>
                     <tr>
                         <td><strong>Margin</strong></td>
@@ -1195,7 +1277,7 @@
                     </tr>
                     <tr>
                         <td><code>border-radius</code></td>
-                        <td>Roundness of the corners</td>
+                        <td>Rounds the corners of the border</td>
                         <td><code>8px</code>, <code>50%</code></td>
                     </tr>
                     <tr>
@@ -1228,7 +1310,7 @@
 
             <h3>The float Property</h3>
 
-            <p>The <strong>float property</strong> moves an element to the left or right edge of its parent. Surrounding content flows around the floated element on the other side.</p>
+            <p>The <strong>float property</strong> positions an element to the right or left of other elements, while it stays within its parent element. Surrounding content flows around the floated element on the other side, which means that floating one element also affects its neighboring elements.</p>
 
             <div class="float-demo">
                 <div class="float-img float-left">Floated Left</div>
@@ -1262,9 +1344,11 @@
                 </tbody>
             </table>
 
+            <p>There is no <code>top</code> or <code>bottom</code> value: floats only move sideways.</p>
+
             <h3>The clear Property</h3>
 
-            <p>After a floated element, content keeps flowing around it. Sometimes you want the next element to start <em>below</em> the float instead. The <strong>clear property</strong> forces an element below any preceding floats.</p>
+            <p>After a floated element, content keeps flowing around it. Sometimes you want the next element to start <em>below</em> the float instead, for example when you don't want text to wrap around an image. The <strong>clear property</strong> removes the float effect by forcing an element below any preceding floats. Its values are <code>left</code>, <code>right</code>, and <code>both</code>.</p>
 
             <div class="syntax-box">
                 <h4>Clearing a Float</h4>
@@ -1290,12 +1374,76 @@
                 </div>
             </div>
 
+            <!-- Styling Lists -->
+            <h2>📋 Styling Lists</h2>
+
+            <p>Browsers show unordered lists (<code>ul</code>) with round bullets and ordered lists (<code>ol</code>) with numbers. Three <strong>list-style properties</strong> let you change the marker, replace it with an image, or move it.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>What It Sets</th>
+                        <th>Example Values</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>list-style-type</code></td>
+                        <td>The kind of bullet or number</td>
+                        <td>Unordered: <code>disc</code> (default), <code>circle</code>, <code>square</code><br>Ordered: <code>decimal</code> (default), <code>upper-alpha</code>, <code>lower-alpha</code>, <code>upper-roman</code>, <code>lower-roman</code><br>Either: <code>none</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style-image</code></td>
+                        <td>An image to use as the bullet</td>
+                        <td><code>url(check.png)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>list-style-position</code></td>
+                        <td>Where the bullet or number sits</td>
+                        <td><code>outside</code> (default), <code>inside</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="syntax-box">
+                <h4>Filled Square Bullets</h4>
+                <pre><span class="selector">ul</span> <span class="punct">{</span>
+    <span class="property">list-style-type</span><span class="punct">:</span> <span class="value">square</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <div class="syntax-box">
+                <h4>An Image as the Bullet</h4>
+                <pre><span class="comment">/* Uses the image in check.png instead of a standard bullet */</span>
+<span class="selector">ul</span> <span class="punct">{</span>
+    <span class="property">list-style-image</span><span class="punct">:</span> <span class="value">url(check.png)</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <p>Notice the <code>url()</code> wrapper around the file name. Writing just <code>list-style-image: check.png;</code> doesn't work.</p>
+
+            <h3>Inside or Outside?</h3>
+
+            <p>With <code>outside</code> (the default), the bullet or number hangs to the left of the list item's content block, and wrapped lines align with the text. With <code>inside</code>, the bullet or number is displayed <strong>within the list item's content block</strong>, so wrapped lines start under the bullet.</p>
+
+            <div class="syntax-box">
+                <h4>Moving the Bullet Inside</h4>
+                <pre><span class="selector">ul</span> <span class="punct">{</span>
+    <span class="property">list-style-position</span><span class="punct">:</span> <span class="value">inside</span><span class="punct">;</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>Watch out after a CSS reset.</strong> A reset that sets <code>padding: 0</code> on every element (see <em>The CSS Reset</em> below) removes the left padding that normally makes room for <code>outside</code> bullets, so they can hang past the edge of the container. Fix it by adding some left padding back to <code>ul</code> and <code>ol</code>, or by using <code>list-style-position: inside</code>.
+            </div>
+
             <!-- Responsive Images -->
             <h2>📱 Responsive Images</h2>
 
             <p>A <strong>responsive image</strong> automatically resizes to fit the container it lives in. The image looks good on a wide desktop monitor and on a narrow phone screen without code changes.</p>
 
-            <p>The trick is one short CSS rule. Set the width to 100% so the image fills its container, and set <code>height: auto</code> so the aspect ratio is preserved.</p>
+            <p>The trick is one short CSS rule. Set <code>max-width: 100%</code> so the image can never be wider than its container, and set <code>height: auto</code> so the aspect ratio is preserved as the width changes.</p>
 
             <div class="syntax-box">
                 <h4>Making Every Image Responsive</h4>
@@ -1311,8 +1459,8 @@
 
             <p>A <strong>hero image</strong> is a large, attention-grabbing image at the top of a page, often spanning the full browser width. Hero images set the visual tone of the site and frequently appear right below the header on a home page.</p>
 
-            <div class="warning-box">
-                <strong>Remove inline width and height attributes.</strong> If you control sizing with CSS, leftover <code>width="800"</code> and <code>height="450"</code> attributes on the <code>&lt;img&gt;</code> tag can fight your responsive rules. Strip them from the HTML once your CSS is in charge.
+            <div class="tip-box">
+                <strong>Keep the width and height attributes.</strong> Leave the image's real size on the tag, such as <code>width="800" height="450"</code>. The browser uses those numbers to reserve the right amount of space before the image downloads, so the page doesn't jump around as it loads. They won't fight your responsive rule: <code>max-width: 100%</code> and <code>height: auto</code> in the CSS take over the actual sizing.
             </div>
 
             <!-- CSS Reset -->
@@ -1332,7 +1480,11 @@
 <span class="punct">}</span></pre>
             </div>
 
-            <p>The asterisk (<code>*</code>) is the <strong>universal selector</strong>. It matches every element on the page. With the reset in place, your design starts from a clean slate and looks the same in Chrome, Firefox, Safari, and Edge.</p>
+            <p>The asterisk (<code>*</code>) is the <strong>universal selector</strong>. It matches every element on the page. This short reset removes the browsers' differing default margins and padding and makes widths include padding and border (<code>box-sizing: border-box</code>), so your layout starts from a more consistent baseline across Chrome, Firefox, Safari, and Edge. It doesn't erase every browser difference (form controls and default fonts, for example, can still vary), so always test in more than one browser.</p>
+
+            <div class="warning-box">
+                <strong>Lists lose their indent.</strong> Because this reset sets <code>padding: 0</code> everywhere, <code>ul</code> and <code>ol</code> lose the padding that makes room for their bullets. Add left padding back to lists in your stylesheet (see <em>Styling Lists</em>).
+            </div>
 
             <!-- CSS Comments -->
             <h2>💬 CSS Comments</h2>
@@ -1355,12 +1507,12 @@
 <span class="punct">}</span></pre>
             </div>
 
-            <p>Use comments to mark major sections of a stylesheet, explain non-obvious decisions, or temporarily disable a rule while testing.</p>
+            <p>Comments can provide additional information about the area where styles are applied, or other helpful explanations, such as what the styles do. Use them to mark major sections of a stylesheet, explain non-obvious decisions, or temporarily disable a rule while testing. Don't use the HTML comment syntax (<code>&lt;!-- --&gt;</code>) inside a CSS file; it isn't valid there.</p>
 
             <!-- Validation -->
             <h2>✅ Validating CSS Files</h2>
 
-            <p>Just as the W3C provides a validator for HTML, it provides one for CSS. The <strong>W3C CSS validator</strong> reads your stylesheet, checks every rule against the official specification, and reports any errors or warnings.</p>
+            <p>Just as the W3C provides a validator for HTML, it provides one for CSS. The <strong>W3C CSS validator</strong> reads your stylesheet, checks every rule against the official specification, and reports any errors or warnings. Validating a CSS document confirms that all of the code is correct and follows the established rules for CSS. When errors are found, the validator reports the location (line number) of each one so you can find and fix it.</p>
 
             <h3>Why Validate Your CSS</h3>
 
@@ -1444,6 +1596,14 @@
                             <td>A file or section containing CSS rules</td>
                         </tr>
                         <tr>
+                            <td>Cascade</td>
+                            <td>The order of precedence that decides which style wins: inline, then embedded, then external</td>
+                        </tr>
+                        <tr>
+                            <td>Declaration</td>
+                            <td>A property and its value, such as <code>color: blue;</code></td>
+                        </tr>
+                        <tr>
                             <td>Style rule (rule-set)</td>
                             <td>A selector plus one or more declarations in curly braces</td>
                         </tr>
@@ -1496,6 +1656,10 @@
                             <td>Selector starting with <code>.</code> that targets all elements with a class</td>
                         </tr>
                         <tr>
+                            <td>Grouped selectors</td>
+                            <td>Several selectors separated by commas that share one set of declarations</td>
+                        </tr>
+                        <tr>
                             <td>Descendant selector</td>
                             <td>A selector that targets an element only when it's inside another</td>
                         </tr>
@@ -1536,6 +1700,18 @@
                             <td>Forces an element to start below preceding floated elements</td>
                         </tr>
                         <tr>
+                            <td>list-style-type</td>
+                            <td>Sets the bullet or number style of a list (e.g., <code>square</code>, <code>decimal</code>)</td>
+                        </tr>
+                        <tr>
+                            <td>list-style-image</td>
+                            <td>Uses an image as the bullet, written as <code>url(file.png)</code></td>
+                        </tr>
+                        <tr>
+                            <td>list-style-position</td>
+                            <td>Places the marker <code>outside</code> (default) or <code>inside</code> the list item's content block</td>
+                        </tr>
+                        <tr>
                             <td>Hero image</td>
                             <td>A large attention-grabbing image, often at the top of a page</td>
                         </tr>
@@ -1545,7 +1721,7 @@
                         </tr>
                         <tr>
                             <td>Channel</td>
-                            <td>The number of red, green, or blue pixels used to make a color</td>
+                            <td>The amount (intensity) of one of the red, green, or blue components of a color, from 00 to FF in hex or 0 to 255 in RGB</td>
                         </tr>
                         <tr>
                             <td>Hexadecimal value</td>
@@ -1562,6 +1738,10 @@
                         <tr>
                             <td>CSS reset</td>
                             <td>Rules at the top of a stylesheet that normalize browser defaults</td>
+                        </tr>
+                        <tr>
+                            <td>Validator</td>
+                            <td>A tool that checks CSS against the official rules and reports the location of each error</td>
                         </tr>
                     </tbody>
                 </table>

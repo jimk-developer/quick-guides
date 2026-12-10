@@ -697,6 +697,10 @@
                     <h4>🎯 Use Pseudo-Classes</h4>
                     <p>Style elements based on user interaction such as hover, focus, and active states.</p>
                 </div>
+                <div class="concept-card">
+                    <h4>🧪 Test and Validate</h4>
+                    <p>Check pages with device emulators and validators to catch layout problems and code errors.</p>
+                </div>
             </div>
 
             <!-- The Mobile Reality -->
@@ -704,7 +708,9 @@
 
             <p>For most of the early web's history, websites were built almost exclusively for desktop computers. Then smartphones arrived. Today, more than half of all web traffic comes from mobile devices, and for many sites the majority of visitors are on a phone.</p>
 
-            <p>A site that only works well on a 27-inch monitor is failing most of its audience. The job of a modern web designer is to build pages that look good and work smoothly on every screen, from a 4-inch phone to a 32-inch display.</p>
+            <p>The explosive growth of mobile browsers created a serious problem for web developers: pages designed for desktop screens forced phone users into excessive <strong>zooming</strong> and horizontal scrolling just to read them. A site that only works well on a 27-inch monitor is failing most of its audience. The job of a modern web designer is to build pages that look good and work smoothly on every screen, from a 4-inch phone to a 32-inch display.</p>
+
+            <p>Phones and tablets are only the beginning. The <strong>Internet of Things (IoT)</strong> is the ever-expanding number of devices that connect to the Internet to share information: smart watches, TVs, car dashboards, appliances, and more. Many of them have a browser and a screen of their own, which is one more reason to design pages that adapt to any viewport.</p>
 
             <div class="devices-row">
                 <div>
@@ -734,13 +740,13 @@
             <div class="comparison">
                 <div class="comparison-item bad">
                     <h4>❌ Separate Mobile Website</h4>
-                    <p>A second site at a different address (often <code>m.example.com</code>) built specifically for phones. Visitors get redirected based on their device.</p>
+                    <p>A new, parallel site built from scratch at a different address (often <code>m.example.com</code>) specifically for phones. Visitors get redirected based on their device.</p>
                     <p style="margin-top:10px;"><strong>Drawbacks:</strong> Two sites to maintain, two URLs to remember, content can drift between them, and converting an existing large site to a separate mobile version is slow.</p>
                 </div>
                 <div class="comparison-item good">
                     <h4>✅ Responsive Design</h4>
-                    <p>One website with one URL. The same HTML and CSS adjust their layout based on the visitor's screen size. The page rearranges itself.</p>
-                    <p style="margin-top:10px;"><strong>Benefits:</strong> One codebase to maintain, one URL for sharing and search rankings, content stays in sync, and the design naturally accommodates new device sizes.</p>
+                    <p>A strategy that aims to give every visitor an optimal experience, whatever device or browser they use. You either revamp the existing site or build one new site with one URL. The same HTML and CSS adjust their layout based on the visitor's screen size. The page rearranges itself.</p>
+                    <p style="margin-top:10px;"><strong>Benefits:</strong> One codebase to maintain, so a site built responsively from the start is <em>less</em> work to maintain down the road. It also gives you one URL for sharing and search rankings, keeps content in sync, and handles new device sizes naturally.</p>
                 </div>
             </div>
 
@@ -748,10 +754,16 @@
                 <strong>Responsive design is the modern standard.</strong> Almost every website built today uses responsive techniques. Separate mobile sites are now considered a legacy approach.
             </div>
 
+            <h3>Know Your Audience: Web Analytics</h3>
+
+            <p><strong>Web analytics</strong> are statistics about a website's visitors. They show how many people visit, which browsers and devices they use, their screen sizes, and the choices they make while on the site, such as which pages they open and which links they click. This data helps you design for the audience you actually have. If analytics show that most of your visitors are on phones, for example, you know which viewport matters most.</p>
+
             <!-- Three Pillars -->
             <h2>🏛️ The Three Pillars of Responsive Design</h2>
 
             <p>Responsive design isn't a single feature. It's a combination of three CSS techniques that work together.</p>
+
+            <p>Each technique is applied to the page's <strong>wireframe</strong>, the basic layout skeleton showing where the header, navigation, main content, sidebar, and footer go, before any real content or styling is added.</p>
 
             <div class="concept-grid">
                 <div class="concept-card">
@@ -759,8 +771,8 @@
                     <p>Layout dimensions use relative units (percentages, <code>rem</code>, <code>em</code>, <code>vw</code>) instead of fixed pixel values. Columns expand and contract with the viewport.</p>
                 </div>
                 <div class="concept-card">
-                    <h4>🖼️ Responsive Images</h4>
-                    <p>Images grow and shrink with their container instead of having fixed dimensions. One short CSS rule does most of the work.</p>
+                    <h4>🖼️ Flexible Images</h4>
+                    <p>Also called responsive images. CSS rules resize the image relative to the wireframe and viewport, instead of giving it fixed dimensions. One short CSS rule does most of the work.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🔍 Media Queries</h4>
@@ -773,7 +785,7 @@
             <!-- Viewport -->
             <h2>🪟 The Viewport</h2>
 
-            <p>The <strong>viewport</strong> is the visible area of a webpage inside the browser window. The word "viewport" is preferred over "window" because mobile browsers and embedded browsers don't always have a traditional window. The viewport is whatever rectangular area is currently displaying the page.</p>
+            <p>The <strong>viewport</strong> is the portion of a webpage the user can see at any one time, whatever the device, browser, screen size, screen resolution, window size, or orientation. On a traditional desktop computer, the viewport is usually the browser window itself. The word "viewport" is preferred over "window" because mobile browsers and embedded browsers don't always have a traditional window. The viewport is whatever rectangular area is currently displaying the page.</p>
 
             <div class="viewport-demo">
                 <div class="viewport-frame">
@@ -807,10 +819,12 @@
                     </tr>
                     <tr>
                         <td><code>initial-scale=1.0</code></td>
-                        <td>Starts the page at 100% zoom level when first loaded.</td>
+                        <td>Starts the page at 100% zoom level when first loaded. <code>initial-scale=1</code> means the same thing.</td>
                     </tr>
                 </tbody>
             </table>
+
+            <p>Together, these settings make the page first load at a layout width that matches the device's viewport, so visitors don't have to zoom.</p>
 
             <div class="warning-box">
                 <strong>Don't skip this.</strong> Without the meta viewport element, your responsive CSS won't work on mobile devices. The browser will pretend it has a desktop-sized screen and shrink everything down. Add it to every HTML file before doing anything else.
@@ -819,7 +833,7 @@
             <!-- Mobile First -->
             <h2>🚀 The Mobile-First Strategy</h2>
 
-            <p>The <strong>mobile-first strategy</strong> is exactly what it sounds like: design for the smallest screen first, then layer on enhancements for larger screens. It is the opposite of starting with a desktop design and trying to cram it into a phone.</p>
+            <p>The <strong>mobile-first strategy</strong> is exactly what it sounds like: design for the smallest screen first, then layer on enhancements for larger screens. It is the opposite of starting with a desktop design and trying to cram it into a phone. A mobile-first strategy uses responsive design principles. Many developers consider it the most productive way to build a site from scratch, because it forces them to focus first on the core, essential content for the smallest viewport.</p>
 
             <h3>Why Mobile First Works</h3>
 
@@ -830,7 +844,7 @@
                 </div>
                 <div class="concept-card">
                     <h4>⚡ Better Performance</h4>
-                    <p>Mobile devices often have slower connections. Building lean from the start means a faster site for everyone.</p>
+                    <p>Mobile devices often have slower connections. Bandwidth-intensive content such as large images and videos slows load times; it never speeds them up. Building lean from the start means a faster site for everyone.</p>
                 </div>
                 <div class="concept-card">
                     <h4>🪜 Progressive Enhancement</h4>
@@ -868,7 +882,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Mobile-first design principles:</strong> a single-column layout to avoid horizontal scrolling, large touchable buttons, plenty of spacing between tap targets, readable text at default zoom, and an ideal page that doesn't require any scrolling at all on common phone screens.
+                <strong>Mobile-first design principles:</strong> a single-column layout to avoid horizontal scrolling, large touchable buttons, plenty of spacing between tap targets, readable text at default zoom, and as little scrolling as possible, with no horizontal scrolling at all.
             </div>
 
             <!-- CSS Units -->
@@ -878,7 +892,7 @@
 
             <h3>Absolute Units</h3>
 
-            <p><strong>Absolute units</strong> are fixed sizes that never change regardless of context.</p>
+            <p><strong>Absolute units</strong> are fixed sizes that never change regardless of context. The most common is the <strong>pixel</strong>: one pixel equals one dot on a display screen. (High-density phone screens pack several physical dots into one CSS pixel, but the browser handles that for you.)</p>
 
             <table>
                 <thead>
@@ -898,6 +912,11 @@
                         <td><code>pt</code></td>
                         <td>Points</td>
                         <td>Print stylesheets only. Avoid for screen.</td>
+                    </tr>
+                    <tr>
+                        <td><code>pc</code></td>
+                        <td>Picas (1pc = 12pt)</td>
+                        <td>Print only. Responsive sites do not use picas.</td>
                     </tr>
                     <tr>
                         <td><code>cm</code> / <code>mm</code> / <code>in</code></td>
@@ -944,13 +963,17 @@
             </table>
 
             <div class="success-box">
-                <strong>Rule of thumb:</strong> use <code>rem</code> for font sizes and spacing, <code>%</code> for column widths, and <code>px</code> only for fine details like 1-pixel borders.
+                <strong>Rule of thumb:</strong> use <code>rem</code> for font sizes and spacing, <code>%</code> for the widths of wireframe elements and flexible images, and <code>px</code> only for fine details like 1-pixel borders.
+            </div>
+
+            <div class="warning-box">
+                <strong>No space between the number and the unit.</strong> Write <code>width: 50%;</code> and <code>padding: 2rem;</code>, never <code>50 %</code> or <code>2 rem</code>. With a space, the browser treats the declaration as invalid and ignores it.
             </div>
 
             <!-- Fluid Layouts -->
             <h2>💧 Fluid Layouts</h2>
 
-            <p>A <strong>fluid layout</strong> uses percentage-based widths so columns expand and contract with the viewport. A <strong>fixed layout</strong> uses pixel widths and stays the same size regardless of screen.</p>
+            <p>A <strong>fluid layout</strong> applies proportional measurements, such as percentages and <code>em</code>s, to the wireframe and content, so the content stretches, shrinks, and grows as the viewport changes size. Responsive designs are built on fluid layouts. A <strong>fixed layout</strong> uses pixel widths and keeps the same width even when the viewport changes.</p>
 
             <div class="layout-compare">
                 <div class="layout-card">
@@ -979,6 +1002,8 @@
                 </div>
             </div>
 
+            <p>Fixed layouts do not work well for smaller viewports, because they force a lot of horizontal scrolling and zooming. They still have a place in controlled environments, where you know which screens everyone uses. One example is a page built for a specific purpose on an internal company intranet.</p>
+
             <h3>Building a Fluid Layout</h3>
 
             <div class="syntax-box">
@@ -995,13 +1020,18 @@
     <span class="property">width</span><span class="punct">:</span> <span class="value">50%</span><span class="punct">;</span>
     <span class="property">float</span><span class="punct">:</span> <span class="value">left</span><span class="punct">;</span>
     <span class="property">padding</span><span class="punct">:</span> <span class="value">1rem</span><span class="punct">;</span>
+    <span class="property">box-sizing</span><span class="punct">:</span> <span class="value">border-box</span><span class="punct">;</span> <span class="comment">/* keeps padding inside the 50% */</span>
 <span class="punct">}</span></pre>
+            </div>
+
+            <div class="tip-box">
+                <strong>Why <code>box-sizing: border-box</code>?</strong> By default, padding is added <em>on top of</em> the width, so two 50% columns with padding add up to more than 100% and the second column drops below the first. <code>border-box</code> counts the padding as part of the width.
             </div>
 
             <!-- Media Queries -->
             <h2>🔍 Media Queries</h2>
 
-            <p>A <strong>media query</strong> is a CSS feature that detects the media type and capabilities of the device viewing the page, then applies different style rules accordingly. Most often, media queries detect <strong>viewport width</strong> and switch the layout when the screen passes a specific size, called a <strong>breakpoint</strong>.</p>
+            <p>A <strong>media query</strong> is a CSS feature that detects the media type and capabilities of the device viewing the page, then applies different style rules accordingly. Most often, media queries detect the approximate pixel size of the current <strong>viewport</strong> and switch the layout when the screen passes a specific size, called a <strong>breakpoint</strong>.</p>
 
             <h3>The Shape of a Media Query</h3>
 
@@ -1065,13 +1095,35 @@
                 <strong>Mobile-first uses <code>min-width</code>.</strong> Start with mobile styles outside any media query. Then add <code>@media (min-width: ...)</code> blocks to enhance larger screens. The opposite approach (starting desktop and using <code>max-width</code> to shrink down) tends to produce slower, harder-to-maintain stylesheets.
             </div>
 
-            <!-- Responsive Images -->
-            <h2>🖼️ Responsive Images</h2>
+            <!-- Hiding Content -->
+            <h2>🙈 Hiding Content on Mobile</h2>
 
-            <p><strong>Responsive images</strong> grow and shrink with their container so they look right at any screen size. The CSS that makes this work is short and applies globally.</p>
+            <p>A mobile user does not have to see everything a desktop user sees. If you are converting a page that already has content, you may need to hide some of it in the mobile viewport, such as a decorative sidebar, a large banner, or a long list of secondary links. Hiding nonessential content keeps the page focused and minimizes scrolling.</p>
+
+            <p>To keep an element from displaying, set its <code>display</code> property to <code>none</code>. In a mobile-first stylesheet, hide the element in the base styles and show it again in a media query for larger screens.</p>
 
             <div class="syntax-box">
-                <h4>Making All Images Responsive</h4>
+                <h4>Hide on Mobile, Show on Desktop</h4>
+                <pre><span class="comment">/* Mobile: hide nonessential content */</span>
+<span class="selector">.desktop-only</span> <span class="punct">{</span>
+    <span class="property">display</span><span class="punct">:</span> <span class="value">none</span><span class="punct">;</span>
+<span class="punct">}</span>
+
+<span class="comment">/* Desktop: show it again */</span>
+<span class="keyword">@media</span> <span class="punct">(</span><span class="property">min-width</span><span class="punct">:</span> <span class="value">1024px</span><span class="punct">) {</span>
+    <span class="selector">.desktop-only</span> <span class="punct">{</span>
+        <span class="property">display</span><span class="punct">:</span> <span class="value">block</span><span class="punct">;</span>
+    <span class="punct">}</span>
+<span class="punct">}</span></pre>
+            </div>
+
+            <!-- Flexible Images -->
+            <h2>🖼️ Flexible Images</h2>
+
+            <p><strong>Flexible images</strong> (also called responsive images) use CSS rules to resize themselves relative to the wireframe and viewport, so they look right at any screen size. A <strong>fixed image</strong>, by contrast, has <code>height</code> and <code>width</code> attributes or values set in the HTML document and stays that size no matter how small the screen. The CSS that makes images flexible is short and applies globally.</p>
+
+            <div class="syntax-box">
+                <h4>Making All Images Flexible</h4>
                 <pre><span class="selector">img</span> <span class="punct">{</span>
     <span class="property">max-width</span><span class="punct">:</span> <span class="value">100%</span><span class="punct">;</span>
     <span class="property">height</span><span class="punct">:</span> <span class="value">auto</span><span class="punct">;</span>
@@ -1121,7 +1173,7 @@
             <!-- Custom Fonts -->
             <h2>🎨 Custom Fonts</h2>
 
-            <p>The default fonts available on every device are limited. <strong>Custom fonts</strong> let you use any typeface, regardless of whether the visitor has it installed locally. Two methods are common.</p>
+            <p>Traditionally, a browser could display a font only if it was stored on the visitor's own computer (the local client machine), so designers stuck to a handful of "web-safe" fonts. <strong>Custom fonts</strong> let you use any typeface, regardless of whether the visitor has it installed locally. Two methods are common.</p>
 
             <h3>Method 1: Linking from Google Fonts</h3>
 
@@ -1245,7 +1297,7 @@
             </div>
 
             <div class="warning-box">
-                <strong>Order matters for link states.</strong> Browsers apply link pseudo-classes in this order: link, visited, hover, active. Writing them out of order can cause some rules to silently override others. Remember the mnemonic LVHA: Link, Visited, Hover, Active.
+                <strong>Order matters for link states.</strong> The link pseudo-classes all have the same specificity, so when more than one matches (a visited link being hovered, for example), the rule written <em>last</em> wins. Write them in this order so hover and active styles aren't silently overridden. Remember the mnemonic LVHA: Link, Visited, Hover, Active. A <code>:focus</code> rule usually goes with <code>:hover</code>.
             </div>
 
             <!-- Mobile Navigation -->
@@ -1305,7 +1357,7 @@
 
             <h3>Rounded Corners</h3>
 
-            <p>The <code>border-radius</code> property gives any element rounded corners. Modern mobile design often uses generous corner radii on cards, buttons, and images for a softer, friendlier feel.</p>
+            <p>By default, element borders meet at a 90-degree angle at each corner. The <code>border-radius</code> property rounds those corners. Modern mobile design often uses generous corner radii on cards, buttons, and images for a softer, friendlier feel.</p>
 
             <div class="syntax-box">
                 <h4>Rounded Corner Examples</h4>
@@ -1332,13 +1384,22 @@
 
             <p>Modern browsers include built-in tools to simulate mobile devices. In Chrome, Edge, and Firefox, open the developer tools (F12 or right-click and choose "Inspect"), then toggle the device toolbar. The page will render as if it were on a phone or tablet, and you can switch between common device sizes from a menu.</p>
 
-            <h3>Mobile Simulators</h3>
+            <h3>Device Emulators and Simulators</h3>
 
-            <p>A <strong>mobile simulator</strong> shows what a website will look like on a particular phone or tablet. Browser device mode is the fastest option, but standalone simulators provided by Apple, Google, and others give a more accurate preview because they actually run the device's operating system.</p>
+            <p>A <strong>device emulator</strong> is software that imitates a mobile device on your computer, so you can test a mobile website or app without the physical phone or tablet. Google's Android Emulator (part of Android Studio) runs the real Android operating system. Apple's Simulator (part of Xcode) closely imitates iPhones and iPads. A <strong>mobile simulator</strong> works the same way: it shows what a website will look like on a particular device. Both give a more accurate preview than browser device mode, which only changes the viewport size.</p>
 
-            <h3>Mobile-Friendly Tests</h3>
+            <h3>Mobile-Friendliness and Performance Tests</h3>
 
-            <p>Search engines provide free tests that grade a published webpage on its mobile-friendliness. They check things like text size, tap target spacing, and viewport configuration, and report any problems with specific recommendations to fix them.</p>
+            <p>Free audit tools grade a webpage on how well it works on phones. <strong>Lighthouse</strong> is built into Chrome's developer tools. <strong>PageSpeed Insights</strong> (pagespeed.web.dev) runs the same audit on a published page. Both check things like load speed, text size, tap target spacing, and viewport configuration, and they suggest specific fixes. (Google's older Mobile-Friendly Test tool was retired in December 2023.)</p>
+
+            <h3>Validating Your Code</h3>
+
+            <p><strong>Validating</strong> an HTML document checks it for errors, such as missing closing tags, misnested elements, or misspelled attributes, and gives you a chance to identify and correct them before visitors run into them. Validate every page before you publish it.</p>
+
+            <ul>
+                <li><strong>HTML:</strong> the W3C Markup Validation Service at <code>validator.w3.org</code></li>
+                <li><strong>CSS:</strong> the W3C CSS Validation Service at <code>jigsaw.w3.org/css-validator</code></li>
+            </ul>
 
             <div class="warning-box">
                 <strong>Test on real devices.</strong> Simulators are convenient, but they can't replicate every real-world condition. Test on actual phones whenever possible, especially the kind of phones your audience is most likely to use.
@@ -1354,12 +1415,14 @@
                     <li><strong>Design mobile first.</strong> Write base CSS for the smallest screen, then enhance with <code>min-width</code> media queries.</li>
                     <li><strong>Use relative units.</strong> Prefer <code>%</code>, <code>rem</code>, and <code>em</code> over fixed pixels for sizing.</li>
                     <li><strong>Make tap targets at least 44 by 44 pixels.</strong> Smaller buttons are hard to tap accurately.</li>
-                    <li><strong>Use a single column on mobile.</strong> Avoid horizontal scrolling at all costs.</li>
-                    <li><strong>Make every image responsive</strong> with <code>max-width: 100%; height: auto;</code>.</li>
+                    <li><strong>Use a single column on mobile.</strong> Avoid horizontal scrolling at all costs. Multi-column layouts belong in media queries for larger screens.</li>
+                    <li><strong>Hide nonessential content</strong> on small screens with <code>display: none</code> to minimize scrolling.</li>
+                    <li><strong>Make every image flexible</strong> with <code>max-width: 100%; height: auto;</code>.</li>
                     <li><strong>Choose readable font sizes.</strong> 16px or larger for body text.</li>
                     <li><strong>Order LVHA</strong> when styling link states.</li>
                     <li><strong>Provide font fallbacks</strong> in case custom fonts fail to load.</li>
-                    <li><strong>Test on real devices</strong>, not just simulators.</li>
+                    <li><strong>Validate your HTML and CSS</strong> before publishing.</li>
+                    <li><strong>Test on real devices</strong>, not just emulators and simulators.</li>
                 </ul>
             </div>
 
@@ -1378,7 +1441,15 @@
                     <tbody>
                         <tr>
                             <td>Responsive design</td>
-                            <td>An approach where one website adapts its layout for any screen size</td>
+                            <td>A development strategy that aims to give an optimal user experience on any device or browser; one website adapts its layout for any screen size</td>
+                        </tr>
+                        <tr>
+                            <td>Internet of Things (IoT)</td>
+                            <td>The ever-expanding number of devices that connect to the Internet to share information</td>
+                        </tr>
+                        <tr>
+                            <td>Wireframe</td>
+                            <td>The basic layout skeleton of a page, showing where each major area goes</td>
                         </tr>
                         <tr>
                             <td>Mobile website</td>
@@ -1390,7 +1461,7 @@
                         </tr>
                         <tr>
                             <td>Viewport</td>
-                            <td>The visible area of a webpage inside the browser</td>
+                            <td>The portion of a webpage the user sees at any one time; on a desktop, usually the browser window</td>
                         </tr>
                         <tr>
                             <td>Meta viewport element</td>
@@ -1402,11 +1473,23 @@
                         </tr>
                         <tr>
                             <td>Fixed layout</td>
-                            <td>A layout using pixel-based widths that stay the same regardless of screen size</td>
+                            <td>A layout using pixel-based widths that stay the same regardless of screen size; suited to controlled environments such as an intranet</td>
                         </tr>
                         <tr>
-                            <td>Responsive image</td>
-                            <td>An image that grows and shrinks with its container</td>
+                            <td>Flexible image</td>
+                            <td>An image resized by CSS relative to the wireframe and viewport (also called a responsive image)</td>
+                        </tr>
+                        <tr>
+                            <td>Fixed image</td>
+                            <td>An image with height and width attributes or values set in the HTML</td>
+                        </tr>
+                        <tr>
+                            <td>Pixel</td>
+                            <td>One dot on a display screen; the most common absolute unit</td>
+                        </tr>
+                        <tr>
+                            <td>Hamburger icon</td>
+                            <td>A three-line button that shows or hides a mobile navigation menu</td>
                         </tr>
                         <tr>
                             <td>Media query</td>
@@ -1425,12 +1508,16 @@
                             <td>A selector that targets elements by state or position, written with a colon</td>
                         </tr>
                         <tr>
-                            <td>Mobile simulator</td>
-                            <td>A tool that displays how a website would appear on a mobile device</td>
+                            <td>Device emulator / mobile simulator</td>
+                            <td>Software that imitates a mobile device on a computer, so you can test without the physical device</td>
+                        </tr>
+                        <tr>
+                            <td>Validating</td>
+                            <td>Checking an HTML or CSS document for errors so you can identify and correct them</td>
                         </tr>
                         <tr>
                             <td>Web analytics</td>
-                            <td>Data showing how visitors actually use a website, including device and screen size</td>
+                            <td>Statistics on how many people visit a site, which browsers and devices they use, and what choices they make there</td>
                         </tr>
                         <tr>
                             <td>Absolute unit</td>
